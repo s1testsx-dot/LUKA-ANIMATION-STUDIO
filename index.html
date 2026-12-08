@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.9.2</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.9.3</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
 try {
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
@@ -55,6 +55,16 @@ for(let x=-18;x<18;x+=3)box(1.35,.015,.08,x,.035,4,0xd6c9a4);
 for(let x=-19;x<20;x+=1.25){detail(1.22,.11,.20,x,.055,1.52,0xb8b0a1,stone);detail(1.22,.11,.20,x,.055,6.48,0xb8b0a1,stone)}
 for(let x of [-4,4]){cylinder(.25,.22,.65,x,.325,-.65,0x394b49);cylinder(.28,.28,.07,x,.69,-.65,0x273936);for(let j=0;j<8;j++){let q=j*Math.PI/4;box(.035,.53,.035,x+Math.cos(q)*.24,.33,-.65+Math.sin(q)*.24,0x52625c)}box(.19,.055,.08,x,.75,-.65,0x273936)}
 // V1.8.7: art-directed shop accents and grounded architectural detail.
+// Window display: miniature clock faces, hands and brass rims, behind the facade plane.
+const clockHands=[];
+for(const x of [-1.4,1.4]){
+ const g=new T.Group();g.position.set(x,1.28,-1.24);s.add(g);
+ const rim=new T.Mesh(new T.CircleGeometry(.30,48),new T.MeshStandardMaterial({color:0xb58b48,metalness:.55,roughness:.35}));g.add(rim);
+ const face=new T.Mesh(new T.CircleGeometry(.265,48),new T.MeshBasicMaterial({color:0xffe8b5}));face.position.z=.012;g.add(face);
+ for(let j=0;j<12;j++){const q=j*Math.PI/6;const tick=new T.Mesh(new T.BoxGeometry(.014,.04,.008),new T.MeshBasicMaterial({color:0x503923}));tick.position.set(Math.sin(q)*.225,Math.cos(q)*.225,.023);tick.rotation.z=-q;g.add(tick)}
+ for(const len of [.12,.19]){const pivot=new T.Group();pivot.position.z=.032;const hand=new T.Mesh(new T.BoxGeometry(.018,len,.012),new T.MeshBasicMaterial({color:0x503923}));hand.position.y=len/2;pivot.add(hand);g.add(pivot);clockHands.push(pivot)}
+}
+function updateDisplayClocks(t){for(let i=0;i<clockHands.length;i++)clockHands[i].rotation.z=-t*(i%2?.7:.12)-i*.6;}
 const amber=new T.MeshStandardMaterial({color:0xe4bd79,emissive:0x9d5720,emissiveIntensity:.45,roughness:.65});
 for(const x of [-1.4,1.4]){
  const pane=new T.Mesh(new T.PlaneGeometry(.93,1.02),amber);pane.position.set(x,1.22,-1.365);s.add(pane);
@@ -180,6 +190,6 @@ function updateCinematicCamera(seconds){
  if(Math.abs(cam.fov-q.fov)>1e-6){cam.fov=q.fov;cam.updateProjectionMatrix()}
  cam.lookAt(q.tx,q.ty,q.tz);
 }
-function frame(now){if(playing)t+=Math.min(.05,(now-last)/1000);last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=2.25*(m.moving?1:1+.004*Math.sin(t*3));updateCinematicCamera(t);actor.rotation.y=Math.atan2(cam.position.x-m.x,cam.position.z-m.z);const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));draw(t,m.moving,m.distance,m.dir,m.moving?0:1,gesture);shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(worldTime(t));updateTimeFX(t);clockLabel.textContent=m.phase<5?'':m.phase<6?'ร้านขายเวลา?':m.phase<9?'ทำไมทุกอย่างถึงหยุดนิ่ง...':m.phase<12?'เวลาของเมืองกลับมาเดินอีกครั้ง':'';seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.9.2 character gesture and reaction, not full episode';
+function frame(now){if(playing)t+=Math.min(.05,(now-last)/1000);last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=2.25*(m.moving?1:1+.004*Math.sin(t*3));updateCinematicCamera(t);actor.rotation.y=Math.atan2(cam.position.x-m.x,cam.position.z-m.z);const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));draw(t,m.moving,m.distance,m.dir,m.moving?0:1,gesture);shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(worldTime(t));updateDisplayClocks(worldTime(t));updateTimeFX(t);clockLabel.textContent=m.phase<5?'':m.phase<6?'ร้านขายเวลา?':m.phase<9?'ทำไมทุกอย่างถึงหยุดนิ่ง...':m.phase<12?'เวลาของเมืองกลับมาเดินอีกครั้ง':'';seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.9.3 clock shop window display, not full episode';
 }catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
 </script></html>
