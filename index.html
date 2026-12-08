@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.14.4</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="build" style="font:600 13px system-ui;color:#eac987;margin:6px">V1.14.4 • 40 seconds • Temporal Rift</div><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.14.5</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="build" style="font:600 13px system-ui;color:#eac987;margin:6px">V1.14.5 • 40 seconds • Spatial Cinematic Sound</div><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
 try {
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
@@ -337,7 +337,7 @@ const shadow=new T.Mesh(new T.CircleGeometry(.43,32),new T.MeshBasicMaterial({co
 // Soft directional silhouette on the street, derived from the actual animated sprite alpha.
 const shadowGeo=new T.BufferGeometry();const shadowVerts=[],shadowUV=[];for(const [u,v] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){const h=(v-48/768)*rigHeight;shadowVerts.push((u-.5)*rigWidth+h*.44,.039,-h*.36);shadowUV.push(u,v);}shadowGeo.setAttribute('position',new T.Float32BufferAttribute(shadowVerts,3));shadowGeo.setAttribute('uv',new T.Float32BufferAttribute(shadowUV,2));
 const silhouetteShadow=new T.Mesh(shadowGeo,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{actorMap:{value:ct},strength:{value:.20}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec2 vUv;uniform sampler2D actorMap;uniform float strength;void main(){float a=texture2D(actorMap,vUv).a;gl_FragColor=vec4(.09,.075,.11,smoothstep(.03,.65,a)*strength);}`}));s.add(silhouetteShadow);let playing=true,t=0,last=performance.now(),lastDraw=-1;const seek=document.createElement("input");seek.type="range";seek.min=0;seek.max=episodeDuration;seek.step=.01;seek.style.width="70%";seek.setAttribute('aria-label','Episode timeline');document.body.append(seek);
-const releaseLink=document.createElement('a');releaseLink.href='./index.html?v=1.14.4';releaseLink.textContent='Reload latest V1.14.4';releaseLink.style.cssText='display:block;color:#f0cd84;margin:8px auto';document.body.append(releaseLink);const timeReadout=document.createElement('div');timeReadout.style.cssText='font:600 14px system-ui;color:#e5d7b7;margin:5px';document.body.append(timeReadout);
+const releaseLink=document.createElement('a');releaseLink.href='./index.html?v=1.14.5';releaseLink.textContent='Reload latest V1.14.5';releaseLink.style.cssText='display:block;color:#f0cd84;margin:8px auto';document.body.append(releaseLink);const timeReadout=document.createElement('div');timeReadout.style.cssText='font:600 14px system-ui;color:#e5d7b7;margin:5px';document.body.append(timeReadout);
 function showTime(p){timeReadout.textContent=p.toFixed(1)+' / '+episodeDuration.toFixed(1)+' s';seek.value=p;}
 const chapters=document.createElement('div');chapters.style.cssText='max-width:650px;margin:5px auto';document.body.append(chapters);
 for(const [label,at] of [['Street',0],['Time Freeze',5.4],['Shop',10],['Watch',16.5],['Portal',25],['Lost City',33],['Ending',38]]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{t=at;lastDraw=-1;resetSound();last=performance.now();};chapters.append(b);}
@@ -455,6 +455,20 @@ const mixPanel=document.createElement('details');mixPanel.style.cssText='max-wid
 const mixSummary=document.createElement('summary');mixSummary.textContent='Audio mixer';mixPanel.append(mixSummary);
 for(const key of Object.keys(busLevels)){const row=document.createElement('label');row.style.cssText='display:flex;align-items:center;justify-content:space-between;margin:9px 0;gap:8px';const title=document.createElement('span');title.textContent=key[0].toUpperCase()+key.slice(1);const input=document.createElement('input');input.type='range';input.min=0;input.max=1;input.step=.05;input.value=busLevels[key];input.setAttribute('aria-label',key+' volume');input.oninput=()=>{busLevels[key]=Number(input.value);if(audio)audio.buses[key].gain.setTargetAtTime(busLevels[key],audio.ctx.currentTime,.04);};row.append(title,input);mixPanel.append(row);}document.body.append(mixPanel);
 
+// V1.14.5: a single shared Web Audio listener follows the active cinematic camera.
+// World Foley is routed through reusable 3D panners; narrative SFX remain stereo.
+const listenerForward=new T.Vector3(),listenerUp=new T.Vector3(),listenerPosition=new T.Vector3(),audioFootPosition=new T.Vector3();
+function setAudioVector(node,base,x,y,z,now){const px=node[base+'X'],py=node[base+'Y'],pz=node[base+'Z'];if(px&&py&&pz){px.setValueAtTime(x,now);py.setValueAtTime(y,now);pz.setValueAtTime(z,now);}else if(base==='position')node.setPosition?.(x,y,z);}
+function makeSpatialEmitters(ctx,buses){const emitters={};if(!ctx.createPanner)return emitters;for(const [id,bus,ref,rolloff] of [['feet','foley',2.2,.7],['door','foley',2.0,.75],['clock','foley',2.4,.6],['tower','cinematic',18,.55]]){const p=ctx.createPanner();p.panningModel='equalpower';p.distanceModel='inverse';p.refDistance=ref;p.maxDistance=100;p.rolloffFactor=rolloff;p.connect(buses[bus]);emitters[id]=p;}return emitters;}
+function updateSpatialAudio(scene,camera){if(!audio||!soundOn||!audio.spatial)return;try{const {ctx,spatial}=audio,now=ctx.currentTime,l=ctx.listener;camera.updateMatrixWorld(true);camera.getWorldPosition(listenerPosition);camera.getWorldDirection(listenerForward);listenerUp.set(0,1,0).applyQuaternion(camera.quaternion);
+ setAudioVector(l,'position',listenerPosition.x,listenerPosition.y,listenerPosition.z,now);
+ if(l.forwardX&&l.upX){setAudioVector(l,'forward',listenerForward.x,listenerForward.y,listenerForward.z,now);setAudioVector(l,'up',listenerUp.x,listenerUp.y,listenerUp.z,now);}else l.setOrientation?.(listenerForward.x,listenerForward.y,listenerForward.z,listenerUp.x,listenerUp.y,listenerUp.z);
+ const foot=scene===s?actor:scene===interior?iactor:null;
+ if(foot&&spatial.feet){foot.getWorldPosition(audioFootPosition);setAudioVector(spatial.feet,'position',audioFootPosition.x,.10,audioFootPosition.z,now);}
+ if(spatial.door)setAudioVector(spatial.door,'position',0,1.05,-1.45,now);
+ if(spatial.clock)setAudioVector(spatial.clock,'position',pocket.position.x,pocket.position.y,pocket.position.z,now);
+ if(spatial.tower)setAudioVector(spatial.tower,'position',0,14,-26,now);
+ }catch(e){console.warn('Spatial audio fallback',e);audio.spatial=null;}}
 function initSound(){
  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('Web Audio unavailable');
  const ctx=new Audio(),master=ctx.createGain(),limiter=ctx.createDynamicsCompressor();
@@ -465,19 +479,20 @@ function initSound(){
  const wind=ctx.createBufferSource(),windFilter=ctx.createBiquadFilter(),windGain=ctx.createGain();wind.buffer=noise;wind.loop=true;windFilter.type='lowpass';windFilter.frequency.value=380;windGain.gain.value=0;wind.connect(windFilter);windFilter.connect(windGain);windGain.connect(buses.ambience);wind.start();
  const hum=ctx.createOscillator(),humGain=ctx.createGain();hum.type='sine';hum.frequency.value=52;humGain.gain.value=0;hum.connect(humGain);humGain.connect(buses.cinematic);hum.start();
  let plugin=null,transport=null;try{plugin=LUKASFX.createLukaSFX(ctx,{output:buses.cinematic,volume:.82,maxVoices:16,seed:42});plugin.preload([...new Set(pluginCues.map(c=>c.effect))]);transport=LUKASFX.createCueTransport(plugin,pluginCues,{lookahead:.10});}catch(e){console.warn('SFX library fallback:',e);plugin?.dispose();plugin=null;transport=null;}
- return {ctx,master,buses,noise,wind,windFilter,windGain,hum,humGain,nodes:new Set(),plugin,transport};
+ let spatial=null;try{spatial=makeSpatialEmitters(ctx,buses);}catch(e){console.warn('Spatial audio unsupported:',e);}
+ return {ctx,master,buses,noise,wind,windFilter,windGain,hum,humGain,nodes:new Set(),plugin,transport,spatial};
 }
 function canVoice(){return audio&&soundOn&&audio.ctx.state==='running'&&audio.nodes.size<24;}
 function envelope(g,at,dur,vol,attack){const top=Math.max(.0002,vol);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(top,at+Math.min(attack,dur*.55));g.gain.exponentialRampToValueAtTime(.0001,at+dur);}
 function track(n,chain,at,dur){audio.nodes.add(n);n.onended=()=>{audio.nodes.delete(n);for(const x of chain)try{x.disconnect()}catch(e){}};n.stop(at+dur+.015);}
-function tone(freq,to,dur,vol,type='sine',delay=0,bus='cinematic'){
+function tone(freq,to,dur,vol,type='sine',delay=0,bus='cinematic',emitter=null){
  if(!canVoice())return;const {ctx,buses}=audio,n=ctx.createOscillator(),g=ctx.createGain(),at=ctx.currentTime+delay;
- n.type=type;n.frequency.setValueAtTime(freq,at);n.frequency.exponentialRampToValueAtTime(Math.max(20,to),at+dur);envelope(g,at,dur,vol,.028);n.connect(g);g.connect(buses[bus]);n.start(at);track(n,[n,g],at,dur);
+ n.type=type;n.frequency.setValueAtTime(freq,at);n.frequency.exponentialRampToValueAtTime(Math.max(20,to),at+dur);envelope(g,at,dur,vol,.028);n.connect(g);g.connect(audio.spatial?.[emitter]||buses[bus]);n.start(at);track(n,[n,g],at,dur);
 }
-function noiseHit(dur,vol,low,high,bus='foley',attack=.012,pan=0,delay=0){
+function noiseHit(dur,vol,low,high,bus='foley',attack=.012,pan=0,delay=0,emitter=null){
  if(!canVoice())return;const {ctx,buses,noise}=audio,at=ctx.currentTime+delay,n=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
  n.buffer=noise;hp.type='highpass';hp.frequency.value=low;lp.type='lowpass';lp.frequency.value=high;envelope(g,at,dur,vol,attack);n.connect(hp);hp.connect(lp);lp.connect(g);
- const chain=[n,hp,lp,g];if(ctx.createStereoPanner){const stereo=ctx.createStereoPanner();stereo.pan.value=Math.max(-.6,Math.min(.6,pan));g.connect(stereo);stereo.connect(buses[bus]);chain.push(stereo);}else g.connect(buses[bus]);
+ const chain=[n,hp,lp,g];if(audio.spatial?.[emitter])g.connect(audio.spatial[emitter]);else if(ctx.createStereoPanner){const stereo=ctx.createStereoPanner();stereo.pan.value=Math.max(-.6,Math.min(.6,pan));g.connect(stereo);stereo.connect(buses[bus]);chain.push(stereo);}else g.connect(buses[bus]);
  const offset=(++voiceSerial*.317)%Math.max(.1,noise.duration-dur-.025);n.start(at,offset);track(n,chain,at,dur);
 }
 function resetSound(){lastSoundTime=-1;pluginRunning=false;pluginLast=-1;audio?.transport?.pause();if(audio){for(const n of audio.nodes){try{n.stop()}catch(e){}}const now=audio.ctx.currentTime;audio.humGain.gain.setTargetAtTime(0,now,.025);audio.windGain.gain.setTargetAtTime(0,now,.025);}}
@@ -485,8 +500,8 @@ soundButton.onclick=async()=>{try{if(!audio)audio=initSound();soundOn=!soundOn;i
 const cueSheet=[
  {id:'freeze-riser',at:4.35,play:()=>{noiseHit(.78,.13,180,1800,'cinematic',.58);tone(160,72,.8,.13);}},
  {id:'freeze-impact',at:5.15,play:()=>{tone(88,43,.62,.28);noiseHit(.26,.19,80,1400,'cinematic');tone(740,420,1.3,.065,'sine',.08);}},
- {id:'door-latch',at:7.45,play:()=>{noiseHit(.12,.18,250,2600);tone(660,430,.16,.045,'triangle',0,'foley');}},
- {id:'door-swing',at:8.05,play:()=>noiseHit(.58,.12,130,870,'foley',.12)},
+ {id:'door-latch',at:7.45,play:()=>{noiseHit(.12,.18,250,2600,'foley',.012,0,0,'door');tone(660,430,.16,.045,'triangle',0,'foley','door');}},
+ {id:'door-swing',at:8.05,play:()=>noiseHit(.58,.12,130,870,'foley',.12,0,0,'door')},
  {id:'time-release',at:8.65,play:()=>{noiseHit(.76,.12,220,3000,'cinematic',.45);tone(78,205,.56,.10);}},
  {id:'shop-entry',at:10,play:()=>{tone(810,780,.64,.045,'sine');tone(1200,1170,.46,.025,'sine',.035);}},
  {id:'watch-contact',at:16.3,play:()=>{noiseHit(.10,.14,550,4300);tone(1240,760,.85,.07);tone(1800,990,1.1,.035,'sine',.05);}},
@@ -509,14 +524,14 @@ function updateSound(p){
  if(old<0||p<old||p-old>.2)return;
  const retain=new Set(['door-latch','door-swing','shop-entry']);
  for(const [at,duration,gain,pan] of [[.65,1.22,.15,-.45],[2.15,1.45,.19,.36],[3.65,.70,.12,-.18]])if(old<at&&p>=at)noiseHit(duration,gain,100,1850,'ambience',duration*.43,pan);
- if(old<34.1&&p>=34.1){for(const [freq,gain] of [[130.8,.16],[263.9,.065],[392.1,.045],[553.2,.025]])tone(freq,freq*.997,2.0,gain,'sine',0,'cinematic');}
+ if(old<34.1&&p>=34.1){for(const [freq,gain] of [[130.8,.16],[263.9,.065],[392.1,.045],[553.2,.025]])tone(freq,freq*.997,2.0,gain,'sine',0,'cinematic','tower');}
  for(const cue of cueSheet)if(old<cue.at&&p>=cue.at&&(!audio.transport||retain.has(cue.id)))cue.play();
  const a=walkingDistanceAt(old),b=walkingDistanceAt(p);
  if(a&&b&&a.set===b.set&&contactIndex(b.d)>contactIndex(a.d)){
   const k=contactIndex(b.d),pan=k%2?-.16:.16,wood=b.set==='wood';
-  noiseHit(wood?.13:.095,wood?.15:.19,wood?100:220,wood?1700:2700,'foley',.009,pan);tone(wood?150:112,wood?74:57,.09,.07,'triangle',0,'foley');
+  noiseHit(wood?.13:.095,wood?.15:.19,wood?100:220,wood?1700:2700,'foley',.009,pan,0,'feet');tone(wood?150:112,wood?74:57,.09,.07,'triangle',0,'foley','feet');
  }
- if(p>=10&&p<23.8&&Math.floor(p*2)>Math.floor(old*2)){if(audio.plugin)audio.plugin.play('clock-tick',{gain:.20,pan:-.12});else{noiseHit(.035,.062,1300,4200,'foley',.003);tone(1450,1180,.035,.016,'sine',0,'foley');}}
+ if(p>=10&&p<23.8&&Math.floor(p*2)>Math.floor(old*2)){if(audio.spatial?.clock){noiseHit(.035,.062,1300,4200,'foley',.003,0,0,'clock');tone(1450,1180,.035,.016,'sine',0,'foley','clock');}else if(audio.plugin)audio.plugin.play('clock-tick',{gain:.20,pan:-.12});else{noiseHit(.035,.062,1300,4200,'foley',.003);tone(1450,1180,.035,.016,'sine',0,'foley');}}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resetSound();});
 const restart=document.createElement("button");restart.textContent="Restart";restart.onclick=()=>{t=0;lastDraw=-1;last=performance.now();resetSound()};document.body.append(restart);document.querySelector('#play').onclick=()=>{playing=!playing;if(!playing)resetSound()};// V1.7: deterministic sidewalk collision and grounded sprite anchor.
@@ -1025,6 +1040,7 @@ function makePostPipeline(){
  return {sceneRT,aRT,bRT,screen,camera,quad,extract,blur,finish,hdr};
 }
 function renderFilm(scene,camera,p){
+ updateSpatialAudio(scene,camera);
  if(!filmPost.enabled||filmPost.failed){r.render(scene,camera);return;}
  const old=r.getRenderTarget();
  try{
@@ -1043,6 +1059,6 @@ function renderFilm(scene,camera,p){
 }
 // Precompile both sets and transparent effect materials before playback. No first-use shader variants intentionally introduced at freeze.
 fx.visible=floorFX.visible=dial.visible=true;watchAura.visible=true;portal.visible=true;vision.visible=true;updateCinematicCamera(0);icam.position.set(0,1.6,3.55);icam.lookAt(0,1.3,.56);r.compile(s,cam);r.compile(interior,icam);cityShot(21);towerPulse.visible=true;r.compile(city,cityCam);towerPulse.visible=false;const oldAspect=cityCam.aspect;cityCam.aspect=1;cityCam.updateProjectionMatrix();r.setRenderTarget(visionTarget);r.render(city,cityCam);r.setRenderTarget(null);cityCam.aspect=oldAspect;cityCam.updateProjectionMatrix();last=performance.now();
-function frame(now){try{if(playing)t+=Math.min(.08,Math.max(0,(now-last)/1000));last=now;const episodeTime=((t%episodeDuration)+episodeDuration)%episodeDuration;updateSound(episodeTime);if(episodeTime>=10){renderInterior(episodeTime);requestAnimationFrame(frame);return;}const m=sampleMotion(episodeTime);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(episodeTime);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(episodeTime,m.moving,m.distance,m.dir,smooth01((m.phase-4.7)/.75),gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;silhouetteShadow.position.set(m.x,0,m.z);updateTraffic(worldTime(episodeTime));updateDisplayClocks(worldTime(episodeTime));updateDust(worldTime(episodeTime));const windClock=worldTime(episodeTime),gust=openingWindAmount(windClock);updateOpeningWindFX(episodeTime,windClock);for(const l of windLeaves){const w=windClock;l.m.position.x=l.x+(.035+gust*.085)*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+(.025+gust*.045)*Math.cos(w*1.2+l.phase);l.m.rotation.z=(.045+gust*.12)*Math.sin(w*1.5+l.phase);l.m.rotation.x=gust*.065*Math.cos(w*1.8+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(episodeTime);updateMood(m.phase);updateStreetLight(episodeTime);silhouetteShadow.material.uniforms.strength.value=.20-.07*sky.material.uniforms.mood.value;updateDoor(m.phase);updateTimeFX(episodeTime);renderCaptions(episodeTime);showTime(episodeTime);renderFilm(s,cam,episodeTime);requestAnimationFrame(frame)}catch(e){playing=false;document.querySelector('#status').textContent='Playback error at '+(t%episodeDuration).toFixed(2)+' s: '+e.message;console.error(e);}}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.14.4 portal filaments and synchronized closing sequence, 40 seconds';
+function frame(now){try{if(playing)t+=Math.min(.08,Math.max(0,(now-last)/1000));last=now;const episodeTime=((t%episodeDuration)+episodeDuration)%episodeDuration;updateSound(episodeTime);if(episodeTime>=10){renderInterior(episodeTime);requestAnimationFrame(frame);return;}const m=sampleMotion(episodeTime);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(episodeTime);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(episodeTime,m.moving,m.distance,m.dir,smooth01((m.phase-4.7)/.75),gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;silhouetteShadow.position.set(m.x,0,m.z);updateTraffic(worldTime(episodeTime));updateDisplayClocks(worldTime(episodeTime));updateDust(worldTime(episodeTime));const windClock=worldTime(episodeTime),gust=openingWindAmount(windClock);updateOpeningWindFX(episodeTime,windClock);for(const l of windLeaves){const w=windClock;l.m.position.x=l.x+(.035+gust*.085)*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+(.025+gust*.045)*Math.cos(w*1.2+l.phase);l.m.rotation.z=(.045+gust*.12)*Math.sin(w*1.5+l.phase);l.m.rotation.x=gust*.065*Math.cos(w*1.8+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(episodeTime);updateMood(m.phase);updateStreetLight(episodeTime);silhouetteShadow.material.uniforms.strength.value=.20-.07*sky.material.uniforms.mood.value;updateDoor(m.phase);updateTimeFX(episodeTime);renderCaptions(episodeTime);showTime(episodeTime);renderFilm(s,cam,episodeTime);requestAnimationFrame(frame)}catch(e){playing=false;document.querySelector('#status').textContent='Playback error at '+(t%episodeDuration).toFixed(2)+' s: '+e.message;console.error(e);}}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.14.5 positional foley and single moving audio listener, 40 seconds';
 }catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
 </script></html>
