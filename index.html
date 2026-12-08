@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — Time Shop | V1.8.1 Traffic Refinement</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — Time Shop | V1.8.2 Editorial Camera</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
 try {
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
@@ -88,11 +88,11 @@ const c=document.createElement('canvas');c.width=512;c.height=768;const a=c.getC
 function draw(t,walking=true,distance=0,dir=1){a.clearRect(0,0,512,768);a.lineCap='round';a.lineJoin='round';a.strokeStyle='#26232a';a.lineWidth=15;let phase=distance/.64;let k=walking?Math.sin(phase*Math.PI*2)*22:0;a.save();if(dir<0){a.translate(512,0);a.scale(-1,1)}function line(p){a.beginPath();a.moveTo(...p[0]);for(let v of p.slice(1))a.lineTo(...v);a.stroke()}function leg(offset,hip){let p=(phase+offset)%1;let stride=.64*512/1.5;let u=(p-.5)*2;let dx=walking?(p<.5?stride*(.25-p):stride*(-.25+.5*(u*u*(3-2*u)))):0;let lift=walking&&p>=.5?Math.sin(Math.PI*u)*24:0;let fx=hip+dx,fy=720-lift;let kneeX=hip+dx*.48+(walking?lift*.24:0);let kneeY=515+(fy-515)*.51;line([[hip,515],[kneeX,kneeY],[fx,fy],[fx+14,fy]]);}leg(.5,222);leg(0,290);line([[192,370],[155-k*.5,455],[175-k,505]]);line([[320,370],[350+k*.5,455],[335+k,505]]);let shirt=a.createLinearGradient(180,330,332,540);shirt.addColorStop(0,"#ffd16a");shirt.addColorStop(1,"#bd8124");a.fillStyle=shirt;a.beginPath();a.roundRect(180,330,152,210,50);a.fill();a.stroke();let shade=a.createRadialGradient(220,165,20,256,215,155);shade.addColorStop(0,"#fffdf7");shade.addColorStop(1,"#d9d4ce");a.fillStyle=shade;a.beginPath();a.ellipse(256,215,145,137,0,0,7);a.fill();a.stroke();a.fillStyle='#392d28';a.beginPath();a.moveTo(116,191);a.quadraticCurveTo(85,54,250,69);a.quadraticCurveTo(400,48,402,188);a.lineTo(310,143);a.lineTo(240,175);a.lineTo(205,132);a.closePath();a.fill();a.stroke();a.fillStyle='#29252b';for(let x of [235,321]){a.beginPath();a.ellipse(x,222,10,t%4<.13?2:19,0,0,7);a.fill()}a.lineWidth=8;let brow=walking?0:12;line([[219,190-brow],[247,184-brow]]);line([[306,184-brow],[334,190-brow]]);a.beginPath();if(walking){a.arc(282,263,22,0,Math.PI)}else{a.ellipse(282,260,12,16,0,0,Math.PI*2)}a.stroke();a.restore();ct.needsUpdate=true}
 const shadow=new T.Mesh(new T.CircleGeometry(.43,32),new T.MeshBasicMaterial({color:0x292019,transparent:true,opacity:.24,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.scale.set(1,.48,1);shadow.position.set(-2,.025,0);s.add(shadow);let playing=true,t=0,last=performance.now();const seek=document.createElement("input");seek.type="range";seek.min=0;seek.max=12;seek.step=.01;seek.style.width="70%";document.body.append(seek);seek.oninput=()=>{t=Number(seek.value)};const restart=document.createElement("button");restart.textContent="Restart";restart.onclick=()=>{t=0};document.body.append(restart);document.querySelector('#play').onclick=()=>playing=!playing;// V1.7: deterministic sidewalk collision and grounded sprite anchor.
 // All blockers are measured in the same world units as the existing geometry.
-const actorRadius=.34, clearance=.002;
+const actorRadius=.79, clearance=.025;
 const blockers=[];
 function blocker(x,z,w,d){blockers.push({minX:x-w/2-actorRadius,maxX:x+w/2+actorRadius,minZ:z-d/2-actorRadius,maxZ:z+d/2+actorRadius})}
 for(let i=-3;i<=3;i++)blocker(i*5,-4,4.8,4);
-blocker(0,-1.75,4.7,.2);blocker(0,-1.55,1.15,.18);
+blocker(0,-1.25,4.5,.85);blocker(0,-1.75,4.7,.2);blocker(0,-1.55,1.15,.18);
 for(let x of [-1.95,1.95])blocker(x,-1.43,.17,.32);
 for(let x of [-2.2,2.2])blocker(x,-1.1,.55,.55);
 for(let x of [-3,3])blocker(x,1.4,.14,.14);
@@ -118,7 +118,7 @@ function sweep(from,to,obstacles=blockers){
  for(const b of obstacles){const hit=segmentHit(from,to,b);if(hit!==null)fraction=Math.min(fraction,Math.max(0,hit-clearance/len))}
  return {x:from.x+(to.x-from.x)*fraction,z:from.z+(to.z-from.z)*fraction};
 }
-const pathStart={x:-2,z:.12},pathEnd={x:0,z:-.88};
+const pathStart={x:-1.05,z:.48},pathEnd={x:0,z:.02};
 const safeEnd=sweep(pathStart,pathEnd);
 const routeLength=Math.hypot(safeEnd.x-pathStart.x,safeEnd.z-pathStart.z);
 function sampleMotion(seconds){
@@ -132,20 +132,30 @@ function sampleMotion(seconds){
 actor.center.set(.5,48/768);
 // V1.8: continuous establishing-to-medium dolly, with deterministic seeking.
 function smooth01(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+// V1.8.2: editorial shot changes, eye-level acting and a dedicated street insert.
 function shotAt(seconds){
  const m=sampleMotion(seconds),p=m.phase;
- const focus=smooth01((p-1)/4)*(1-smooth01((p-7)/5));
- const follow=(sampleMotion(seconds-.32).x+2*m.x+sampleMotion(seconds+.32).x)/4;
- return {x:follow+1.45-.50*focus,y:4.3-.32*focus,z:7.65-.42*focus,
-  fov:46-5*focus,tx:m.x+.10*(1-focus),ty:1.02+.12*focus,tz:m.z-.12};
+ if(p<3){ // establishing street shot; car enters foreground at the end of this shot
+ return {x:1.7,y:2.65,z:8.8,fov:49,tx:-.8,ty:.85,tz:1.4};
+ }
+ if(p<5){ // full-body walk, camera on sidewalk side of traffic
+ return {x:m.x+1.05,y:1.85,z:2.25,fov:66,tx:m.x+.05,ty:1.12,tz:m.z};
+ }
+ if(p<7){ // reaction medium shot, no extreme zoom
+ return {x:m.x+.75,y:1.85,z:2.15,fov:60,tx:m.x,ty:1.36,tz:m.z};
+ }
+ if(p<9){ // street insert: show the moving car from a fixed three-quarter angle
+ const x=trafficAt(seconds).x;return {x:x+2.2,y:2.5,z:8.1,fov:50,tx:x,ty:.65,tz:3};
+ }
+ return {x:m.x+1.1,y:1.85,z:2.25,fov:66,tx:m.x,ty:1.12,tz:m.z};
 }
 function updateCinematicCamera(seconds){
  const q=shotAt(seconds);
- // Camera stays beyond the road and above the traffic sightline.
+ // Shot-specific framing; sidewalk shots are clear of the car lane.
  cam.position.set(q.x,q.y,q.z);
  if(Math.abs(cam.fov-q.fov)>1e-6){cam.fov=q.fov;cam.updateProjectionMatrix()}
  cam.lookAt(q.tx,q.ty,q.tz);
 }
-function frame(now){if(playing)t+=Math.min(.05,(now-last)/1000);last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=2.25*(m.moving?1:1+.004*Math.sin(t*3));updateCinematicCamera(t);draw(t,m.moving,m.distance,m.dir);shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(t);seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.8.1 rolling traffic and cinematic preview, not full episode';
+function frame(now){if(playing)t+=Math.min(.05,(now-last)/1000);last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=2.25*(m.moving?1:1+.004*Math.sin(t*3));updateCinematicCamera(t);draw(t,m.moving,m.distance,m.dir);shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(t);seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.8.2 editorial camera and collision preview, not full episode';
 }catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
 </script></html>
