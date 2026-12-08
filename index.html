@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.10.1</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.10.2</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
 try {
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
@@ -133,8 +133,60 @@ const sky=new T.Mesh(new T.SphereGeometry(65,32,24),new T.ShaderMaterial({side:T
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 void main(){vec3 d=normalize(vDir);float h=max(d.y,0.);vec3 col=mix(vec3(.79,.87,.94),vec3(.12,.43,.78),pow(h,.65));vec2 uv=d.xz/max(.12,d.y+.18)*2.8+vec2(clock*.012,0.);float n=noise(uv)*.55+noise(uv*2.1)*.28+noise(uv*4.3)*.12;float cloud=smoothstep(.49,.70,n)*smoothstep(.02,.18,h);col=mix(col,vec3(1.,.97,.90),cloud*.88);float glow=pow(max(dot(d,normalize(vec3(-.6,.65,.45))),0.),24.);col=mix(col,vec3(1.,.83,.57),glow*.36);gl_FragColor=vec4(col,1.);}` }));sky.frustumCulled=false;sky.renderOrder=-100;s.add(sky);
-const c=document.createElement('canvas');c.width=512;c.height=768;const a=c.getContext('2d'),ct=new T.CanvasTexture(c);ct.colorSpace=T.SRGBColorSpace;const actor=new T.Mesh(new T.PlaneGeometry(1,1).translate(0,336/768,0),new T.MeshBasicMaterial({map:ct,transparent:true,alphaTest:.025,side:T.DoubleSide,depthWrite:true}));actor.scale.set(1.5,2.25,1);s.add(actor);
-function draw(t,walking=true,distance=0,dir=1,lookUp=0,gesture=0){a.clearRect(0,0,512,768);a.lineCap='round';a.lineJoin='round';a.strokeStyle='#26232a';a.lineWidth=15;let phase=distance/1.65;let k=walking?Math.sin(phase*Math.PI*2)*58:0;let bob=walking?9*Math.cos(phase*Math.PI*4):0;a.save();if(dir<0){a.translate(512,0);a.scale(-1,1)}function line(p){a.beginPath();a.moveTo(...p[0]);for(let v of p.slice(1))a.lineTo(...v);a.stroke()}function leg(offset,hip){let p=(phase+offset)%1;let stride=1.65*512/1.5;let u=(p-.5)*2;let dx=walking?(p<.5?stride*(.25-p):stride*(-.25+.5*(u*u*(3-2*u)))):0;let lift=walking&&p>=.5?Math.sin(Math.PI*u)*48:0;let fx=hip+dx,fy=720-lift;let kneeX=hip+dx*.48+(walking?lift*.24:0);let kneeY=515+bob+(fy-515-bob)*.51;line([[hip,515+bob],[kneeX,kneeY],[fx,fy-7]]);a.save();a.fillStyle='#f5ebd9';a.lineWidth=8;a.beginPath();a.moveTo(fx-12,fy-9);a.lineTo(fx+12,fy-10);a.lineTo(fx+27,fy);a.lineTo(fx+25,fy+5);a.lineTo(fx-12,fy+5);a.closePath();a.fill();a.stroke();a.restore();}leg(.5,222);leg(0,290);a.translate(0,bob);line([[192,370],[155-k*.5,455],[175-k,505]]);line([[320,370],[350+k*.5+gesture*15,455-gesture*65],[335+k+gesture*55,505-gesture*170]]);let shirt=a.createLinearGradient(180,330,332,540);shirt.addColorStop(0,"#edbd7e");shirt.addColorStop(1,"#c58b4c");a.fillStyle=shirt;a.beginPath();a.ellipse(256,435,77,105,0,0,Math.PI*2);a.fill();a.stroke();a.lineWidth=6;line([[252,360],[252,527]]);a.fillStyle='#f4e6cb';a.beginPath();a.ellipse(285,450,6,9,0,0,Math.PI*2);a.fill();a.stroke();a.lineWidth=12;a.fillStyle='#77b4a9';a.beginPath();a.ellipse(252,342,52,23,-.12,0,Math.PI*2);a.fill();a.stroke();a.beginPath();a.moveTo(291,337);a.lineTo(323,347);a.lineTo(320,373);a.lineTo(285,359);a.closePath();a.fill();a.stroke();a.lineWidth=15;let shade=a.createRadialGradient(220,165,20,256,215,155);shade.addColorStop(0,"#fff9ec");shade.addColorStop(1,"#ded5c7");a.fillStyle=shade;a.beginPath();a.ellipse(256,215,145,137,0,0,7);a.fill();a.stroke();a.fillStyle='#80513b';a.beginPath();a.moveTo(116,191);a.quadraticCurveTo(93,90,228,76);a.lineTo(244,51);a.lineTo(265,80);a.lineTo(300,60);a.lineTo(299,86);a.quadraticCurveTo(380,91,402,188);a.quadraticCurveTo(318,119,225,132);a.lineTo(153,139);a.closePath();a.fill();a.stroke();a.strokeStyle='#bd835e';a.lineWidth=7;line([[314,100],[342,112],[361,134]]);a.strokeStyle='#26232a';a.fillStyle='#29252b';for(let x of [235,321]){a.beginPath();a.ellipse(x+lookUp*4,222-lookUp*15,10,t%4<.13?2:19,0,0,7);a.fill()}a.lineWidth=8;let brow=walking?0:12;line([[219,190-brow],[247,184-brow]]);line([[306,184-brow],[334,190-brow]]);a.beginPath();if(walking){a.arc(282,263,22,0,Math.PI)}else{a.ellipse(282,260,12,16,0,0,Math.PI*2)}a.stroke();a.restore();ct.needsUpdate=true}
+const c=document.createElement('canvas');c.width=512;c.height=768;const a=c.getContext('2d'),ct=new T.CanvasTexture(c);ct.colorSpace=T.SRGBColorSpace;const actor=new T.Mesh(new T.PlaneGeometry(1,1).translate(0,336/768,0),new T.MeshBasicMaterial({map:ct,transparent:true,alphaTest:.025,side:T.DoubleSide,depthWrite:true}));actor.scale.set(1.5,2.55,1);s.add(actor);
+// V1.10.2: planar character rig, distance-driven stance and swing, two-link knees.
+const rigWidth=1.5, rigHeight=2.55, groundPixel=720;
+function gaitFoot(distance,offset,strength,hip){
+ const cycle=1.30, stance=.56, px=512/rigWidth, p=((distance/cycle+offset)%1+1)%1;
+ const span=cycle*stance*px, swing=1-stance;
+ let dx,lift=0;
+ if(p<stance){dx=span*.5-p*cycle*px;}
+ else{const u=(p-stance)/swing,u2=u*u,u3=u2*u;
+ const m=-cycle*px*swing;
+ dx=(2*u3-3*u2+1)*(-span*.5)+(u3-2*u2+u)*m+(-2*u3+3*u2)*(span*.5)+(u3-u2)*m;
+ lift=55*Math.pow(Math.sin(Math.PI*u),1.5);}
+ return {x:hip+dx*strength,y:groundPixel-lift*strength};
+}
+function draw(t,walking=true,distance=0,dir=1,lookUp=0,gesture=0,strength=1){
+ a.clearRect(0,0,512,768);a.lineCap='round';a.lineJoin='round';
+ const ink='#28252a',phase=distance/1.30*Math.PI*2,amp=walking?strength:0;
+ const bob=-9*Math.cos(phase*2)*amp,lean=amp*8, swing=Math.sin(phase)*amp;
+ a.save();if(dir<0){a.translate(512,0);a.scale(-1,1)}
+ function line(p,w=13,col=ink){a.strokeStyle=col;a.lineWidth=w;a.beginPath();a.moveTo(...p[0]);for(const v of p.slice(1))a.lineTo(...v);a.stroke()}
+ function shape(points,fill,w=12){a.fillStyle=fill;a.strokeStyle=ink;a.lineWidth=w;a.beginPath();a.moveTo(...points[0]);for(const v of points.slice(1))a.lineTo(...v);a.closePath();a.fill();a.stroke()}
+ function limb(hip,offset,back){
+ const foot=gaitFoot(distance,offset,amp,hip),hx=hip,hy=464+bob,fx=foot.x,fy=foot.y-7;
+ const dx=fx-hx,dy=fy-hy,len=Math.max(1,Math.hypot(dx,dy)),bend=Math.sqrt(Math.max(0,148*148-len*len*.25));
+ const kx=(hx+fx)*.5+dy/len*bend,ky=(hy+fy)*.5-dx/len*bend;
+ a.strokeStyle=back?'#42373a':ink;a.lineWidth=13;a.beginPath();a.moveTo(hx,hy);a.quadraticCurveTo(kx,ky,fx,fy);a.stroke();
+ shape([[fx-11,fy-4],[fx+9,fy-4],[fx+24,fy+3],[fx+23,foot.y-3],[fx-11,foot.y-3]],'#eee3d1',6);
+ }
+ limb(229,.5,true);limb(278,0,false);
+ a.save();a.translate(lean,bob);
+ // Back arm: opposing swing, wrist follows the shoulder.
+ a.strokeStyle=ink;a.lineWidth=13;a.beginPath();a.moveTo(193,329);a.quadraticCurveTo(171-swing*42,384,179-swing*66,438);a.stroke();
+ const coat=a.createLinearGradient(185,310,321,476);coat.addColorStop(0,'#f4ca8e');coat.addColorStop(1,'#c48a50');
+ a.fillStyle=coat;a.strokeStyle=ink;a.lineWidth=12;a.beginPath();a.moveTo(219,303);a.quadraticCurveTo(187,318,182,384);a.quadraticCurveTo(172,449,214,470);a.quadraticCurveTo(266,488,304,462);a.quadraticCurveTo(324,403,311,344);a.quadraticCurveTo(304,313,284,304);a.closePath();a.fill();a.stroke();
+ line([[254,326],[247,457]],5,'#815536');for(const y of [373,406,439]){a.fillStyle='#80553a';a.beginPath();a.arc(268,y,4,0,Math.PI*2);a.fill()}
+ // Front arm and hand. Gesture is separate from locomotion.
+ a.strokeStyle=ink;a.lineWidth=13;a.beginPath();a.moveTo(307,332);a.quadraticCurveTo(332+swing*40+gesture*20,389-gesture*45,331+swing*65+gesture*60,438-gesture*130);a.stroke();
+ a.fillStyle=ink;a.beginPath();a.arc(331+swing*65+gesture*60,438-gesture*130,9,0,Math.PI*2);a.fill();
+ // Signature teal scarf and trailing end.
+ a.fillStyle='#78b7aa';a.strokeStyle=ink;a.lineWidth=10;a.beginPath();a.ellipse(250,305,52,20,-.12,0,Math.PI*2);a.fill();a.stroke();
+ const flutter=amp*7*Math.sin(phase*2)+gesture*4;
+ shape([[277,303],[316,310],[330+flutter,347],[301+flutter,350],[288,321]],'#66a99d',8);
+ a.save();a.translate(256,193);a.rotate((-0.025*amp*Math.sin(phase))-.035*gesture);
+ const face=a.createRadialGradient(-35,-48,15,0,5,128);face.addColorStop(0,'#fffbed');face.addColorStop(1,'#e9dfd2');
+ a.fillStyle=face;a.strokeStyle=ink;a.lineWidth=12;a.beginPath();a.ellipse(0,0,121,111,0,0,Math.PI*2);a.fill();a.stroke();
+ a.fillStyle='#80513b';a.beginPath();a.moveTo(-119,-18);a.quadraticCurveTo(-112,-105,-32,-108);a.lineTo(-18,-130);a.lineTo(0,-110);a.lineTo(32,-124);a.lineTo(36,-105);a.quadraticCurveTo(112,-99,120,-19);a.quadraticCurveTo(52,-68,-26,-62);a.lineTo(-83,-43);a.closePath();a.fill();a.stroke();
+ line([[31,-93],[61,-83],[79,-67]],5,'#bc825d');
+ const blush=a.createRadialGradient(-45,34,1,-45,34,23);blush.addColorStop(0,'#eab1a48c');blush.addColorStop(1,'#eab1a400');a.fillStyle=blush;a.fillRect(-70,10,50,50);
+ const blink=((t+.65)%4.3)<.11,eyeY=8-lookUp*11;
+ a.fillStyle=ink;for(const x of [-19,49]){a.beginPath();a.ellipse(x+lookUp*2,eyeY,8,blink?1.8:14,0,0,Math.PI*2);a.fill()}
+ line([[-34,-17-lookUp*9],[-8,-22-lookUp*9]],7);line([[36,-22-lookUp*9],[62,-17-lookUp*9]],7);
+ a.strokeStyle=ink;a.lineWidth=6;a.beginPath();if(gesture>.35||lookUp>.6){a.ellipse(24,45,8,10,0,0,Math.PI*2)}else{a.moveTo(9,43);a.quadraticCurveTo(24,54,39,43)}a.stroke();
+ a.restore();a.restore();a.restore();ct.needsUpdate=true;
+}
 const shadow=new T.Mesh(new T.CircleGeometry(.43,32),new T.MeshBasicMaterial({color:0x292019,transparent:true,opacity:.24,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.scale.set(1,.48,1);shadow.position.set(-2,.025,0);s.add(shadow);let playing=true,t=0,last=performance.now(),lastDraw=-1;const seek=document.createElement("input");seek.type="range";seek.min=0;seek.max=16;seek.step=.01;seek.style.width="70%";document.body.append(seek);seek.oninput=()=>{t=Number(seek.value)};const quality=document.createElement('button');quality.textContent='Quality: High';let high=true;quality.onclick=()=>{high=!high;r.setSize(high?720:540,high?1280:960);quality.textContent=high?'Quality: High':'Quality: Balanced'};document.body.append(quality);const restart=document.createElement("button");restart.textContent="Restart";restart.onclick=()=>{t=0};document.body.append(restart);document.querySelector('#play').onclick=()=>playing=!playing;// V1.7: deterministic sidewalk collision and grounded sprite anchor.
 // All blockers are measured in the same world units as the existing geometry.
 const actorRadius=.79, clearance=.025;
@@ -200,6 +252,6 @@ function updateCinematicCamera(seconds){
  if(Math.abs(cam.fov-q.fov)>1e-6){cam.fov=q.fov;cam.updateProjectionMatrix()}
  cam.lookAt(q.tx,q.ty,q.tz);
 }
-function frame(now){if(playing)t+=Math.min(.25,Math.max(0,(now-last)/1000));last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=2.25*(m.moving?1:1+.004*Math.sin(t*3));updateCinematicCamera(t);actor.rotation.y=Math.atan2(cam.position.x-m.x,cam.position.z-m.z);const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){draw(t,m.moving,m.distance,m.dir,m.moving?0:1,gesture);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(worldTime(t));updateDisplayClocks(worldTime(t));updateDust(worldTime(t));for(const l of windLeaves){const w=worldTime(t);l.m.position.x=l.x+.035*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+.025*Math.cos(w*1.2+l.phase);l.m.rotation.z=.045*Math.sin(w*1.5+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(t);updateTimeFX(t);clockLabel.textContent=m.phase<5?'':m.phase<6?'ร้านขายเวลา?':m.phase<9?'ทำไมทุกอย่างถึงหยุดนิ่ง...':m.phase<12?'เวลาของเมืองกลับมาเดินอีกครั้ง':'';seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.10.1 reference storefront palette, not full episode';
+function frame(now){if(playing)t+=Math.min(.25,Math.max(0,(now-last)/1000));last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(t);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(t,m.moving,m.distance,m.dir,m.moving?0:1,gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(worldTime(t));updateDisplayClocks(worldTime(t));updateDust(worldTime(t));for(const l of windLeaves){const w=worldTime(t);l.m.position.x=l.x+.035*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+.025*Math.cos(w*1.2+l.phase);l.m.rotation.z=.045*Math.sin(w*1.5+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(t);updateTimeFX(t);clockLabel.textContent=m.phase<5?'':m.phase<6?'ร้านขายเวลา?':m.phase<9?'ทำไมทุกอย่างถึงหยุดนิ่ง...':m.phase<12?'เวลาของเมืองกลับมาเดินอีกครั้ง':'';seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.10.2 long-limb rig and planted stance, not full episode';
 }catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
 </script></html>
