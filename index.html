@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.10.7</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.10.8</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
 try {
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
@@ -278,7 +278,7 @@ const safeEnd=sweep(pathStart,pathEnd);
 const routeLength=Math.hypot(safeEnd.x-pathStart.x,safeEnd.z-pathStart.z);
 function sampleMotion(seconds){
  const p=((seconds%16)+16)%16;
- const forward=p<5,back=p>=9;
+ const forward=p<5,back=false;
  const q=forward?p/5:back?(p-9)/7:1;
  const ramp=.09;const travel=q<ramp?q*q/(2*ramp*(1-ramp)):q>1-ramp?1-(1-q)*(1-q)/(2*ramp*(1-ramp)):(q-ramp/2)/(1-ramp);
  const u=forward?travel:back?1-travel:1;
@@ -327,7 +327,10 @@ for(let j=0;j<12;j++){const q=j*Math.PI/6,tick=new T.Mesh(new T.BoxGeometry(radi
 for(let k=0;k<2;k++){const pivot=new T.Group();pivot.position.z=.035;g.add(pivot);const len=radius*(k?.68:.45),hand=new T.Mesh(new T.BoxGeometry(radius*.055,len,.02),new T.MeshBasicMaterial({color:0x453126}));hand.position.y=len*.5;pivot.add(hand);interiorClocks.push({pivot,speed:k?.8:.12,phase:index*.87});}}
 for(let j=0;j<8;j++)interiorClock(-3.5+j,3.42+(j%2)*.25,-3.48,.32+(j%3)*.07,j);
 for(let side of [-1,1])for(let j=0;j<3;j++)interiorClock(side*3.35,.65+j*.80,-2.32,.24,j+side*3);
-const pocket=new T.Group();interior.add(pocket);pocket.position.set(.8,1.26,-1.48);
+// Display pedestal: top supports the pocket watch at the exact wrist-contact pose.
+ib(.64,1.04,.70,1.02,.52,.20,0x79503b,wood);
+ib(.76,.15,.78,1.02,1.115,.20,0xb88d5b,wood);
+const pocket=new T.Group();interior.add(pocket);pocket.position.set(.7455078125,1.39296875,.59);
 const pocketBody=new T.Mesh(new T.CylinderGeometry(.20,.20,.075,48),new T.MeshStandardMaterial({color:0xcda45c,metalness:.7,roughness:.28}));pocketBody.rotation.x=Math.PI/2;pocket.add(pocketBody);
 const pocketFace=new T.Mesh(new T.CircleGeometry(.162,40),new T.MeshBasicMaterial({color:0xffe9b6}));pocketFace.position.z=.041;pocket.add(pocketFace);
 for(let j=0;j<12;j++){const q=j*Math.PI/6,m=new T.Mesh(new T.BoxGeometry(.012,.023,.008),new T.MeshBasicMaterial({color:0x594128}));m.position.set(Math.sin(q)*.133,Math.cos(q)*.133,.047);m.rotation.z=-q;pocket.add(m);}
@@ -336,16 +339,16 @@ function renderInterior(p){
  const q=p-10,progress=smooth01(q/4),dist=2.6*progress,walk=q<4;
  const x=-2.25+dist,z=.56;iactor.position.set(x,.025,z);ishadow.position.set(x,.028,z);
  const weight=walk?Math.min(smooth01(dist/.4),smooth01((2.6-dist)/.4)):0;
- const reach=smooth01((q-5)/1.3)*(1-smooth01((q-10)/1.5));
+ const reach=smooth01((q-5)/1.3)*(1-.56*smooth01((q-6.6)/1.4));
  draw(p,walk,dist,1,q>4?.45:0,reach,weight);
  for(const h of interiorClocks)h.pivot.rotation.z=-(q*h.speed+h.phase);
- pocketHand.rotation.z=-q*1.6;
+ const attached=q>=6.3;const wristX=x+(331+reach*60-256)*rigWidth/512,wristY=.025+(groundPixel-(438-reach*130))*rigHeight/768;const contactX=.35+(331+60-256)*rigWidth/512,contactY=.025+(groundPixel-(438-130))*rigHeight/768;pocket.position.set(attached?wristX:contactX,attached?wristY:contactY,.60);pocket.rotation.z=attached?-.12*Math.sin((q-6.3)*2)*Math.exp(-(q-6.3)*.55):0;pocketHand.rotation.z=q<6.3?-q*1.6:-6.3*1.6+(q-6.3)*1.6;
  if(q<4){icam.position.set(x+.28,1.6,3.55);icam.fov=64;icam.lookAt(x,1.3,.56)}
  else if(q<9){icam.position.set(.52,1.64,3.60);icam.fov=61;icam.lookAt(.45,1.37,.15)}
  else{icam.position.set(.5,1.77,3.48);icam.fov=63;icam.lookAt(.40,1.43,.25)}
- icam.updateProjectionMatrix();clockLabel.textContent=q<4?'ข้างในร้านมีนาฬิกานับไม่ถ้วน':q<9?'นาฬิกาเรือนนี้...':'ทำไมเข็มนาฬิกาถึงเดินย้อนกลับ?';
+ icam.updateProjectionMatrix();clockLabel.textContent=q<4?'ข้างในร้านมีนาฬิกานับไม่ถ้วน':q<6.3?'นาฬิกาเรือนนี้...':'ทำไมเข็มนาฬิกาถึงเดินย้อนกลับ?';
  seek.value=p;r.render(interior,icam);
 }
-function frame(now){if(playing)t+=Math.min(.25,Math.max(0,(now-last)/1000));last=now;const episodeTime=((t%24)+24)%24;if(episodeTime>=10){renderInterior(episodeTime);requestAnimationFrame(frame);return;}const m=sampleMotion(episodeTime);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(episodeTime);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(t,m.moving,m.distance,m.dir,m.moving?0:1,gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(worldTime(t));updateDisplayClocks(worldTime(t));updateDust(worldTime(t));for(const l of windLeaves){const w=worldTime(t);l.m.position.x=l.x+.035*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+.025*Math.cos(w*1.2+l.phase);l.m.rotation.z=.045*Math.sin(w*1.5+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(t);updateMood(m.phase);updateDoor(m.phase);updateTimeFX(episodeTime);clockLabel.textContent=m.phase<5?'':m.phase<6?'ร้านขายเวลา?':m.phase<9?'ทำไมทุกอย่างถึงหยุดนิ่ง...':m.phase<10?'ประตูร้านเปิดออก...':'';seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.10.7 interior scene preview, 24 seconds';
+function frame(now){if(playing)t+=Math.min(.25,Math.max(0,(now-last)/1000));last=now;const episodeTime=((t%24)+24)%24;if(episodeTime>=10){renderInterior(episodeTime);requestAnimationFrame(frame);return;}const m=sampleMotion(episodeTime);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(episodeTime);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(t,m.moving,m.distance,m.dir,m.moving?0:1,gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(worldTime(episodeTime));updateDisplayClocks(worldTime(episodeTime));updateDust(worldTime(episodeTime));for(const l of windLeaves){const w=worldTime(episodeTime);l.m.position.x=l.x+.035*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+.025*Math.cos(w*1.2+l.phase);l.m.rotation.z=.045*Math.sin(w*1.5+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(episodeTime);updateMood(m.phase);updateDoor(m.phase);updateTimeFX(episodeTime);clockLabel.textContent=m.phase<5?'':m.phase<6?'ร้านขายเวลา?':m.phase<9?'ทำไมทุกอย่างถึงหยุดนิ่ง...':m.phase<10?'ประตูร้านเปิดออก...':'';seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.10.8 wrist-linked watch interaction, 24 seconds';
 }catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
 </script></html>
