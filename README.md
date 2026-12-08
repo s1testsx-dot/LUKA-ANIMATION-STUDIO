@@ -35,3 +35,8 @@ Run `node studio-tests.mjs` in the repository. Test doubles exercise scene/pose 
 - [EP.02 screening page](https://s1testsx-dot.github.io/LUKA-ANIMATION-STUDIO/ep02.html?v=1.27.1)
 - Separate 60-second film built on the EP.01 player, original watch geometry, character rig, post-processing shader pipeline and approved Classic SFX bank. New station and chamber use existing PBR material kit and reflection environments. New shot timing and audio cues are authored separately. The old Studio remains an independent draft editor and does not edit the cinematic screening page.
 - PASS: JavaScript syntax; 3600 timeline numeric samples; original rig, watch, post shader and SFX bank source parity; EP.01 file unchanged. NOT TESTED: actual GPU playback and browser audio/export. Local DNS resolution for Three.js CDN and GitHub Pages failed.
+
+## Offline Audio V1.4.3
+- [EP01 V1.20.2](https://s1testsx-dot.github.io/LUKA-ANIMATION-STUDIO/index.html?v=1.20.2) and [EP02 V1.27.2](https://s1testsx-dot.github.io/LUKA-ANIMATION-STUDIO/ep02.html?v=1.27.2).
+- Select the local `luka-offline-pack.mjs` from V1.4.3 in either film, then press Sound. Both pages verify seven SHA-256 digests and decode the approved original recordings. Verified bytes are cached locally in IndexedDB when available; no audio network requests or synthesis.
+- [Audio credits](AUDIO_CREDITS.md), [audio QA](OFFLINE_AUDIO_QA.md). Original film visual sections retained.
