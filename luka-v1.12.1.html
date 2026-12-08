@@ -1,0 +1,490 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.12.1</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="build" style="font:600 13px system-ui;color:#eac987;margin:6px">V1.12.1 • 40 seconds • English Edition</div><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+try {
+const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
+const s=new T.Scene();s.background=new T.Color(0x91b3c8);const cam=new T.PerspectiveCamera(42,9/16,.1,100);s.add(new T.HemisphereLight(0xfff3db,0x687b88,2));const sun=new T.DirectionalLight(0xffe1b4,3);sun.position.set(-6,12,7);sun.castShadow=true;s.add(sun);
+function box(w,h,d,x,y,z,c){const o=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:c}));o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;s.add(o);return o}
+box(40,.2,30,0,-.1,0,0x99938a);box(40,.02,5,0,.01,4,0x333b42);
+for(let i=-3;i<=3;i++){let x=i*5;box(4.8,5,4,x,2.5,-4,0xa36b51);box(5,.2,4.3,x,5,-4,0xbcb4a1);for(let a of [-1.3,1.3]){box(1.2,1.5,.12,x+a,3.5,-1.93,0x65472f);box(.96,1.26,.15,x+a,3.5,-1.83,0x416d82)}}
+// V1.10.6: articulated storefront door, recessed opening and brass hardware.
+for(const x of [-1.475,1.475])box(1.75,2.4,.2,x,1.2,-1.75,0x8c6650);
+box(1.2,.24,.2,0,2.28,-1.75,0x8c6650);
+box(1.18,2.16,.025,0,1.08,-1.88,0x29272b);
+for(const x of [-.62,.62])box(.10,2.16,.19,x,1.08,-1.55,0x47787d);
+box(1.34,.12,.19,0,2.18,-1.55,0x47787d);
+const shopDoor=new T.Group();shopDoor.position.set(-.575,0,-1.47);s.add(shopDoor);
+function doorPart(w,h,d,x,y,z,color){const o=box(w,h,d,0,0,0,color);shopDoor.add(o);o.position.set(x,y,z);return o;}
+doorPart(1.15,2.04,.11,.575,1.02,0,0x9a7057);
+doorPart(.90,1.02,.045,.575,1.43,.07,0x3d6278);
+doorPart(.95,.065,.06,.575,1.43,.095,0xa8896b);
+doorPart(.07,1.02,.06,.575,1.43,.095,0xa8896b);
+doorPart(.89,.56,.04,.575,.43,.074,0x805741);
+doorPart(.055,.15,.07,1.02,.98,.11,0xbca064);
+doorPart(.12,.045,.14,.99,1.02,.16,0xe3bb66);
+const doorwayGlow=new T.PointLight(0xffc77b,0,3.2,2);doorwayGlow.position.set(0,1.15,-1.1);s.add(doorwayGlow);
+function updateDoor(p){const opened=smooth01((p-7.3)/1.3)*(1-smooth01((p-10)/1.4));shopDoor.rotation.y=-1.15*opened;doorwayGlow.intensity=8*opened;}
+
+function sign(){let c=document.createElement('canvas');c.width=1024;c.height=256;let a=c.getContext('2d');a.fillStyle='#376773';a.fillRect(0,0,1024,256);for(let i=0;i<1200;i++){a.fillStyle=i%2?'#ffffff09':'#0000000d';a.fillRect((i*127)%1024,(i*73)%256,3,7)}a.strokeStyle='#244c56';a.lineWidth=12;a.strokeRect(10,10,1004,236);a.fillStyle='#f4e5ca';a.font='bold 75px sans-serif';a.textAlign='center';a.fillText('THE TIME SHOP',512,118);a.font='bold 30px sans-serif';a.fillText('MINUTES / HOURS / YEARS',512,190);let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;let m=new T.Mesh(new T.PlaneGeometry(4,.95),new T.MeshBasicMaterial({map:t}));m.position.set(0,2.8,-1.4);s.add(m)}sign();
+
+// Procedural facade and paving detail, no external art.
+let seed=123;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+function tex(kind){let c=document.createElement('canvas');c.width=c.height=512;let p=c.getContext('2d');p.fillStyle=kind==='brick'?'#927969':'#8d8478';p.fillRect(0,0,512,512);let h=kind==='brick'?48:128,w=kind==='brick'?112:128;for(let y=0;y<512;y+=h)for(let x=-w;x<512;x+=w){let v=rand()*25|0;p.fillStyle=kind==='brick'?'rgb('+(135+v)+','+(78+v)+','+(53+v)+')':'rgb('+(118+v)+','+(112+v)+','+(102+v)+')';p.fillRect(x+(y/h%2)*w/2+3,y+3,w-6,h-6)}for(let i=0;i<15000;i++){p.fillStyle=rand()>.5?'#ffffff12':'#00000018';p.fillRect(rand()*512,rand()*512,2,2)}let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;return t}
+const brick=tex('brick'),pave=tex('pave');brick.repeat.set(2,2);pave.repeat.set(16,12);
+for(const o of s.children){if(o.isMesh&&o.geometry.type==='BoxGeometry'){let q=o.geometry.parameters;if(q.height===5){o.material.map=brick;o.material.color.set(0xffffff)}if(q.width===40&&q.depth===30){o.material.map=pave;o.material.color.set(0xffffff)}}}
+for(let i=-3;i<=3;i++){let x=i*5;for(let a of [-1.3,1.3]){box(1.5,.14,.38,x+a,2.67,-1.65,0xd2c4a7);box(.07,1.26,.18,x+a,3.5,-1.72,0xc8b89a);box(.96,.07,.18,x+a,3.5,-1.72,0xc8b89a)}box(4.9,.16,.4,x,4.8,-1.7,0xd2c4a7)}
+for(let x of [-3,3]){box(.14,3,.14,x,1.5,1.48,0x263337);box(.48,.4,.48,x,3,1.48,0xffd69a);box(.6,.12,.6,x,3.26,1.48,0x263337);let l=new T.PointLight(0xffc17a,3,5);l.position.set(x,2.9,1.48);s.add(l)}
+for(let x of [-2.2,2.2]){box(.55,.45,.55,x,.225,-1.1,0x795747);for(let i=0;i<12;i++){let m=new T.Mesh(new T.IcosahedronGeometry(.15+rand()*.12,1),new T.MeshStandardMaterial({color:0x426b39}));m.position.set(x+(rand()-.5)*.45,.5+rand()*.4,-1.1+(rand()-.5)*.45);s.add(m)}}
+
+sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-10;sun.shadow.camera.right=10;sun.shadow.camera.top=10;sun.shadow.camera.bottom=-10;
+r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.02;
+
+
+// V1.4: layered architectural detailing and procedural surface relief
+function surface(kind){const cv=document.createElement('canvas');cv.width=cv.height=256;const p=cv.getContext('2d');p.fillStyle=kind==='wood'?'#78523a':'#8e8b83';p.fillRect(0,0,256,256);for(let i=0;i<1800;i++){let x=rand()*256,y=rand()*256;p.strokeStyle=rand()>.5?'#ffffff20':'#00000025';p.beginPath();p.moveTo(x,y);p.lineTo(x+(kind==='wood'?2:rand()*5),y+(kind==='wood'?20+rand()*80:rand()*5));p.stroke()}let tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;return tx}
+const wood=surface('wood'),stone=surface('stone');wood.anisotropy=stone.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());
+function detail(w,h,d,x,y,z,color,map){let o=box(w,h,d,x,y,z,color);if(map){o.material.map=map;o.material.bumpMap=map;o.material.bumpScale=.018;o.material.roughness=.78;}return o}
+for(let i=-3;i<=3;i++){let x=i*5;detail(4.8,.28,.3,x,.14,-1.78,0xc8b9a3,stone);for(let a of [-2.25,2.25]){detail(.19,4.65,.27,x+a,2.5,-1.74,0xc8b9a3,stone);detail(.32,.19,.36,x+a,4.65,-1.7,0xd6c7b1,stone)}for(let a of [-1.3,1.3]){detail(1.35,.13,.35,x+a,4.35,-1.68,0xd0c0a5,stone)}}
+for(let x of [-1.95,1.95]){detail(.17,2.3,.32,x,1.15,-1.43,0x47787d,wood);detail(1.25,1.28,.16,x*.72,1.22,-1.48,0x567d87);for(let j of [-.55,.55])detail(.07,1.4,.2,x*.72+j,1.22,-1.35,0x76503a,wood);detail(1.25,.07,.2,x*.72,1.22,-1.35,0x76503a,wood)}
+detail(4.5,.18,.8,0,2.42,-1.25,0x416e74,wood);
+for(let j=0;j<15;j++){detail(.25,.09,.85,-2.1+j*.3,2.54,-1.25,j%2?0x527f83:0x426e74)}
+for(let x of [-6,6]){detail(1.6,.12,.48,x,.65,-1.12,0xffffff,wood);for(let k of [-.6,.6])detail(.09,.65,.35,x+k,.325,-1.12,0x354044);for(let j=0;j<3;j++)detail(1.6,.13,.08,x,.85+j*.16,-1.36,0xffffff,wood)}
+// Soft daylight and cool sky fill.
+s.fog=new T.Fog(0xc3d9e7,22,58);s.background.set(0xa8bdc9);sun.color.set(0xffe0b0);sun.intensity=2.7;sun.shadow.normalBias=.035;sun.shadow.bias=-.0002;sun.shadow.radius=3;
+const fill=new T.DirectionalLight(0xa9d5ff,.85);fill.position.set(6,5,-3);s.add(fill);
+const warm=new T.PointLight(0xffc27d,5,5);warm.position.set(0,2,-.65);s.add(warm);
+brick.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());pave.anisotropy=brick.anisotropy;
+for(const o of s.children){if(o.isMesh&&o.material.map===brick){o.material.bumpMap=brick;o.material.bumpScale=.025;o.material.roughness=.92}if(o.isMesh&&o.material.map===pave){o.material.bumpMap=pave;o.material.bumpScale=.012}}
+
+ // V1.5: street dressing, procedural foliage and moving traffic.
+function cylinder(rt,rb,h,x,y,z,color){let m=new T.Mesh(new T.CylinderGeometry(rt,rb,h,10),new T.MeshStandardMaterial({color,roughness:.85}));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;s.add(m);return m}
+// V1.8.4: layered procedural trees, street furniture and curb detailing.
+const bark=surface('wood');
+const leafGeo=new T.IcosahedronGeometry(1,2);const windLeaves=[];
+const leafMats=[0x315c3d,0x52833d,0x79a74b,0xa1b95b].map(color=>new T.MeshStandardMaterial({color,roughness:.95,flatShading:true}));
+function branch(from,to,r1,r2){const A=new T.Vector3(...from),B=new T.Vector3(...to),v=B.clone().sub(A);const m=new T.Mesh(new T.CylinderGeometry(r2,r1,v.length(),9),new T.MeshStandardMaterial({color:0x79583e,map:bark,bumpMap:bark,bumpScale:.025,roughness:.95}));m.position.copy(A.clone().add(B).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());m.castShadow=m.receiveShadow=true;s.add(m)}
+for(const x of [-8,-4.8,4.8,8]){
+ const z=1.15;branch([x,0,z],[x+.08,2.65,z],.18,.075);
+ for(let j=0;j<5;j++){const angle=j*2.4,dx=Math.cos(angle)*.62,dz=Math.sin(angle)*.52;branch([x,1.65+j*.12,z],[x+dx,2.8+j*.09,z+dz],.075,.027);
+ for(let k=0;k<4;k++){const m=new T.Mesh(leafGeo,leafMats[(j+k)%4]);m.position.set(x+dx+(rand()-.5)*.65,2.75+j*.09+rand()*.6,z+dz+(rand()-.5)*.65);m.scale.set(.48+rand()*.24,.42+rand()*.24,.45+rand()*.24);m.rotation.y=rand()*6.28;m.castShadow=true;s.add(m);windLeaves.push({m,x:m.position.x,z:m.position.z,phase:rand()*6.28})}}
+ box(.74,.06,.74,x,.03,z,0x746650);
+}
+for(let x=-18;x<18;x+=3)box(1.35,.015,.08,x,.035,4,0xd6c9a4);
+for(let x=-19;x<20;x+=1.25){detail(1.22,.11,.20,x,.055,1.52,0xb8b0a1,stone);detail(1.22,.11,.20,x,.055,6.48,0xb8b0a1,stone)}
+for(let x of [-4,4]){cylinder(.25,.22,.65,x,.325,-.65,0x394b49);cylinder(.28,.28,.07,x,.69,-.65,0x273936);for(let j=0;j<8;j++){let q=j*Math.PI/4;box(.035,.53,.035,x+Math.cos(q)*.24,.33,-.65+Math.sin(q)*.24,0x52625c)}box(.19,.055,.08,x,.75,-.65,0x273936)}
+// V1.8.7: art-directed shop accents and grounded architectural detail.
+// Window display: miniature clock faces, hands and brass rims, behind the facade plane.
+const clockHands=[];
+for(const x of [-1.4,1.4]){
+ const g=new T.Group();g.position.set(x,1.28,-1.24);s.add(g);
+ const rim=new T.Mesh(new T.CircleGeometry(.30,48),new T.MeshStandardMaterial({color:0xb58b48,metalness:.55,roughness:.35}));g.add(rim);
+ const face=new T.Mesh(new T.CircleGeometry(.265,48),new T.MeshBasicMaterial({color:0xffe8b5}));face.position.z=.012;g.add(face);
+ for(let j=0;j<12;j++){const q=j*Math.PI/6;const tick=new T.Mesh(new T.BoxGeometry(.014,.04,.008),new T.MeshBasicMaterial({color:0x503923}));tick.position.set(Math.sin(q)*.225,Math.cos(q)*.225,.023);tick.rotation.z=-q;g.add(tick)}
+ for(const len of [.12,.19]){const pivot=new T.Group();pivot.position.z=.032;const hand=new T.Mesh(new T.BoxGeometry(.018,len,.012),new T.MeshBasicMaterial({color:0x503923}));hand.position.y=len/2;pivot.add(hand);g.add(pivot);clockHands.push(pivot)}
+}
+function updateDisplayClocks(t){for(let i=0;i<clockHands.length;i++)clockHands[i].rotation.z=-t*(i%2?.7:.12)-i*.6;}
+const amber=new T.MeshStandardMaterial({color:0xe4bd79,emissive:0x9d5720,emissiveIntensity:.45,roughness:.65});
+for(const x of [-1.4,1.4]){
+ const pane=new T.Mesh(new T.PlaneGeometry(.93,1.02),amber);pane.position.set(x,1.22,-1.365);s.add(pane);
+ for(const d of [-.32,.32])box(.045,1.05,.045,x+d,1.22,-1.32,0x654b36);
+ box(.96,.045,.045,x,1.22,-1.32,0x654b36);
+}
+for(let i=-3;i<=3;i++){const x=i*5;detail(4.65,.12,.25,x,4.98,-1.67,0xb8a78c,stone);}
+// V1.8.1: code-built vehicle with distance-driven wheel rotation.
+const car=new T.Group();s.add(car);
+const paint=new T.MeshStandardMaterial({color:0x426e78,roughness:.38,metalness:.18});
+const glass=new T.MeshStandardMaterial({color:0x263f50,roughness:.25,metalness:.12,side:T.DoubleSide});
+const rubber=new T.MeshStandardMaterial({color:0x242529,roughness:.94});
+const hubMat=new T.MeshStandardMaterial({color:0xaeb8bb,roughness:.42,metalness:.32});
+const trim=new T.MeshStandardMaterial({color:0x30363a,roughness:.72});
+const headlight=new T.MeshStandardMaterial({color:0xffedc7,emissive:0xffd9a0,emissiveIntensity:.22});
+const taillight=new T.MeshStandardMaterial({color:0xc53c37,emissive:0xb32420,emissiveIntensity:.18});
+function carMesh(g,mat,x,y,z,parent=car){const m=new T.Mesh(g,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m}
+function carBox(w,h,d,x,y,z,mat,parent=car){return carMesh(new T.BoxGeometry(w,h,d),mat,x,y,z,parent)}
+function profile(points,depth,mat){const shape=new T.Shape();shape.moveTo(...points[0]);for(const p of points.slice(1))shape.lineTo(...p);shape.closePath();return carMesh(new T.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:.035,bevelSize:.035,bevelSegments:2,steps:1}),mat,0,0,-depth/2)}
+// +X is forward; wheels have transverse Z axles.
+profile([[-1.22,.35],[-1.22,.61],[-1.08,.70],[.88,.70],[1.22,.59],[1.24,.38],[1.10,.31],[-1.10,.31]],1.02,paint);
+profile([[-.84,.68],[-.56,1.13],[.35,1.13],[.81,.68]],.84,paint);
+for(const side of [-1,1]){
+ const z=side*.461;
+ const shape=new T.Shape();shape.moveTo(-.72,.73);shape.lineTo(-.49,1.07);shape.lineTo(.31,1.07);shape.lineTo(.67,.73);shape.closePath();
+ carMesh(new T.ShapeGeometry(shape),glass,0,0,z);
+ carBox(.065,.35,.035,-.04,.90,z,paint);
+ carBox(.19,.035,.035,.27,.66,side*.55,hubMat);
+ carBox(.19,.035,.035,-.47,.66,side*.55,hubMat);
+ carBox(.16,.10,.16,.63,.80,side*.57,paint);
+ carBox(.065,.13,.24,1.265,.53,side*.36,headlight);
+ carBox(.065,.13,.25,-1.265,.53,side*.36,taillight);
+}
+carBox(.09,.14,1.05,1.27,.35,0,trim);carBox(.09,.14,1.05,-1.27,.35,0,trim);
+carBox(.035,.10,.42,1.325,.50,0,trim);
+const wheelRadius=.29,wheels=[];
+for(const x of [-.79,.79])for(const side of [-1,1]){
+ const wheel=new T.Group();wheel.position.set(x,wheelRadius,side*.55);car.add(wheel);wheels.push(wheel);
+ const tire=carMesh(new T.CylinderGeometry(wheelRadius,wheelRadius,.20,24),rubber,0,0,0,wheel);tire.rotation.x=Math.PI/2;
+ const disc=carMesh(new T.CylinderGeometry(.177,.177,.025,20),trim,0,0,side*.111,wheel);disc.rotation.x=Math.PI/2;
+ const hub=carMesh(new T.CylinderGeometry(.065,.065,.03,16),hubMat,0,0,side*.13,wheel);hub.rotation.x=Math.PI/2;
+ for(let j=0;j<5;j++){const angle=j*Math.PI*2/5;const spoke=carBox(.13,.036,.024,Math.cos(angle)*.11,Math.sin(angle)*.11,side*.13,hubMat,wheel);spoke.rotation.z=angle}
+}
+const contact=new T.Mesh(new T.CircleGeometry(1,24),new T.MeshBasicMaterial({color:0x161c20,transparent:true,opacity:.17,depthWrite:false}));contact.rotation.x=-Math.PI/2;contact.scale.set(1.38,.71,1);contact.position.y=.006;car.add(contact);
+// Travel continuously across the street; wrap beyond road ends, outside camera view.
+const trafficSpeed=4,trafficPeriod=12,trafficStart=-20,trafficLane=3;
+function trafficAt(seconds){const p=((seconds%trafficPeriod)+trafficPeriod)%trafficPeriod;return {x:trafficStart+trafficSpeed*p,angle:-trafficSpeed*p/wheelRadius}}
+// V1.9: time-freeze story beat; clock stops while Luka reacts.
+// Ease world-clock velocity continuously to zero and back; integrate smoothstep.
+function worldTime(seconds){
+ const p=((seconds%24)+24)%24, a=4.35,b=5.15,d=8.65,e=9.45,freeze=(a+b)/2;
+ const integral=u=>u*u*u-.5*u*u*u*u;
+ if(p<a)return p;
+ if(p<b){const u=(p-a)/(b-a);return a+(b-a)*(u-integral(u));}
+ if(p<d)return freeze;
+ if(p<e){const u=(p-d)/(e-d);return freeze+(e-d)*integral(u);}
+ return freeze+(e-d)*.5+p-e;
+}
+function updateTraffic(seconds){const pose=trafficAt(seconds);car.position.set(pose.x,.022,trafficLane);for(const wheel of wheels)wheel.rotation.z=pose.angle}
+const clockLabel=document.createElement('div');clockLabel.style.cssText='position:absolute;bottom:7%;left:5%;right:5%;font:800 clamp(12px,2.4vh,19px) system-ui;color:white;text-shadow:0 2px 3px #000,0 0 5px #000;pointer-events:none;line-height:1.3;text-align:center;z-index:2';const stage=document.querySelector('#stage');stage.style.position='relative';stage.style.width='fit-content';stage.style.margin='auto';stage.append(clockLabel);
+const filmFade=document.createElement('div');filmFade.style.cssText='position:absolute;inset:0;background:#080b14;opacity:0;pointer-events:none;z-index:1';stage.append(filmFade);
+const filmTitle=document.createElement('div');filmTitle.style.cssText='position:absolute;top:7%;left:4%;right:4%;pointer-events:none;text-align:center;color:#ffecd1;text-shadow:0 2px 6px #101018;z-index:2;opacity:0;letter-spacing:.14em;font:800 clamp(14px,3.4vh,26px) system-ui';filmTitle.textContent='LUKA';const episodeTitle=document.createElement('span');episodeTitle.style.cssText='display:block;font-size:.53em;letter-spacing:.12em;margin-top:.4em';episodeTitle.textContent='THE TIME SHOP';filmTitle.append(episodeTitle);stage.append(filmTitle);
+function updateFilmOverlay(p){filmTitle.style.opacity=String(smooth01(p/.5)*(1-smooth01((p-2.4)/1.0)));filmFade.style.opacity=String(Math.max(1-smooth01(p/.55),smooth01((p-(episodeDuration-.85))/.85)));}
+const subtitleEN=document.createElement('span'),subtitleTH=document.createElement('span');for(const el of [subtitleEN,subtitleTH]){el.style.cssText='display:block;width:fit-content;max-width:100%;margin:2px auto;padding:3px 8px;background:rgba(10,12,20,.65);border-radius:5px;box-sizing:border-box';clockLabel.append(el)}subtitleTH.style.fontSize='.78em';subtitleTH.style.fontWeight='600';
+const subModes=['en','both','th','off'],subNames=['English','English + Thai','Thai','Off'];let subMode='en',lastCaption='';
+const subtitleButton=document.createElement('button');subtitleButton.textContent='Subtitles: English';subtitleButton.onclick=()=>{subMode=subModes[(subModes.indexOf(subMode)+1)%4];subtitleButton.textContent='Subtitles: '+subNames[subModes.indexOf(subMode)];lastCaption='';renderCaptions(((t%episodeDuration)+episodeDuration)%episodeDuration);};document.body.append(subtitleButton);
+const episodeDuration=40;
+const captions=[
+ [4.65,6.4,"A shop that sells time?","ร้านขายเวลา?"],
+ [6.4,8.6,"Why has everything stopped?","ทำไมทุกอย่างถึงหยุดนิ่ง..."],
+ [8.6,10,"The door opens by itself...","ประตูร้านเปิดออกเอง..."],
+ [10,14,"The shop is filled with clocks.","ข้างในร้านมีนาฬิกานับไม่ถ้วน"],
+ [14,16.3,"This watch...","นาฬิกาเรือนนี้..."],
+ [16.3,21,"Why is it ticking backwards?","ทำไมเข็มนาฬิกาถึงเดินย้อนกลับ?"],
+ [21,24,"Every clock is turning back...","นาฬิกาทุกเรือนกำลังเดินย้อนกลับ..."],
+ [24,27.5,"Wait. What's happening to the room?","เดี๋ยวนะ เกิดอะไรขึ้นกับห้องนี้?"],
+ [27.5,30,"Is this the power of time?","นี่คือพลังของเวลาเหรอ?"],
+ [30,33,"There's something inside...","มีบางอย่างอยู่ข้างใน..."],
+ [33,36,"A city suspended in time.","เมืองที่ถูกหยุดเวลาเอาไว้"],
+ [36,38.7,"Can I bring it back?","ฉันจะทำให้เวลากลับมาได้ไหม?"],
+ [38.7,40,"To be continued...","โปรดติดตามตอนต่อไป..."]
+];
+// V1.11.9: export synchronized subtitle files without external services.
+function srtTime(seconds){const ms=Math.round(seconds*1000);const h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')+','+String(ms%1000).padStart(3,'0');}
+function makeSRT(lang){return captions.map((cue,i)=>(i+1)+'\n'+srtTime(cue[0])+' --> '+srtTime(cue[1])+'\n'+cue[lang==='th'?3:2]).join('\n\n')+'\n';}
+for(const lang of ['en','th']){const b=document.createElement('button');b.textContent='SRT: '+lang.toUpperCase();b.onclick=()=>{const url=URL.createObjectURL(new Blob([makeSRT(lang)],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='LUKA_The_Time_Shop_'+lang+'.srt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);};document.body.append(b);}
+function renderCaptions(p){updateFilmOverlay(p);const cue=captions.find(c=>p>=c[0]&&p<c[1]),key=subMode+'|'+(cue?cue[0]:'none');if(key===lastCaption)return;lastCaption=key;subtitleEN.textContent=cue?cue[2]:'';subtitleTH.textContent=cue?cue[3]:'';subtitleEN.style.display=cue&&(subMode==='en'||subMode==='both')?'block':'none';subtitleTH.style.display=cue&&(subMode==='th'||subMode==='both')?'block':'none';}
+
+const roadDust=new T.Group();s.add(roadDust);const dustGeo=new T.SphereGeometry(.018,5,5),dustMat=new T.MeshBasicMaterial({color:0xffedc9,transparent:true,opacity:.24,depthWrite:false});const dust=[];
+for(let j=0;j<32;j++){const o=new T.Mesh(dustGeo,dustMat);roadDust.add(o);dust.push({o,x:-12+rand()*24,y:.25+rand()*3,z:-.2+rand()*1.4,phase:rand()*6.28})}
+function updateDust(t){for(const d of dust)d.o.position.set(d.x+.2*Math.sin(t*.35+d.phase),d.y+.12*Math.sin(t*.7+d.phase),d.z+.08*Math.cos(t*.5+d.phase))}
+const fx=new T.Group();s.add(fx);fx.position.set(0,1.12,.52);
+const fxMat=new T.MeshBasicMaterial({color:0xf4d28a,transparent:true,opacity:0,depthWrite:false});
+const ring=new T.Mesh(new T.RingGeometry(.97,1.005,64),fxMat);fx.add(ring);
+const motes=[];const moteGeo=new T.SphereGeometry(.025,6,6);
+for(let j=0;j<24;j++){const m=new T.Mesh(moteGeo,fxMat);fx.add(m);motes.push(m)}
+// V1.10.5: layered, grounded time magic, behind the character silhouette.
+const floorFX=new T.Group();floorFX.position.set(0,.055,.56);s.add(floorFX);
+const floorMat=new T.MeshBasicMaterial({color:0xffc36c,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending});
+const floorRings=[];for(let i=0;i<2;i++){const m=new T.Mesh(new T.RingGeometry(.92,1,64),floorMat.clone());m.rotation.x=-Math.PI/2;floorFX.add(m);floorRings.push(m);}
+const dial=new T.Group();dial.position.set(0,1.35,.36);s.add(dial);
+const dialMaterial=new T.MeshBasicMaterial({color:0xf4cc83,transparent:true,opacity:0,depthWrite:false});
+for(let i=0;i<12;i++){const a=i*Math.PI/6,tick=new T.Mesh(new T.BoxGeometry(.025,i%3===0?.14:.075,.008),dialMaterial);tick.position.set(Math.sin(a)*1.32,Math.cos(a)*1.32,0);tick.rotation.z=-a;dial.add(tick);}
+const fxLight=new T.PointLight(0xffc77b,0,5.8,2);fxLight.position.set(0,1.4,.4);s.add(fxLight);
+// Procedural clock sigil: all ornament drawn into one reusable texture.
+const sigilCanvas=document.createElement('canvas');sigilCanvas.width=sigilCanvas.height=512;const sg=sigilCanvas.getContext('2d');
+sg.translate(256,256);sg.strokeStyle='#ffd79c';sg.fillStyle='#fff0c7';sg.lineWidth=2;
+for(const radius of [96,154,181,218,232]){sg.beginPath();sg.arc(0,0,radius,0,Math.PI*2);sg.stroke();}
+for(let i=0;i<60;i++){const angle=i*Math.PI/30;sg.save();sg.rotate(angle);sg.lineWidth=i%5===0?5:2;sg.beginPath();sg.moveTo(0,-220);sg.lineTo(0,i%5===0?-184:-207);sg.stroke();sg.restore();}
+sg.font='bold 20px Georgia';sg.textAlign='center';sg.textBaseline='middle';
+const roman=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+for(let i=0;i<12;i++){const a=i*Math.PI/6;sg.fillText(roman[i],Math.sin(a)*166,-Math.cos(a)*166);}
+for(let i=0;i<8;i++){sg.save();sg.rotate(i*Math.PI/4);sg.beginPath();sg.moveTo(0,-101);sg.lineTo(12,-129);sg.lineTo(0,-151);sg.lineTo(-12,-129);sg.closePath();sg.stroke();sg.restore();}
+const sigilTex=new T.CanvasTexture(sigilCanvas);sigilTex.colorSpace=T.SRGBColorSpace;
+const sigilMat=new T.MeshBasicMaterial({map:sigilTex,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,toneMapped:false});
+const sigil=new T.Mesh(new T.PlaneGeometry(5.3,5.3),sigilMat);sigil.rotation.x=-Math.PI/2;sigil.position.set(0,.067,.56);s.add(sigil);
+const crestMat=sigilMat.clone(),crest=new T.Mesh(new T.PlaneGeometry(3.65,3.65),crestMat);crest.position.set(0,1.42,.28);s.add(crest);
+const pulseMat=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{progress:{value:0},energy:{value:0}},vertexShader:`varying vec2 p;void main(){p=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec2 p;uniform float progress;uniform float energy;void main(){float d=length(p);float r=.08+.84*progress;float band=exp(-pow((d-r)/.035,2.));float tail=exp(-pow((d-r)/.095,2.));float edge=1.-smoothstep(.88,1.,d);gl_FragColor=vec4(1.,.62,.20,(.65*band+.24*tail)*energy*edge);}`});
+const shock=new T.Mesh(new T.PlaneGeometry(14,14),pulseMat);shock.rotation.x=-Math.PI/2;shock.position.set(0,.071,.56);s.add(shock);
+// Instanced sparks use one draw call, with deterministic flight paths.
+const sparkMat=new T.MeshBasicMaterial({color:0xffdf9e,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false});
+const sparks=new T.InstancedMesh(new T.OctahedronGeometry(.028),sparkMat,64);sparks.frustumCulled=false;s.add(sparks);
+const sparkDummy=new T.Object3D();
+function updateGrandFX(p){
+ const rise=smooth01((p-4.35)/.8),fade=1-smooth01((p-8.15)/1.25),energy=rise*fade;
+ const pulse=smooth01((p-4.8)/1.6);
+ sigil.visible=crest.visible=shock.visible=sparks.visible=energy>.001;
+ sigilMat.opacity=.72*energy;crestMat.opacity=.42*energy;
+ sigil.rotation.z=(p-4.35)*.17;crest.rotation.z=-(p-4.35)*.23;
+ pulseMat.uniforms.progress.value=pulse;pulseMat.uniforms.energy.value=energy*(1-smooth01((p-6.1)/.65));
+ sparkMat.opacity=.9*energy;
+ for(let i=0;i<64;i++){const a=i*2.39996323+(p-4.35)*.46;const life=((i*.61803399+(p-4.35)*.29)%1+1)%1;const radius=.62+life*2.45;const scale=.5+1.15*Math.sin(Math.PI*life);
+ sparkDummy.position.set(Math.cos(a)*radius,.18+life*3.1,.56+Math.sin(a)*radius*.55);
+ sparkDummy.rotation.set(a,life*5,a*.5);sparkDummy.scale.set(scale,scale*1.7,scale);sparkDummy.updateMatrix();sparks.setMatrixAt(i,sparkDummy.matrix);}
+ sparks.instanceMatrix.needsUpdate=true;
+}
+function updateTimeFX(seconds){
+ const p=((seconds%16)+16)%16,active=p>=5&&p<9,u=Math.max(0,Math.min(1,(p-5)/4));
+ const env=active?Math.sin(Math.PI*u):0;
+ fx.visible=floorFX.visible=dial.visible=active;
+ fx.position.set(0,1.26,.34);fxMat.opacity=.4*env;ring.scale.setScalar(1+u*.85);ring.rotation.y=.08;
+ for(let j=0;j<motes.length;j++){const a=j*Math.PI*2/motes.length+u*.9,r=1.05+u*.5+.09*Math.sin(a*3);motes[j].position.set(Math.cos(a)*r,Math.sin(a)*r,.10*Math.sin(a*3));motes[j].scale.setScalar(.6+.6*Math.sin(a+u*4)**2);}
+ for(let i=0;i<2;i++){const q=(u+i*.28)%1,rr=.30+q*1.20;floorRings[i].scale.setScalar(rr);floorRings[i].material.opacity=.24*env*(1-q);}
+ dial.rotation.z=-u*.3;dialMaterial.opacity=.48*env;fxLight.intensity=18*env;updateGrandFX(p);
+}
+
+// V1.9.6: procedural sky dome with horizon gradient and layered cloud silhouettes.
+// Distant skyline adds depth behind the existing street, outside the walking corridor.
+for(let i=0;i<18;i++){const x=-34+i*4.1,h=3+rand()*5;const o=box(3.5,h,3,x,h/2,-13-rand()*5,[0x8299aa,0x9baeb9,0xa9b7bf][i%3]);o.castShadow=false;for(let j=0;j<Math.floor(h/1.3);j++){const trim=box(3.55,.07,.07,x,.8+j*1.3,o.position.z+1.53,0xbac6ce);trim.castShadow=false;}}
+const sky=new T.Mesh(new T.SphereGeometry(65,32,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{clock:{value:0},mood:{value:0}},vertexShader:`varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 vDir;uniform float clock;uniform float mood;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+void main(){vec3 d=normalize(vDir);float h=max(d.y,0.);vec3 col=mix(vec3(.79,.87,.94),vec3(.12,.43,.78),pow(h,.65));vec2 uv=d.xz/max(.12,d.y+.18)*2.8+vec2(clock*.012,0.);float n=noise(uv)*.55+noise(uv*2.1)*.28+noise(uv*4.3)*.12;float cloud=smoothstep(.49,.70,n)*smoothstep(.02,.18,h);col=mix(col,vec3(1.,.97,.90),cloud*.88);float glow=pow(max(dot(d,normalize(vec3(-.6,.65,.45))),0.),24.);col=mix(col,vec3(1.,.83,.57),glow*.36);vec3 dusk=mix(vec3(.39,.48,.65),vec3(.075,.12,.24),pow(h,.6));dusk=mix(dusk,vec3(.51,.55,.68),cloud*.42);col=mix(col,dusk,mood);gl_FragColor=vec4(col,1.);}` }));sky.frustumCulled=false;sky.renderOrder=-100;s.add(sky);
+// V1.10.4: selectable cinematic twilight with coordinated practical lighting.
+let twilight=false;
+const moodButton=document.createElement('button');moodButton.textContent='Lighting: Story';moodButton.onclick=()=>{twilight=!twilight;moodButton.textContent=twilight?'Lighting: Twilight':'Lighting: Story'};document.body.append(moodButton);
+const hemi=s.children.find(o=>o.isHemisphereLight);
+const dayFog=new T.Color(0xc3d9e7),nightFog=new T.Color(0x586782),daySun=new T.Color(0xffe0b0),nightSun=new T.Color(0xa9bde8);
+const lanternTexCanvas=document.createElement('canvas');lanternTexCanvas.width=lanternTexCanvas.height=128;const lg=lanternTexCanvas.getContext('2d'),grad=lg.createRadialGradient(64,64,0,64,64,64);grad.addColorStop(0,'rgba(255,191,94,.9)');grad.addColorStop(.23,'rgba(255,169,63,.4)');grad.addColorStop(1,'rgba(255,141,33,0)');lg.fillStyle=grad;lg.fillRect(0,0,128,128);
+const glowTexture=new T.CanvasTexture(lanternTexCanvas);glowTexture.colorSpace=T.SRGBColorSpace;
+const lanternGlow=[];
+for(const x of [-3,3]){const g=new T.Sprite(new T.SpriteMaterial({map:glowTexture,transparent:true,opacity:.12,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false}));g.position.set(x,3,1.48);g.scale.set(1.65,1.65,1);s.add(g);lanternGlow.push(g);}
+const practicalLights=s.children.filter(o=>o.isPointLight&&Math.abs(o.position.x)===3);
+function updateMood(p){
+ const dramatic=smooth01((p-5)/1.1)*(1-smooth01((p-8.2)/.8));
+ const mood=twilight?.92:dramatic*.68;
+ sky.material.uniforms.mood.value=mood;
+ s.fog.color.copy(dayFog).lerp(nightFog,mood);
+ sun.color.copy(daySun).lerp(nightSun,mood);sun.intensity=3.15-2.75*mood;
+ fill.intensity=.72-.38*mood;if(hemi)hemi.intensity=1.18-.80*mood;
+ warm.intensity=6+13*mood;for(const l of practicalLights)l.intensity=4+10*mood;
+ for(const g of lanternGlow)g.material.opacity=.12+.65*mood;
+}
+const c=document.createElement('canvas');c.width=512;c.height=768;const a=c.getContext('2d'),ct=new T.CanvasTexture(c);ct.colorSpace=T.SRGBColorSpace;const actor=new T.Mesh(new T.PlaneGeometry(1,1).translate(0,336/768,0),new T.MeshBasicMaterial({map:ct,transparent:true,alphaTest:.025,side:T.DoubleSide,depthWrite:true,toneMapped:false}));actor.scale.set(1.5,2.55,1);s.add(actor);
+// V1.10.2: planar character rig, distance-driven stance and swing, two-link knees.
+const rigWidth=1.5, rigHeight=2.55, groundPixel=720;
+function gaitFoot(distance,offset,strength,hip){
+ const cycle=1.30, stance=.56, px=512/rigWidth, p=((distance/cycle+offset)%1+1)%1;
+ const span=cycle*stance*px, swing=1-stance;
+ let dx,lift=0;
+ if(p<stance){dx=span*.5-p*cycle*px;}
+ else{const u=(p-stance)/swing,u2=u*u,u3=u2*u;
+ const m=-cycle*px*swing;
+ dx=(2*u3-3*u2+1)*(-span*.5)+(u3-2*u2+u)*m+(-2*u3+3*u2)*(span*.5)+(u3-u2)*m;
+ lift=55*Math.pow(Math.sin(Math.PI*u),1.5);}
+ return {x:hip+dx*strength,y:groundPixel-lift*strength};
+}
+function draw(t,walking=true,distance=0,dir=1,lookUp=0,gesture=0,strength=1,surprise=0){
+ a.clearRect(0,0,512,768);a.lineCap='round';a.lineJoin='round';
+ const ink='#28252a',phase=distance/1.30*Math.PI*2,amp=walking?strength:0;
+ const bob=-9*Math.cos(phase*2)*amp,lean=amp*8, swing=Math.sin(phase)*amp;
+ a.save();if(dir<0){a.translate(512,0);a.scale(-1,1)}
+ function line(p,w=13,col=ink){a.strokeStyle=col;a.lineWidth=w;a.beginPath();a.moveTo(...p[0]);for(const v of p.slice(1))a.lineTo(...v);a.stroke()}
+ function shape(points,fill,w=12){a.fillStyle=fill;a.strokeStyle=ink;a.lineWidth=w;a.beginPath();a.moveTo(...points[0]);for(const v of points.slice(1))a.lineTo(...v);a.closePath();a.fill();a.stroke()}
+ function limb(hip,offset,back){
+ const foot=gaitFoot(distance,offset,amp,hip),hx=hip,hy=464+bob,fx=foot.x,fy=foot.y-7;
+ const dx=fx-hx,dy=fy-hy,len=Math.max(1,Math.hypot(dx,dy)),bend=Math.sqrt(Math.max(0,148*148-len*len*.25));
+ const kx=(hx+fx)*.5+dy/len*bend,ky=(hy+fy)*.5-dx/len*bend;
+ a.strokeStyle=back?'#42373a':ink;a.lineWidth=13;a.beginPath();a.moveTo(hx,hy);a.quadraticCurveTo(kx,ky,fx,fy);a.stroke();
+ shape([[fx-11,fy-4],[fx+9,fy-4],[fx+24,fy+3],[fx+23,foot.y-3],[fx-11,foot.y-3]],'#eee3d1',6);
+ }
+ limb(229,.5,true);limb(278,0,false);
+ a.save();a.translate(lean,bob);
+ // Back arm: opposing swing, wrist follows the shoulder.
+ a.strokeStyle=ink;a.lineWidth=13;a.beginPath();a.moveTo(193,329);a.quadraticCurveTo(171-swing*42-surprise*23,384-surprise*22,179-swing*66-surprise*46,438-surprise*105);a.stroke();
+ const coat=a.createLinearGradient(185,310,321,476);coat.addColorStop(0,'#f4ca8e');coat.addColorStop(1,'#c48a50');
+ a.fillStyle=coat;a.strokeStyle=ink;a.lineWidth=12;a.beginPath();a.moveTo(219,303);a.quadraticCurveTo(187,318,182,384);a.quadraticCurveTo(172,449,214,470);a.quadraticCurveTo(266,488,304,462);a.quadraticCurveTo(324,403,311,344);a.quadraticCurveTo(304,313,284,304);a.closePath();a.fill();a.stroke();
+ line([[254,326],[247,457]],5,'#815536');for(const y of [373,406,439]){a.fillStyle='#80553a';a.beginPath();a.arc(268,y,4,0,Math.PI*2);a.fill()}
+ // Front arm and hand. Gesture is separate from locomotion.
+ a.strokeStyle=ink;a.lineWidth=13;a.beginPath();a.moveTo(307,332);a.quadraticCurveTo(332+swing*40+gesture*20,389-gesture*45,331+swing*65+gesture*60,438-gesture*130);a.stroke();
+ a.fillStyle=ink;a.beginPath();a.arc(331+swing*65+gesture*60,438-gesture*130,9,0,Math.PI*2);a.fill();
+ // Signature teal scarf and trailing end.
+ a.fillStyle='#78b7aa';a.strokeStyle=ink;a.lineWidth=10;a.beginPath();a.ellipse(250,305,52,20,-.12,0,Math.PI*2);a.fill();a.stroke();
+ const flutter=amp*7*Math.sin(phase*2)+gesture*4+surprise*(8+7*Math.sin(t*7));
+ shape([[277,303],[316,310],[330+flutter,347],[301+flutter,350],[288,321]],'#66a99d',8);
+ a.save();a.translate(256,193);a.rotate((-0.025*amp*Math.sin(phase))-.035*gesture+.11*surprise);
+ const face=a.createRadialGradient(-35,-48,15,0,5,128);face.addColorStop(0,'#fffbed');face.addColorStop(1,'#e9dfd2');
+ a.fillStyle=face;a.strokeStyle=ink;a.lineWidth=12;a.beginPath();a.ellipse(0,0,121,111,0,0,Math.PI*2);a.fill();a.stroke();
+ a.fillStyle='#80513b';a.beginPath();a.moveTo(-119,-18);a.quadraticCurveTo(-112,-105,-32,-108);a.lineTo(-18,-130);a.lineTo(0,-110);a.lineTo(32,-124);a.lineTo(36,-105);a.quadraticCurveTo(112,-99,120,-19);a.quadraticCurveTo(52,-68,-26,-62);a.lineTo(-83,-43);a.closePath();a.fill();a.stroke();
+ line([[31,-93],[61,-83],[79,-67]],5,'#bc825d');
+ const blush=a.createRadialGradient(-45,34,1,-45,34,23);blush.addColorStop(0,'#eab1a48c');blush.addColorStop(1,'#eab1a400');a.fillStyle=blush;a.fillRect(-70,10,50,50);
+ const blink=((t+.65)%4.3)<.11,eyeY=8-lookUp*11;
+ a.fillStyle=ink;for(const x of [-19,49]){a.beginPath();a.ellipse(x+lookUp*2-surprise*9,eyeY,8+surprise*3,blink?1.8:14+surprise*7,0,0,Math.PI*2);a.fill()}
+ line([[-34,-17-lookUp*9-surprise*12],[-8,-22-lookUp*9-surprise*18]],7);line([[36,-22-lookUp*9-surprise*18],[62,-17-lookUp*9-surprise*12]],7);
+ a.strokeStyle=ink;a.lineWidth=6;a.beginPath();if(gesture>.35||lookUp>.6||surprise>.1){a.ellipse(24,45,8+surprise*5,10+surprise*6,0,0,Math.PI*2)}else{a.moveTo(9,43);a.quadraticCurveTo(24,54,39,43)}a.stroke();
+ a.restore();a.restore();a.restore();ct.needsUpdate=true;
+}
+const shadow=new T.Mesh(new T.CircleGeometry(.43,32),new T.MeshBasicMaterial({color:0x292019,transparent:true,opacity:.30,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.scale.set(1.35,.62,1);shadow.position.set(-2,.025,0);s.add(shadow);
+// Soft directional silhouette on the street, derived from the actual animated sprite alpha.
+const shadowGeo=new T.BufferGeometry();const shadowVerts=[],shadowUV=[];for(const [u,v] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){const h=(v-48/768)*rigHeight;shadowVerts.push((u-.5)*rigWidth+h*.44,.039,-h*.36);shadowUV.push(u,v);}shadowGeo.setAttribute('position',new T.Float32BufferAttribute(shadowVerts,3));shadowGeo.setAttribute('uv',new T.Float32BufferAttribute(shadowUV,2));
+const silhouetteShadow=new T.Mesh(shadowGeo,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{actorMap:{value:ct},strength:{value:.20}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec2 vUv;uniform sampler2D actorMap;uniform float strength;void main(){float a=texture2D(actorMap,vUv).a;gl_FragColor=vec4(.09,.075,.11,smoothstep(.03,.65,a)*strength);}`}));s.add(silhouetteShadow);let playing=true,t=0,last=performance.now(),lastDraw=-1;const seek=document.createElement("input");seek.type="range";seek.min=0;seek.max=episodeDuration;seek.step=.01;seek.style.width="70%";seek.setAttribute('aria-label','Episode timeline');document.body.append(seek);
+const releaseLink=document.createElement('a');releaseLink.href='./luka-v1.12.1.html';releaseLink.textContent='Open versioned release V1.12.1';releaseLink.style.cssText='display:block;color:#f0cd84;margin:8px auto';document.body.append(releaseLink);const timeReadout=document.createElement('div');timeReadout.style.cssText='font:600 14px system-ui;color:#e5d7b7;margin:5px';document.body.append(timeReadout);
+function showTime(p){timeReadout.textContent=p.toFixed(1)+' / '+episodeDuration.toFixed(1)+' s';seek.value=p;}
+const chapters=document.createElement('div');chapters.style.cssText='max-width:650px;margin:5px auto';document.body.append(chapters);
+for(const [label,at] of [['Street',0],['Time Freeze',5.4],['Shop',10],['Watch',16.5],['Portal',25],['Lost City',33],['Ending',38]]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{t=at;lastDraw=-1;resetSound();last=performance.now();};chapters.append(b);}
+seek.oninput=()=>{t=Math.min(episodeDuration-.001,Number(seek.value));lastDraw=-1;resetSound()};const quality=document.createElement('button');quality.textContent='Quality: High';let high=true;quality.onclick=()=>{high=!high;r.setSize(high?720:540,high?1280:960);quality.textContent=high?'Quality: High':'Quality: Balanced'};document.body.append(quality);// V1.11.6: original procedural sound design, opt-in Web Audio with timeline synchronization.
+let audio=null,soundOn=false,lastSoundTime=-1;
+const soundButton=document.createElement('button');soundButton.textContent='Sound: Off';document.body.append(soundButton);
+function initSound(){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('Web Audio unavailable');const ctx=new Audio(),bus=ctx.createGain();bus.gain.value=.23;const limiter=ctx.createDynamicsCompressor();bus.connect(limiter);limiter.connect(ctx.destination);const hum=ctx.createOscillator(),humGain=ctx.createGain();hum.type='sine';hum.frequency.value=65;humGain.gain.value=0;hum.connect(humGain);humGain.connect(bus);hum.start();return {ctx,bus,hum,humGain,nodes:new Set()};}
+function tone(freq,to,dur,vol,type='sine',delay=0){if(!audio||!soundOn)return;const {ctx,bus,nodes}=audio,n=ctx.createOscillator(),g=ctx.createGain(),at=ctx.currentTime+delay;n.type=type;n.frequency.setValueAtTime(freq,at);n.frequency.exponentialRampToValueAtTime(Math.max(1,to),at+dur);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+Math.min(.025,dur*.2));g.gain.exponentialRampToValueAtTime(.0001,at+dur);n.connect(g);g.connect(bus);nodes.add(n);n.onended=()=>{nodes.delete(n);n.disconnect();g.disconnect()};n.start(at);n.stop(at+dur+.02);}
+function resetSound(){lastSoundTime=-1;if(audio){for(const n of audio.nodes){try{n.stop()}catch(e){}}audio.humGain.gain.setTargetAtTime(0,audio.ctx.currentTime,.025);}}
+soundButton.onclick=async()=>{try{if(!audio)audio=initSound();soundOn=!soundOn;if(soundOn){await audio.ctx.resume();audio.bus.gain.setTargetAtTime(.23,audio.ctx.currentTime,.04);}else{resetSound();audio.bus.gain.setTargetAtTime(0,audio.ctx.currentTime,.04);}soundButton.textContent=soundOn?'Sound: On':'Sound: Off';}catch(e){soundOn=false;soundButton.textContent='Sound: Unavailable';}};
+const soundCues=[[4.35,()=>{tone(170,42,.85,.19,'sine');tone(680,240,.65,.055,'triangle')}],[5.15,()=>{tone(92,48,.65,.25);tone(970,520,1.15,.055,'sine',.08)}],[7.4,()=>tone(220,85,.32,.075,'triangle')],[9.0,()=>tone(82,220,.6,.11)],[10,()=>tone(320,490,.4,.045,'sine')],[16.3,()=>{tone(880,390,.9,.10);tone(1320,740,1.2,.055,'sine',.12)}],[24,()=>{tone(130,44,1.6,.18);tone(470,780,1.4,.06,'triangle')}],[27.5,()=>tone(660,1050,1.4,.07)],[30,()=>{tone(110,65,1.8,.08);tone(520,780,1.3,.035,'sine',.1)}],[36.2,()=>tone(490,245,1.5,.06,'triangle')]];
+function updateSound(p){if(!soundOn||!audio)return;const {ctx,hum,humGain}=audio,now=ctx.currentTime;if(!playing){humGain.gain.setTargetAtTime(0,now,.025);lastSoundTime=p;return;}const old=lastSoundTime;lastSoundTime=p;const e=smooth01((p-4.35)/.8)*(1-smooth01((p-8.65)/.8)),portal=smooth01((p-23.8)/2.3)*(1-smooth01((p-38)/2));hum.frequency.setTargetAtTime(48+portal*26,now,.08);humGain.gain.setTargetAtTime(.045*e+.065*portal,now,.05);if(old<0||p<old||p-old>.2)return;for(const [time,fn] of soundCues)if(old<time&&p>=time)fn();if((p<4.7||(p>=10&&p<13.8))&&Math.floor(p*2.8)>Math.floor(old*2.8))tone(135,65,.085,.035,'triangle');if(p>=10&&p<24&&Math.floor(p*2)>Math.floor(old*2))tone(1850,1050,.035,.023,'triangle');}
+const restart=document.createElement("button");restart.textContent="Restart";restart.onclick=()=>{t=0;lastDraw=-1;last=performance.now();resetSound()};document.body.append(restart);document.querySelector('#play').onclick=()=>{playing=!playing;if(!playing)resetSound()};// V1.7: deterministic sidewalk collision and grounded sprite anchor.
+// All blockers are measured in the same world units as the existing geometry.
+const actorRadius=.79, clearance=.025;
+const blockers=[];
+function blocker(x,z,w,d){blockers.push({minX:x-w/2-actorRadius,maxX:x+w/2+actorRadius,minZ:z-d/2-actorRadius,maxZ:z+d/2+actorRadius})}
+for(let i=-3;i<=3;i++)blocker(i*5,-4,4.8,4);
+blocker(0,-1.25,4.5,.85);blocker(0,-1.75,4.7,.2);blocker(0,-1.55,1.15,.18);
+for(let x of [-1.95,1.95])blocker(x,-1.43,.17,.32);
+for(let x of [-2.2,2.2])blocker(x,-1.1,.55,.55);
+for(let x of [-3,3])blockers.push({minX:x-.82,maxX:x+.82,minZ:1.48-.07-.24,maxZ:1.48+.07+.24});
+for(let x of [-8,-4.8,4.8,8])blockers.push({minX:x-.92,maxX:x+.92,minZ:1.15-.18-.24,maxZ:1.15+.18+.24});
+for(let x of [-4,4])blocker(x,-.65,.56,.56);
+for(let x of [-6,6])blocker(x,-1.12,1.6,.48);
+// Curb boundary keeps the pedestrian off the moving traffic lane.
+blockers.push({minX:-50,maxX:50,minZ:1.5-actorRadius,maxZ:50});
+function segmentHit(from,to,b){
+ let entry=0,exit=1;
+ for(const [axis,lo,hi] of [['x',b.minX,b.maxX],['z',b.minZ,b.maxZ]]){
+  const v=to[axis]-from[axis],p=from[axis];
+  if(Math.abs(v)<1e-9){if(p<lo||p>hi)return null;continue}
+  let a=(lo-p)/v,c=(hi-p)/v;if(a>c)[a,c]=[c,a];
+  entry=Math.max(entry,a);exit=Math.min(exit,c);if(entry>exit)return null;
+ }
+ return entry;
+}
+function sweep(from,to,obstacles=blockers){
+ const len=Math.hypot(to.x-from.x,to.z-from.z);
+ if(len<1e-9)return {...from};
+ let fraction=1;
+ for(const b of obstacles){const hit=segmentHit(from,to,b);if(hit!==null)fraction=Math.min(fraction,Math.max(0,hit-clearance/len))}
+ return {x:from.x+(to.x-from.x)*fraction,z:from.z+(to.z-from.z)*fraction};
+}
+// Keep the entire billboard in front of the awning and facade, even at oblique camera angles.
+const pathStart={x:-9.2,z:.56},pathEnd={x:0,z:.56};
+const safeEnd=sweep(pathStart,pathEnd);
+const routeLength=Math.hypot(safeEnd.x-pathStart.x,safeEnd.z-pathStart.z);
+function sampleMotion(seconds){
+ const p=((seconds%16)+16)%16;
+ const forward=p<5,back=false;
+ const q=forward?p/5:back?(p-9)/7:1;
+ const ramp=.09;const travel=q<ramp?q*q/(2*ramp*(1-ramp)):q>1-ramp?1-(1-q)*(1-q)/(2*ramp*(1-ramp)):(q-ramp/2)/(1-ramp);
+ const u=forward?travel:back?1-travel:1;
+ const pos=sweep(pathStart,{x:pathStart.x+(safeEnd.x-pathStart.x)*u,z:pathStart.z+(safeEnd.z-pathStart.z)*u});
+ return {...pos,phase:p,moving:forward||back,dir:back?-1:1,distance:routeLength*(back?1-u:u)};
+}
+// Foot pixel (720 of 768) is the world-space sprite anchor, not its center.
+// Plane geometry is anchored at the drawn feet; remains upright.
+// V1.8: continuous establishing-to-medium dolly, with deterministic seeking.
+function smooth01(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+// V1.8.2: editorial shot changes, eye-level acting and a dedicated street insert.
+// Continuous dolly across the arrival, freeze and doorway reveal.
+const cameraKeys=[
+ [0,1.1,2.65,6.7,53,.22,1.38,.56],
+ [2.15,.7,2.40,6.1,53,.22,1.38,.56],
+ [3.05,.20,1.56,3.14,65,0,1.24,.56],
+ [4.7,.20,1.58,3.14,65,0,1.24,.56],
+ [5.3,.12,1.60,3.20,65,0,1.27,.56],
+ [6.6,.08,1.65,3.38,64,0,1.35,.48],
+ [8.4,-.08,1.73,3.72,61,0,1.47,.38],
+ [10,-.10,1.70,3.60,62,0,1.43,.38]
+];
+function shotAt(seconds){
+ const m=sampleMotion(seconds),p=m.phase;let i=0;
+ while(i<cameraKeys.length-2&&p>cameraKeys[i+1][0])i++;
+ const a=cameraKeys[i],b=cameraKeys[i+1],u=smooth01((p-a[0])/(b[0]-a[0])),v=a.map((n,j)=>n+(b[j]-n)*u);
+ return {x:m.x+v[1],y:v[2],z:v[3],fov:v[4],tx:m.x+v[5],ty:v[6],tz:v[7]};
+}
+function updateCinematicCamera(seconds){
+ const q=shotAt(seconds);
+ // Shot-specific framing; sidewalk shots are clear of the car lane.
+ cam.position.set(q.x,q.y,q.z);
+ if(Math.abs(cam.fov-q.fov)>1e-6){cam.fov=q.fov;cam.updateProjectionMatrix()}
+ cam.lookAt(q.tx,q.ty,q.tz);
+}
+// V1.10.7: separate interior set. Match-cut avoids forcing a flat actor through a solid facade.
+const interior=new T.Scene();interior.background=new T.Color(0x30292c);interior.fog=new T.Fog(0x30292c,8,19);
+const icam=new T.PerspectiveCamera(61,9/16,.1,60);
+const ih=new T.HemisphereLight(0xffdfbb,0x493f53,1.6);interior.add(ih);
+const il=new T.PointLight(0xffcf85,38,10,2);il.position.set(-1,3,1.8);interior.add(il);
+const ik=new T.DirectionalLight(0xc5d9ff,1.5);ik.position.set(-3,4,5);interior.add(ik);
+function ib(w,h,d,x,y,z,color,map){const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color,map:map||null,roughness:.78}));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;interior.add(m);return m;}
+ib(10,.2,8,0,-.1,-1,0xc09b76,wood);ib(10,5,.25,0,2.5,-3.8,0x695c51,brick);ib(.25,5,8,-4.9,2.5,-1,0x786454);ib(.25,5,8,4.9,2.5,-1,0x786454);
+for(let i=-4;i<=4;i++){ib(.07,.03,7.8,i,.012,-1,0x644c3e);ib(.17,4.5,.2,i,2.25,-3.59,0x795039,wood);}
+for(let x of [-3.35,3.35]){ib(2.1,2.8,.42,x,1.4,-2.95,0x84573c,wood);for(let y of [.35,1.15,1.95,2.75])ib(2.18,.11,.58,x,y,-2.68,0xc19a6e,wood);}
+ib(2.65,1.02,.85,1.42,.51,-1.55,0x825b43,wood);ib(2.83,.15,1.02,1.42,1.09,-1.55,0xc49a65,wood);
+for(let x of [.38,1.42,2.46]){ib(.69,.68,.065,x,.56,-1.09,0x9c714f,wood);}
+const iactor=new T.Mesh(actor.geometry,actor.material);iactor.scale.copy(actor.scale);interior.add(iactor);
+const ishadow=new T.Mesh(shadow.geometry,shadow.material);ishadow.rotation.copy(shadow.rotation);ishadow.scale.copy(shadow.scale);interior.add(ishadow);
+const interiorClocks=[];
+function interiorClock(x,y,z,radius,index){const g=new T.Group();g.position.set(x,y,z);interior.add(g);const rim=new T.Mesh(new T.CircleGeometry(radius,40),new T.MeshStandardMaterial({color:0xb48a50,metalness:.45,roughness:.45}));g.add(rim);const face=new T.Mesh(new T.CircleGeometry(radius*.84,40),new T.MeshBasicMaterial({color:0xead6ab}));face.position.z=.012;g.add(face);
+for(let j=0;j<12;j++){const q=j*Math.PI/6,tick=new T.Mesh(new T.BoxGeometry(radius*.04,radius*.12,.015),new T.MeshBasicMaterial({color:0x5b4230}));tick.position.set(Math.sin(q)*radius*.72,Math.cos(q)*radius*.72,.025);tick.rotation.z=-q;g.add(tick);}
+for(let k=0;k<2;k++){const pivot=new T.Group();pivot.position.z=.035;g.add(pivot);const len=radius*(k?.68:.45),hand=new T.Mesh(new T.BoxGeometry(radius*.055,len,.02),new T.MeshBasicMaterial({color:0x453126}));hand.position.y=len*.5;pivot.add(hand);interiorClocks.push({pivot,speed:k?.8:.12,phase:index*.87});}}
+for(let j=0;j<8;j++)interiorClock(-3.5+j,3.42+(j%2)*.25,-3.48,.32+(j%3)*.07,j);
+for(let side of [-1,1])for(let j=0;j<3;j++)interiorClock(side*3.35,.65+j*.80,-2.32,.24,j+side*3);
+// Display pedestal: top supports the pocket watch at the exact wrist-contact pose.
+ib(.64,1.04,.70,1.02,.52,.20,0x79503b,wood);
+ib(.76,.15,.78,1.02,1.115,.20,0xb88d5b,wood);
+const pocket=new T.Group();interior.add(pocket);pocket.position.set(.7455078125,1.39296875,.59);
+const pocketBody=new T.Mesh(new T.CylinderGeometry(.20,.20,.075,48),new T.MeshStandardMaterial({color:0xcda45c,metalness:.7,roughness:.28}));pocketBody.rotation.x=Math.PI/2;pocket.add(pocketBody);
+const pocketFace=new T.Mesh(new T.CircleGeometry(.162,40),new T.MeshBasicMaterial({color:0xffe9b6}));pocketFace.position.z=.041;pocket.add(pocketFace);
+for(let j=0;j<12;j++){const q=j*Math.PI/6,m=new T.Mesh(new T.BoxGeometry(.012,.023,.008),new T.MeshBasicMaterial({color:0x594128}));m.position.set(Math.sin(q)*.133,Math.cos(q)*.133,.047);m.rotation.z=-q;pocket.add(m);}
+const pocketHand=new T.Group();pocketHand.position.z=.052;pocket.add(pocketHand);const ph=new T.Mesh(new T.BoxGeometry(.014,.13,.01),new T.MeshBasicMaterial({color:0x513722}));ph.position.y=.065;pocketHand.add(ph);
+// V1.10.9: motivated macro insert and watch-driven lighting.
+const watchAura=new T.Group();interior.add(watchAura);
+const auraMat=new T.MeshBasicMaterial({color:0xffd58c,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
+const auraRing=new T.Mesh(new T.RingGeometry(.24,.25,64),auraMat);watchAura.add(auraRing);
+const auraDots=[];for(let j=0;j<12;j++){const o=new T.Mesh(new T.SphereGeometry(.011,6,6),auraMat);watchAura.add(o);auraDots.push(o);}
+const watchLight=new T.PointLight(0xffc77b,0,3,2);interior.add(watchLight);
+function updateWatchAura(q){
+ const energy=smooth01((q-6.3)/.6)*(1-.35*smooth01((q-10)/2));
+ watchAura.position.copy(pocket.position);watchAura.position.z+=.045;watchAura.visible=energy>0;
+ auraMat.opacity=.78*energy;auraRing.scale.setScalar(1+.10*Math.sin(q*5));
+ for(let j=0;j<auraDots.length;j++){const a=j*Math.PI*2/auraDots.length+q*1.2;auraDots[j].position.set(Math.cos(a)*.30,Math.sin(a)*.30,0);}
+ watchLight.position.copy(pocket.position);watchLight.position.z+=.3;watchLight.intensity=9*energy;
+ il.intensity=38-10*energy;ik.intensity=1.5-.55*energy;
+}
+// Reversal climax: a deep wall-mounted temporal aperture, away from the character and furniture.
+const portal=new T.Group();portal.position.set(0,2.05,-2.10);interior.add(portal);
+const portalMat=new T.MeshBasicMaterial({map:sigilTex,color:0xe5baff,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false});
+const portalA=new T.Mesh(new T.PlaneGeometry(3.15,3.15),portalMat);portal.add(portalA);
+const portalB=new T.Mesh(new T.PlaneGeometry(2.55,2.55),portalMat.clone());portal.add(portalB);
+const portalCoreMat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{clock:{value:0},energy:{value:0}},vertexShader:`varying vec2 p;void main(){p=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec2 p;uniform float clock;uniform float energy;void main(){float r=length(p);float a=atan(p.y,p.x);float f=sin(9.*r-3.*a+clock*1.8);float spiral=smoothstep(.35,.9,f);float rim=exp(-pow((r-.68)/.09,2.));float mask=1.-smoothstep(.62,.98,r);gl_FragColor=vec4(mix(vec3(.23,.38,.94),vec3(1.,.66,.24),spiral),energy*mask*(.12+.24*spiral+.35*rim));}`});
+const portalCore=new T.Mesh(new T.PlaneGeometry(2.35,2.35),portalCoreMat);portalCore.position.z=-.04;portal.add(portalCore);
+const portalLight=new T.PointLight(0xb2b6ff,0,7,2);portalLight.position.set(0,2,-1.5);interior.add(portalLight);const portalRimLight=new T.PointLight(0xffbb73,0,5,2);portalRimLight.position.set(-1.1,2.8,-.5);interior.add(portalRimLight);
+function updatePortal(q){const e=smooth01((q-13.8)/2.3)*(1-.24*smooth01((q-20)/2));portal.visible=e>.001;portalA.rotation.z=-q*.3;portalB.rotation.z=q*.48;portalA.scale.setScalar(.75+.25*e);portalMat.opacity=.65*e;portalB.material.opacity=.42*e;portalCoreMat.uniforms.clock.value=q;portalCoreMat.uniforms.energy.value=e;portalLight.intensity=14*e;portalRimLight.intensity=7*e;}
+// V1.11.7: a miniature city vision seen through the aperture, not a new physical location.
+const vision=new T.Group();vision.position.set(0,2.05,-2.06);interior.add(vision);
+const visionMat=new T.MeshBasicMaterial({color:0x88a9de,transparent:true,opacity:0,depthWrite:false});
+const visionGold=new T.MeshBasicMaterial({color:0xffca77,transparent:true,opacity:0,depthWrite:false});
+const visionDark=new T.MeshBasicMaterial({color:0x283956,transparent:true,opacity:0,depthWrite:false});
+const cityDisk=new T.Mesh(new T.CircleGeometry(1.1,72),visionDark);cityDisk.position.z=.015;vision.add(cityDisk);
+for(let i=0;i<13;i++){const x=-.93+i*.15,h=.19+.45*(.5+.5*Math.sin(i*2.73)),w=.12;const b=new T.Mesh(new T.PlaneGeometry(w,h),visionMat);b.position.set(x,-.59+h/2,.025);vision.add(b);for(let j=0;j<Math.floor(h/.13);j++){const win=new T.Mesh(new T.PlaneGeometry(.026,.036),visionGold);win.position.set(x,-.53+j*.13,.035);vision.add(win)}}
+const visionMoon=new T.Mesh(new T.RingGeometry(.14,.155,48),visionGold);visionMoon.position.set(.41,.55,.035);vision.add(visionMoon);
+const visionClock=new T.Group();visionClock.position.set(0,.36,.04);vision.add(visionClock);
+const vc=new T.Mesh(new T.RingGeometry(.23,.25,48),visionGold);visionClock.add(vc);
+for(const [len,ang] of [[.16,-.4],[.10,1.4]]){const pivot=new T.Group();pivot.rotation.z=ang;const hand=new T.Mesh(new T.PlaneGeometry(.023,len),visionGold);hand.position.y=len/2;pivot.add(hand);visionClock.add(pivot);}
+function updateVision(q){const e=smooth01((q-20)/1.4)*(1-.25*smooth01((q-27)/2));vision.visible=e>.001;visionMat.opacity=e*.87;visionGold.opacity=e*.95;visionDark.opacity=e*.94;visionClock.scale.setScalar(1+.03*e*Math.sin(q*1.7));portalCoreMat.uniforms.energy.value*=1-.82*e;portalB.material.opacity*=1-.65*e;}
+function renderInterior(p){
+ const q=p-10,progress=smooth01(q/4),dist=2.6*progress,walk=q<4;
+ const x=-2.25+dist,z=.56;iactor.position.set(x,.025,z);ishadow.position.set(x,.028,z);
+ const weight=walk?Math.min(smooth01(dist/.4),smooth01((2.6-dist)/.4)):0;
+ const reach=smooth01((q-5)/1.3)*(1-.56*smooth01((q-6.6)/1.4));
+ const surprise=smooth01((q-13.8)/.65)*(1-.45*smooth01((q-17.5)/2));draw(p,walk,dist,1,smooth01((q-3.8)/.7)*.45+surprise*.45,reach,weight,surprise);
+ for(const h of interiorClocks){const reverse=Math.max(0,q-6.3);h.pivot.rotation.z=-(Math.min(q,6.3)*h.speed+h.phase)+(reverse+.10*Math.max(0,q-12)**2)*h.speed;}
+ const attached=q>=6.3;const wristX=x+(331+reach*60-256)*rigWidth/512,wristY=.025+(groundPixel-(438-reach*130))*rigHeight/768;const contactX=.35+(331+60-256)*rigWidth/512,contactY=.025+(groundPixel-(438-130))*rigHeight/768;pocket.position.set(attached?wristX:contactX,attached?wristY:contactY,.60);pocket.rotation.z=attached?-.12*Math.sin((q-6.3)*2)*Math.exp(-(q-6.3)*.55):0;pocketHand.rotation.z=q<6.3?-q*1.6:-6.3*1.6+(q-6.3)*1.6;
+ updateWatchAura(q);updatePortal(q);updateVision(q);
+ if(q<4){icam.position.set(x+.28,1.6,3.55);icam.fov=64;icam.lookAt(x,1.3,.56)}
+ else if(q<6.3){icam.position.set(.52,1.64,3.60);icam.fov=61;icam.lookAt(.45,1.37,.15)}
+ // Intentional macro cut: show the reversing hand and not the whole actor.
+ else if(q<8.25){const u=smooth01((q-6.3)/1.95);icam.position.set(pocket.position.x+.035,pocket.position.y+.055,pocket.position.z+1.50-.13*u);icam.fov=50;icam.lookAt(pocket.position.x,pocket.position.y,pocket.position.z)}
+ else if(q<13.5){const u=smooth01((q-8.25)/5);icam.position.set(.5-.18*u,1.77,3.48-.13*u);icam.fov=63;icam.lookAt(.40,1.43,.25)}
+ else if(q<21){const u=smooth01((q-13.5)/3);icam.position.set(.32-1.05*u,1.77+.35*u,3.35+1.85*u);icam.fov=63-3*u;icam.lookAt(.40-.30*u,1.43+.46*u,.25-.65*u)}
+ else if(q<26.2){const u=smooth01((q-21)/4);icam.position.set(.02,2.08,.43-.13*u);icam.fov=85;icam.lookAt(0,2.05,-2.06)}
+ else{icam.position.set(.16,1.68,3.65);icam.fov=62;icam.lookAt(.35,1.31,.34)}
+ icam.updateProjectionMatrix();renderCaptions(p);
+ showTime(p);r.render(interior,icam);
+}
+// Precompile both sets and transparent effect materials before playback. No first-use shader variants intentionally introduced at freeze.
+fx.visible=floorFX.visible=dial.visible=true;watchAura.visible=true;portal.visible=true;vision.visible=true;updateCinematicCamera(0);icam.position.set(0,1.6,3.55);icam.lookAt(0,1.3,.56);r.compile(s,cam);r.compile(interior,icam);last=performance.now();
+function frame(now){try{if(playing)t+=Math.min(.08,Math.max(0,(now-last)/1000));last=now;const episodeTime=((t%episodeDuration)+episodeDuration)%episodeDuration;updateSound(episodeTime);if(episodeTime>=10){renderInterior(episodeTime);requestAnimationFrame(frame);return;}const m=sampleMotion(episodeTime);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(episodeTime);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(episodeTime,m.moving,m.distance,m.dir,smooth01((m.phase-4.7)/.75),gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;silhouetteShadow.position.set(m.x,0,m.z);updateTraffic(worldTime(episodeTime));updateDisplayClocks(worldTime(episodeTime));updateDust(worldTime(episodeTime));for(const l of windLeaves){const w=worldTime(episodeTime);l.m.position.x=l.x+.035*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+.025*Math.cos(w*1.2+l.phase);l.m.rotation.z=.045*Math.sin(w*1.5+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(episodeTime);updateMood(m.phase);silhouetteShadow.material.uniforms.strength.value=.20-.07*sky.material.uniforms.mood.value;updateDoor(m.phase);updateTimeFX(episodeTime);renderCaptions(episodeTime);showTime(episodeTime);r.render(s,cam);requestAnimationFrame(frame)}catch(e){playing=false;document.querySelector('#status').textContent='Playback error at '+(t%episodeDuration).toFixed(2)+' s: '+e.message;console.error(e);}}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.12.1 versioned release and scene preview, 40 seconds';
+}catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
+</script></html>
