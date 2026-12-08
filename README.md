@@ -30,3 +30,8 @@ Run `node studio-tests.mjs` in the repository. Test doubles exercise scene/pose 
 - NOT TESTED: actual WebGL rendering, mobile responsiveness, user-visible media playback, browser audio synchronization, capture/export file validity and actual render frame rate. The available local environment could not resolve the Three.js CDN.
 - EP.02 has cue markers but no bundled source recordings. No new AI media generation or paid media service was used.
 - V2.0 final release remains pending real browser, visual and audio QA. Next: validate on the user's device, refine the draft, then verify actual export.
+
+## EP.02 cinematic heritage rebuild V1.27.1
+- [EP.02 screening page](https://s1testsx-dot.github.io/LUKA-ANIMATION-STUDIO/ep02.html?v=1.27.1)
+- Separate 60-second film built on the EP.01 player, original watch geometry, character rig, post-processing shader pipeline and approved Classic SFX bank. New station and chamber use existing PBR material kit and reflection environments. New shot timing and audio cues are authored separately. The old Studio remains an independent draft editor and does not edit the cinematic screening page.
+- PASS: JavaScript syntax; 3600 timeline numeric samples; original rig, watch, post shader and SFX bank source parity; EP.01 file unchanged. NOT TESTED: actual GPU playback and browser audio/export. Local DNS resolution for Three.js CDN and GitHub Pages failed.
