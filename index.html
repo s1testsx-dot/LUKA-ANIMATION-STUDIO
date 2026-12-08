@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.10.4</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.10.5</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
 try {
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
@@ -124,7 +124,23 @@ const fxMat=new T.MeshBasicMaterial({color:0xf4d28a,transparent:true,opacity:0,d
 const ring=new T.Mesh(new T.RingGeometry(.97,1.005,64),fxMat);fx.add(ring);
 const motes=[];const moteGeo=new T.SphereGeometry(.025,6,6);
 for(let j=0;j<24;j++){const m=new T.Mesh(moteGeo,fxMat);fx.add(m);motes.push(m)}
-function updateTimeFX(seconds){const p=((seconds%16)+16)%16;const active=p>=5&&p<9;const u=Math.max(0,Math.min(1,(p-5)/4));fx.visible=active;fxMat.opacity=active?.58*Math.sin(Math.PI*u):0;ring.scale.setScalar(1+u*.85);ring.rotation.y=.08;for(let j=0;j<motes.length;j++){const a=j*Math.PI*2/motes.length+u*.6;motes[j].position.set(Math.cos(a)*(1+u*.5),Math.sin(a)*(1+u*.5),.12*Math.sin(a*3));}}
+// V1.10.5: layered, grounded time magic, behind the character silhouette.
+const floorFX=new T.Group();floorFX.position.set(0,.055,.56);s.add(floorFX);
+const floorMat=new T.MeshBasicMaterial({color:0xffc36c,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending});
+const floorRings=[];for(let i=0;i<2;i++){const m=new T.Mesh(new T.RingGeometry(.92,1,64),floorMat.clone());m.rotation.x=-Math.PI/2;floorFX.add(m);floorRings.push(m);}
+const dial=new T.Group();dial.position.set(0,1.35,.36);s.add(dial);
+const dialMaterial=new T.MeshBasicMaterial({color:0xf4cc83,transparent:true,opacity:0,depthWrite:false});
+for(let i=0;i<12;i++){const a=i*Math.PI/6,tick=new T.Mesh(new T.BoxGeometry(.025,i%3===0?.14:.075,.008),dialMaterial);tick.position.set(Math.sin(a)*1.32,Math.cos(a)*1.32,0);tick.rotation.z=-a;dial.add(tick);}
+const fxLight=new T.PointLight(0xffc77b,0,4.5,2);fxLight.position.set(0,1.4,.4);s.add(fxLight);
+function updateTimeFX(seconds){
+ const p=((seconds%16)+16)%16,active=p>=5&&p<9,u=Math.max(0,Math.min(1,(p-5)/4));
+ const env=active?Math.sin(Math.PI*u):0;
+ fx.visible=floorFX.visible=dial.visible=active;
+ fx.position.set(0,1.26,.34);fxMat.opacity=.4*env;ring.scale.setScalar(1+u*.85);ring.rotation.y=.08;
+ for(let j=0;j<motes.length;j++){const a=j*Math.PI*2/motes.length+u*.9,r=1.05+u*.5+.09*Math.sin(a*3);motes[j].position.set(Math.cos(a)*r,Math.sin(a)*r,.10*Math.sin(a*3));motes[j].scale.setScalar(.6+.6*Math.sin(a+u*4)**2);}
+ for(let i=0;i<2;i++){const q=(u+i*.28)%1,rr=.30+q*1.20;floorRings[i].scale.setScalar(rr);floorRings[i].material.opacity=.24*env*(1-q);}
+ dial.rotation.z=-u*.3;dialMaterial.opacity=.62*env;fxLight.intensity=6*env;
+}
 
 // V1.9.6: procedural sky dome with horizon gradient and layered cloud silhouettes.
 // Distant skyline adds depth behind the existing street, outside the walking corridor.
@@ -274,6 +290,6 @@ function updateCinematicCamera(seconds){
  if(Math.abs(cam.fov-q.fov)>1e-6){cam.fov=q.fov;cam.updateProjectionMatrix()}
  cam.lookAt(q.tx,q.ty,q.tz);
 }
-function frame(now){if(playing)t+=Math.min(.25,Math.max(0,(now-last)/1000));last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(t);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(t,m.moving,m.distance,m.dir,m.moving?0:1,gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(worldTime(t));updateDisplayClocks(worldTime(t));updateDust(worldTime(t));for(const l of windLeaves){const w=worldTime(t);l.m.position.x=l.x+.035*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+.025*Math.cos(w*1.2+l.phase);l.m.rotation.z=.045*Math.sin(w*1.5+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(t);updateMood(m.phase);updateTimeFX(t);clockLabel.textContent=m.phase<5?'':m.phase<6?'ร้านขายเวลา?':m.phase<9?'ทำไมทุกอย่างถึงหยุดนิ่ง...':m.phase<12?'เวลาของเมืองกลับมาเดินอีกครั้ง':'';seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.10.4 dramatic twilight and practical lighting, not full episode';
+function frame(now){if(playing)t+=Math.min(.25,Math.max(0,(now-last)/1000));last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(t);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(t,m.moving,m.distance,m.dir,m.moving?0:1,gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(worldTime(t));updateDisplayClocks(worldTime(t));updateDust(worldTime(t));for(const l of windLeaves){const w=worldTime(t);l.m.position.x=l.x+.035*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+.025*Math.cos(w*1.2+l.phase);l.m.rotation.z=.045*Math.sin(w*1.5+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(t);updateMood(m.phase);updateTimeFX(t);clockLabel.textContent=m.phase<5?'':m.phase<6?'ร้านขายเวลา?':m.phase<9?'ทำไมทุกอย่างถึงหยุดนิ่ง...':m.phase<12?'เวลาของเมืองกลับมาเดินอีกครั้ง':'';seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.10.5 layered time magic, not full episode';
 }catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
 </script></html>
