@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.14.9</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="build" style="font:600 13px system-ui;color:#eac987;margin:6px">V1.14.9 • 40 seconds • QA & Playback Recovery</div><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.15.0</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="build" style="font:600 13px system-ui;color:#eac987;margin:6px">V1.15.0 • 52 seconds • The Missing Minute</div><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
 try {
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
@@ -148,7 +148,7 @@ function updateFilmOverlay(p){filmTitle.style.opacity=String(smooth01(p/.5)*(1-s
 const subtitleEN=document.createElement('span'),subtitleTH=document.createElement('span');for(const el of [subtitleEN,subtitleTH]){el.style.cssText='display:block;width:fit-content;max-width:100%;margin:2px auto;padding:3px 8px;background:rgba(10,12,20,.65);border-radius:5px;box-sizing:border-box';clockLabel.append(el)}subtitleTH.style.fontSize='.78em';subtitleTH.style.fontWeight='600';
 const subModes=['en','both','th','off'],subNames=['English','English + Thai','Thai','Off'];let subMode='en',lastCaption='';
 const subtitleButton=document.createElement('button');subtitleButton.textContent='Subtitles: English';subtitleButton.onclick=()=>{subMode=subModes[(subModes.indexOf(subMode)+1)%4];subtitleButton.textContent='Subtitles: '+subNames[subModes.indexOf(subMode)];lastCaption='';renderCaptions(((t%episodeDuration)+episodeDuration)%episodeDuration);};document.body.append(subtitleButton);
-const episodeDuration=40;
+const episodeDuration=52;
 const captions=[
  [4.65,6.4,"A shop that sells time?","ร้านขายเวลา?"],
  [6.4,8.6,"Why has everything stopped?","ทำไมทุกอย่างถึงหยุดนิ่ง..."],
@@ -163,7 +163,12 @@ const captions=[
  [33,34.8,"A city suspended in time.","เมืองที่ถูกหยุดเวลาเอาไว้"],
  [34.8,36,"11:47. Every clock stopped.","11:47 น. นาฬิกาทุกเรือนหยุดนิ่ง"],
  [36,38.7,"Can I bring it back?","ฉันจะทำให้เวลากลับมาได้ไหม?"],
- [38.7,40,"To be continued...","โปรดติดตามตอนต่อไป..."]
+ [38.7,40,"The portal is closing.","ประตูมิติกำลังปิดลง"],
+ [40,42.4,"The watch... it's still moving.","นาฬิกา... มันยังเดินอยู่"],
+ [42.4,45,"11:47. The same time.","11:47 น. เวลาเดียวกัน"],
+ [45,48.4,"Find the missing minute.","ตามหานาทีที่หายไป"],
+ [48.4,50.9,"Then I'll find it.","ถ้าอย่างนั้น ฉันจะตามหามัน"],
+ [50.9,52,"To be continued...","โปรดติดตามตอนต่อไป..."]
 ];
 // V1.11.9: export synchronized subtitle files without external services.
 function srtTime(seconds){const ms=Math.round(seconds*1000);const h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')+','+String(ms%1000).padStart(3,'0');}
@@ -284,9 +289,9 @@ function wristPose(t,walking,distance,strength,gesture){const k=bodyPose(t,walki
 // Emotion track sampled from absolute story time; no dialogue animation is invented.
 function actingAt(t){
  const hold=(a,b,r=.45)=>smooth01((t-a)/r)*(1-smooth01((t-b)/r));
- const curious=hold(3.2,7.3,.65)+hold(12.2,16.3,.65),alert=hold(5.1,6.6,.30)+hold(16.3,18.2,.28)+hold(23.8,29.7,.65);
- const resolve=hold(36.6,40,.8),gaze=.55*hold(3.5,9.8,.6)-.72*hold(14.2,18.8,.5)+.55*hold(23.8,30.5,.5)+.32*resolve;
- let lid=1;for(const at of [1.7,4.05,7.25,12.6,15.45,20.6,23.25,29.4,37.3]){const d=Math.abs(t-at);if(d<.12)lid=Math.min(lid,.10+.90*smooth01(d/.12));}
+ const curious=hold(3.2,7.3,.65)+hold(12.2,16.3,.65)+hold(40.2,47.6,.7),alert=hold(5.1,6.6,.30)+hold(16.3,18.2,.28)+hold(23.8,29.7,.65);
+ const resolve=hold(36.6,39.4,.8)+hold(48,52,.65),gaze=.55*hold(3.5,9.8,.6)-.72*hold(14.2,18.8,.5)+.55*hold(23.8,30.5,.5)-.82*hold(40.1,47.6,.7)+.32*resolve;
+ let lid=1;for(const at of [1.7,4.05,7.25,12.6,15.45,20.6,23.25,29.4,37.3,41.2,47.9,50.2]){const d=Math.abs(t-at);if(d<.12)lid=Math.min(lid,.10+.90*smooth01(d/.12));}
  return {curious,alert,resolve,gaze,lid};
 }
 function draw(t,walking=true,distance=0,dir=1,lookUp=0,gesture=0,strength=1,surprise=0){
@@ -337,10 +342,10 @@ const shadow=new T.Mesh(new T.CircleGeometry(.43,32),new T.MeshBasicMaterial({co
 // Soft directional silhouette on the street, derived from the actual animated sprite alpha.
 const shadowGeo=new T.BufferGeometry();const shadowVerts=[],shadowUV=[];for(const [u,v] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){const h=(v-48/768)*rigHeight;shadowVerts.push((u-.5)*rigWidth+h*.44,.039,-h*.36);shadowUV.push(u,v);}shadowGeo.setAttribute('position',new T.Float32BufferAttribute(shadowVerts,3));shadowGeo.setAttribute('uv',new T.Float32BufferAttribute(shadowUV,2));
 const silhouetteShadow=new T.Mesh(shadowGeo,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{actorMap:{value:ct},strength:{value:.20}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec2 vUv;uniform sampler2D actorMap;uniform float strength;void main(){float a=texture2D(actorMap,vUv).a;gl_FragColor=vec4(.09,.075,.11,smoothstep(.03,.65,a)*strength);}`}));s.add(silhouetteShadow);let playing=true,t=0,last=performance.now(),lastDraw=-1;const seek=document.createElement("input");seek.type="range";seek.min=0;seek.max=episodeDuration;seek.step=.01;seek.style.width="70%";seek.setAttribute('aria-label','Episode timeline');document.body.append(seek);
-const releaseLink=document.createElement('a');releaseLink.href='./index.html?v=1.14.9';releaseLink.textContent='Reload latest V1.14.9';releaseLink.style.cssText='display:block;color:#f0cd84;margin:8px auto';document.body.append(releaseLink);const timeReadout=document.createElement('div');timeReadout.style.cssText='font:600 14px system-ui;color:#e5d7b7;margin:5px';document.body.append(timeReadout);
+const releaseLink=document.createElement('a');releaseLink.href='./index.html?v=1.15.0';releaseLink.textContent='Reload latest V1.15.0';releaseLink.style.cssText='display:block;color:#f0cd84;margin:8px auto';document.body.append(releaseLink);const timeReadout=document.createElement('div');timeReadout.style.cssText='font:600 14px system-ui;color:#e5d7b7;margin:5px';document.body.append(timeReadout);
 function showTime(p){timeReadout.textContent=p.toFixed(1)+' / '+episodeDuration.toFixed(1)+' s';seek.value=p;}
 const chapters=document.createElement('div');chapters.style.cssText='max-width:650px;margin:5px auto';document.body.append(chapters);
-for(const [label,at] of [['Street',0],['Time Freeze',5.4],['Shop',10],['Watch',16.5],['Portal',25],['Lost City',33],['Ending',38]]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{t=at;lastDraw=-1;resetSound();last=performance.now();};chapters.append(b);}
+for(const [label,at] of [['Street',0],['Time Freeze',5.4],['Shop',10],['Watch',16.5],['Portal',25],['Lost City',33],['Watch Clue',43.5],['Ending',49.2]]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{t=at;lastDraw=-1;resetSound();last=performance.now();};chapters.append(b);}
 seek.oninput=()=>{t=Math.min(episodeDuration-.001,Number(seek.value));lastDraw=-1;resetSound()};const quality=document.createElement('button');quality.textContent='Quality: High';let high=true;quality.onclick=()=>{high=!high;const w=high?720:540,h=high?1280:960;r.setSize(w,h);resizePostTargets(w,h);roadMirrorTarget.setSize(high?270:180,high?480:320);lastMirrorP=-1;lastDraw=-1;quality.textContent=high?'Quality: High':'Quality: Balanced'};document.body.append(quality);// V1.11.6: original procedural sound design, opt-in Web Audio with timeline synchronization.
 // V1.13.0 - Three.js Cinematic SFX skill: original procedural foley and layered scene buses.
 // All audio is synthesized locally; no samples, external services or paid generation.
@@ -443,7 +448,11 @@ const pluginCues=[
  {id:'dimension-cross',at:30.65,effect:'portal-cross',gain:.90},
  {id:'tower-signal',at:34.1,effect:'time-slow',gain:.60},
  {id:'dimension-return',at:36.2,effect:'dimension-warp',gain:.82},
- {id:'portal-close',at:38.9,effect:'portal-close',gain:.70}
+ {id:'portal-close',at:38.9,effect:'portal-close',gain:.70},
+ {id:'watch-still-ticking',at:40.65,effect:'clock-tick',gain:.70},
+ {id:'watch-lock',at:41.7,effect:'clock-tick',gain:.84},
+ {id:'clue-reveal',at:43.25,effect:'teleport',gain:.48},
+ {id:'last-minute-sting',at:50.25,effect:'time-slow',gain:.46}
 ];
 let pluginRunning=false,pluginLast=-1;
 let audio=null,soundOn=false,lastSoundTime=-1,volume=.65,voiceSerial=0;
@@ -474,12 +483,12 @@ const scoreCues=[
  {at:.25,note:62,level:.075,dur:1.10},{at:1.16,note:69,level:.06,dur:.93},{at:2.3,note:65,level:.065,dur:1.22},{at:3.55,note:73,level:.055,dur:.85},
  {at:10.35,note:57,level:.064,dur:1.24},{at:12.15,note:64,level:.065,dur:1.04},{at:14.15,note:67,level:.059,dur:1.20},{at:17.15,note:61,level:.058,dur:1.6},
  {at:21.4,note:65,level:.060,dur:1.1},{at:23.2,note:69,level:.065,dur:1.65},{at:26.3,note:74,level:.052,dur:1.75},{at:28.4,note:77,level:.049,dur:1.85},
- {at:31.4,note:62,level:.071,dur:1.7},{at:33.25,note:65,level:.067,dur:1.65},{at:34.45,note:69,level:.054,dur:1.6},{at:36.75,note:73,level:.045,dur:1.9}
+ {at:31.4,note:62,level:.071,dur:1.7},{at:33.25,note:65,level:.067,dur:1.65},{at:34.45,note:69,level:.054,dur:1.6},{at:36.75,note:73,level:.045,dur:1.9},{at:40.65,note:62,level:.063,dur:1.1},{at:42.2,note:69,level:.055,dur:1.1},{at:44.1,note:77,level:.052,dur:1.55},{at:47.2,note:74,level:.05,dur:1.4},{at:49.4,note:73,level:.046,dur:1.75}
 ];
 const scoreHz=n=>440*Math.pow(2,(n-69)/12);
 function scoreState(p){
- const freeze=smooth01((p-4.35)/.7)*(1-smooth01((p-8.65)/1.15)),portal=smooth01((p-23.5)/3),end=1-smooth01((p-38.7)/1.3);
- const roots=p<10?[38,45,53]:p<16.3?[33,45,52]:p<23.8?[37,44,52]:p<31?[38,45,57]:p<36.2?[34,46,53]:[37,44,52];
+ const freeze=smooth01((p-4.35)/.7)*(1-smooth01((p-8.65)/1.15)),portal=smooth01((p-23.5)/3),end=1-smooth01((p-50.7)/1.3);
+ const roots=p<10?[38,45,53]:p<16.3?[33,45,52]:p<23.8?[37,44,52]:p<31?[38,45,57]:p<36.2?[34,46,53]:p<43.25?[37,44,52]:[38,45,54];
  return {notes:roots,gain:(.065+.045*portal)*(1-.94*freeze)*end*smooth01(p/.8)};
 }
 function makeScore(ctx,bus){const gain=ctx.createGain();gain.gain.value=0;gain.connect(bus);const voices=[];for(let i=0;i<3;i++){const osc=ctx.createOscillator(),voiceGain=ctx.createGain();osc.type='sine';osc.frequency.value=scoreHz([38,45,53][i]);voiceGain.gain.value=[.48,.31,.18][i];osc.connect(voiceGain);voiceGain.connect(gain);osc.start();voices.push(osc);}return {gain,voices};}
@@ -540,6 +549,7 @@ function updateSound(p){
  updateScore(p,old);
  if(old<0||p<old||p-old>.2)return;
  const retain=new Set(['door-latch','door-swing','shop-entry']);
+ if(!audio.transport&&old<43.25&&p>=43.25){tone(620,980,.8,.065);tone(930,1470,.95,.030,'sine',.08);}
  for(const [at,duration,gain,pan] of [[.65,1.22,.15,-.45],[2.15,1.45,.19,.36],[3.65,.70,.12,-.18]])if(old<at&&p>=at)noiseHit(duration,gain,100,1850,'ambience',duration*.43,pan);
  if(old<34.1&&p>=34.1){for(const [freq,gain] of [[130.8,.16],[263.9,.065],[392.1,.045],[553.2,.025]])tone(freq,freq*.997,2.0,gain,'sine',0,'cinematic','tower');}
  for(const cue of cueSheet)if(old<cue.at&&p>=cue.at&&(!audio.transport||retain.has(cue.id)))cue.play();
@@ -660,7 +670,25 @@ const pocket=new T.Group();interior.add(pocket);pocket.position.set(.7455078125,
 const pocketBody=new T.Mesh(new T.CylinderGeometry(.20,.20,.075,48),new T.MeshStandardMaterial({color:0xcda45c,metalness:.7,roughness:.28}));pocketBody.rotation.x=Math.PI/2;pocket.add(pocketBody);
 const pocketFace=new T.Mesh(new T.CircleGeometry(.162,40),new T.MeshBasicMaterial({color:0xffe9b6}));pocketFace.position.z=.041;pocket.add(pocketFace);
 for(let j=0;j<12;j++){const q=j*Math.PI/6,m=new T.Mesh(new T.BoxGeometry(.012,.023,.008),new T.MeshBasicMaterial({color:0x594128}));m.position.set(Math.sin(q)*.133,Math.cos(q)*.133,.047);m.rotation.z=-q;pocket.add(m);}
+const pocketHour=new T.Group();pocketHour.position.z=.055;pocket.add(pocketHour);const pocketHourMat=new T.MeshBasicMaterial({color:0x52351f,transparent:true,opacity:0});const shortHand=new T.Mesh(new T.BoxGeometry(.017,.091,.009),pocketHourMat);shortHand.position.y=.044;pocketHour.add(shortHand);
 const pocketHand=new T.Group();pocketHand.position.z=.052;pocket.add(pocketHand);const ph=new T.Mesh(new T.BoxGeometry(.014,.13,.01),new T.MeshBasicMaterial({color:0x513722}));ph.position.y=.065;pocketHand.add(ph);
+// V1.15.0 — an in-world clue, revealed by the pocket watch after the portal closes.
+const clueCanvas=document.createElement('canvas');clueCanvas.width=512;clueCanvas.height=256;const cl=clueCanvas.getContext('2d');cl.fillStyle='#102334';cl.fillRect(0,0,512,256);cl.strokeStyle='#e0bd82';cl.lineWidth=5;cl.strokeRect(12,12,488,232);cl.strokeStyle='#70c4e4';cl.lineWidth=2;cl.strokeRect(24,24,464,208);cl.textAlign='center';cl.fillStyle='#b9d9e9';cl.font='bold 23px Georgia';cl.fillText('11:47  /  THE LAST HOUR',256,58);cl.fillStyle='#ffe5b4';cl.font='bold 43px Georgia';cl.fillText('FIND THE',256,120);cl.fillText('MISSING MINUTE',256,175);cl.fillStyle='#8fc6e5';cl.font='18px Georgia';cl.fillText('◆  11:48  ◆',256,218);
+const clueTex=new T.CanvasTexture(clueCanvas);clueTex.colorSpace=T.SRGBColorSpace;
+const pocketClue=new T.Group();interior.add(pocketClue);pocketClue.visible=false;
+const clueMat=new T.MeshBasicMaterial({map:clueTex,transparent:true,opacity:0,depthWrite:false,toneMapped:false});
+const cluePlate=new T.Mesh(new T.PlaneGeometry(.56,.28),clueMat);cluePlate.position.set(0,.39,.065);pocketClue.add(cluePlate);
+const clueRingMat=new T.MeshBasicMaterial({color:0x9ed9ff,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false});
+const clueRing=new T.Mesh(new T.RingGeometry(.224,.234,64),clueRingMat);clueRing.position.z=.09;pocketClue.add(clueRing);
+const clueLink=new T.Mesh(new T.PlaneGeometry(.016,.10),clueRingMat);clueLink.position.set(0,.247,.09);pocketClue.add(clueLink);
+function clueProgress(q){return smooth01((q-33.25)/.8)*(1-smooth01((q-37.5)/.8));}
+function updatePocketClue(q){
+ const reveal=clueProgress(q);pocketClue.visible=reveal>.001;pocketClue.position.copy(pocket.position);cluePlate.scale.setScalar(.82+.18*reveal);clueMat.opacity=.94*reveal;clueRingMat.opacity=.60*reveal;clueRing.scale.setScalar(1+.045*Math.sin(q*3.1));clueLink.visible=reveal>.05;
+ const locked=smooth01((q-30.6)/1.1),raw=pocketHand.rotation.z,start=-6.3*1.6+(30.6-6.3)*1.6,desired=-47*Math.PI/30,nearest=start+Math.atan2(Math.sin(desired-start),Math.cos(desired-start));
+ if(q>=30.6)pocketHand.rotation.z=raw*(1-locked)+nearest*locked;
+ pocketHour.rotation.z=-(11+47/60)*Math.PI/6;pocketHourMat.opacity=locked;
+}
+function shopClockTime(q){if(q<28.9)return q;const u=Math.max(0,Math.min(1,(q-28.9)/.95));return 28.9+.95*(u-u*u*u+.5*u*u*u*u);}
 // V1.10.9: motivated macro insert and watch-driven lighting.
 const watchAura=new T.Group();interior.add(watchAura);
 const auraMat=new T.MeshBasicMaterial({color:0xffd58c,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
@@ -668,7 +696,7 @@ const auraRing=new T.Mesh(new T.RingGeometry(.24,.25,64),auraMat);watchAura.add(
 const auraDots=[];for(let j=0;j<12;j++){const o=new T.Mesh(new T.SphereGeometry(.011,6,6),auraMat);watchAura.add(o);auraDots.push(o);}
 const watchLight=new T.PointLight(0xffc77b,0,3,2);interior.add(watchLight);
 function updateWatchAura(q){
- const energy=smooth01((q-6.3)/.6)*(1-.35*smooth01((q-10)/2));
+ const base=smooth01((q-6.3)/.6)*(1-.35*smooth01((q-10)/2))*(1-smooth01((q-29.8)/1.1));const energy=base+.68*clueProgress(q);
  watchAura.position.copy(pocket.position);watchAura.position.z+=.045;watchAura.visible=energy>0;
  auraMat.opacity=.78*energy;auraRing.scale.setScalar(1+.10*Math.sin(q*5));
  for(let j=0;j<auraDots.length;j++){const a=j*Math.PI*2/auraDots.length+q*1.2;auraDots[j].position.set(Math.cos(a)*.30,Math.sin(a)*.30,0);}
@@ -973,11 +1001,11 @@ function renderInterior(p){
  const q=p-10;if(q>=21&&q<26.2){renderCity(p);return;}const progress=smooth01(q/4),dist=2.6*progress,walk=q<4;
  const x=-2.25+dist,z=.56;iactor.position.set(x,.025,z);ishadow.position.set(x,.028,z);interiorSilhouette.position.set(x,0,z);
  const weight=walk?Math.min(smooth01(dist/.4),smooth01((2.6-dist)/.4)):0;
- const reach=smooth01((q-5)/1.3)*(1-.56*smooth01((q-6.6)/1.4));
+ const reach=smooth01((q-5)/1.3)*(1-.56*smooth01((q-6.6)/1.4))+.31*smooth01((q-30.1)/1.4)*(1-smooth01((q-38.5)/1.2));
  const surprise=smooth01((q-13.8)/.65)*(1-.45*smooth01((q-17.5)/2));draw(p,walk,dist,1,smooth01((q-3.8)/.7)*.45+surprise*.45,reach,weight,surprise);
- for(const h of interiorClocks){const reverse=Math.max(0,q-6.3);h.pivot.rotation.z=-(Math.min(q,6.3)*h.speed+h.phase)+(reverse+.10*Math.max(0,q-12)**2)*h.speed;}
+ const clockQ=shopClockTime(q);for(const h of interiorClocks){const reverse=Math.max(0,clockQ-6.3);h.pivot.rotation.z=-(Math.min(clockQ,6.3)*h.speed+h.phase)+(reverse+.10*Math.max(0,clockQ-12)**2)*h.speed;}
  const attached=q>=6.3;const wrist=wristPose(p,walk,dist,weight,reach);const wristX=x+(wrist.x-256)*rigWidth/512,wristY=.025+(groundPixel-wrist.y)*rigHeight/768;const contactX=.35+(331+60-256)*rigWidth/512,contactY=.025+(groundPixel-(438-130))*rigHeight/768;pocket.position.set(attached?wristX:contactX,attached?wristY:contactY,.60);pocket.rotation.z=attached?-.12*Math.sin((q-6.3)*2)*Math.exp(-(q-6.3)*.55):0;pocketHand.rotation.z=q<6.3?-q*1.6:-6.3*1.6+(q-6.3)*1.6;
- updateWatchAura(q);updatePortal(q);updateVision(q);updateShopLight(q);
+ updatePocketClue(q);updateWatchAura(q);updatePortal(q);updateVision(q);updateShopLight(q);
  if(q<4){const u=smooth01((q-3.1)/.9);icam.position.set((x+.28)*(1-u)+.52*u,1.6+.04*u,3.55+.05*u);icam.fov=64-3*u;icam.lookAt(x*(1-u)+.45*u,1.3+.07*u,.56-.41*u)}
  else if(q<6.3){icam.position.set(.52,1.64,3.60);icam.fov=61;icam.lookAt(.45,1.37,.15)}
  // Intentional macro cut: show the reversing hand and not the whole actor.
@@ -985,7 +1013,9 @@ function renderInterior(p){
  else if(q<13.5){const u=smooth01((q-8.25)/5);icam.position.set(.5-.18*u,1.77,3.48-.13*u);icam.fov=63;icam.lookAt(.40,1.43,.25)}
  else if(q<21){const u=smooth01((q-13.5)/3);icam.position.set(.32-1.05*u,1.77+.35*u,3.35+1.85*u);icam.fov=63-3*u;icam.lookAt(.40-.30*u,1.43+.46*u,.25-.65*u)}
  else if(q<26.2){const u=smooth01((q-21)/4);icam.position.set(.02,2.08,.43-.13*u);icam.fov=85;icam.lookAt(0,2.05,-2.06)}
- else{const u=smooth01((q-26.2)/2.6);icam.position.set(.16-.11*u,1.68-.02*u,3.65-.20*u);icam.fov=62-2*u;icam.lookAt(.35,1.31+.045*u,.34)}
+ else if(q<32.0){const u=smooth01((q-26.2)/2.6);icam.position.set(.16-.11*u,1.68-.02*u,3.65-.20*u);icam.fov=62-2*u;icam.lookAt(.35,1.31+.045*u,.34)}
+ else if(q<37.8){const u=smooth01((q-32)/2.2);icam.position.set(pocket.position.x+.025,pocket.position.y+.16,pocket.position.z+1.46-.12*u);icam.fov=48;icam.lookAt(pocket.position.x,pocket.position.y+.15,pocket.position.z+.025);}
+ else{const u=smooth01((q-37.8)/3.0);icam.position.set(.16-.10*u,1.72-.04*u,3.82-.25*u);icam.fov=62-2*u;icam.lookAt(.35,1.34+.035*u,.34);}
  icam.updateProjectionMatrix();renderCaptions(p);
  showTime(p);renderFilm(interior,icam,p);
 }
@@ -1077,7 +1107,7 @@ function renderFilm(scene,camera,p){
  finally{r.setRenderTarget(old);}
 }
 // Precompile both sets and transparent effect materials before playback. No first-use shader variants intentionally introduced at freeze.
-fx.visible=floorFX.visible=dial.visible=true;watchAura.visible=true;portal.visible=true;vision.visible=true;updateCinematicCamera(0);icam.position.set(0,1.6,3.55);icam.lookAt(0,1.3,.56);r.compile(s,cam);r.compile(interior,icam);cityShot(21);towerPulse.visible=true;r.compile(city,cityCam);towerPulse.visible=false;const oldAspect=cityCam.aspect;cityCam.aspect=1;cityCam.updateProjectionMatrix();r.setRenderTarget(visionTarget);r.render(city,cityCam);r.setRenderTarget(null);cityCam.aspect=oldAspect;cityCam.updateProjectionMatrix();last=performance.now();
-let frameHalted=false;function frame(now){try{const dt=Math.max(0,(now-last)/1000);if(playing&&!document.hidden)t+=Math.min(.25,dt);last=now;const episodeTime=((t%episodeDuration)+episodeDuration)%episodeDuration;updateSound(episodeTime);if(episodeTime>=10){renderInterior(episodeTime);requestAnimationFrame(frame);return;}const m=sampleMotion(episodeTime);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(episodeTime);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(episodeTime,m.moving,m.distance,m.dir,smooth01((m.phase-4.7)/.75),gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;silhouetteShadow.position.set(m.x,0,m.z);updateTraffic(worldTime(episodeTime));updateDisplayClocks(worldTime(episodeTime));updateDust(worldTime(episodeTime));const windClock=worldTime(episodeTime),gust=openingWindAmount(windClock);updateOpeningWindFX(episodeTime,windClock);for(const l of windLeaves){const w=windClock;l.m.position.x=l.x+(.035+gust*.085)*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+(.025+gust*.045)*Math.cos(w*1.2+l.phase);l.m.rotation.z=(.045+gust*.12)*Math.sin(w*1.5+l.phase);l.m.rotation.x=gust*.065*Math.cos(w*1.8+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(episodeTime);updateMood(m.phase);updateStreetLight(episodeTime);silhouetteShadow.material.uniforms.strength.value=.20-.07*sky.material.uniforms.mood.value;updateDoor(m.phase);updateTimeFX(episodeTime);renderCaptions(episodeTime);showTime(episodeTime);renderFilm(s,cam,episodeTime);requestAnimationFrame(frame)}catch(e){playing=false;frameHalted=true;resetSound();document.querySelector('#status').textContent='Playback error at '+(t%episodeDuration).toFixed(2)+' s: '+e.message;console.error(e);}}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.14.9 source QA and playback recovery, 40 seconds';
+fx.visible=floorFX.visible=dial.visible=true;watchAura.visible=true;portal.visible=true;vision.visible=true;pocketClue.visible=true;updateCinematicCamera(0);icam.position.set(0,1.6,3.55);icam.lookAt(0,1.3,.56);r.compile(s,cam);r.compile(interior,icam);pocketClue.visible=false;cityShot(21);towerPulse.visible=true;r.compile(city,cityCam);towerPulse.visible=false;const oldAspect=cityCam.aspect;cityCam.aspect=1;cityCam.updateProjectionMatrix();r.setRenderTarget(visionTarget);r.render(city,cityCam);r.setRenderTarget(null);cityCam.aspect=oldAspect;cityCam.updateProjectionMatrix();last=performance.now();
+let frameHalted=false;function frame(now){try{const dt=Math.max(0,(now-last)/1000);if(playing&&!document.hidden)t+=Math.min(.25,dt);last=now;const episodeTime=((t%episodeDuration)+episodeDuration)%episodeDuration;updateSound(episodeTime);if(episodeTime>=10){renderInterior(episodeTime);requestAnimationFrame(frame);return;}const m=sampleMotion(episodeTime);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(episodeTime);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(episodeTime,m.moving,m.distance,m.dir,smooth01((m.phase-4.7)/.75),gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;silhouetteShadow.position.set(m.x,0,m.z);updateTraffic(worldTime(episodeTime));updateDisplayClocks(worldTime(episodeTime));updateDust(worldTime(episodeTime));const windClock=worldTime(episodeTime),gust=openingWindAmount(windClock);updateOpeningWindFX(episodeTime,windClock);for(const l of windLeaves){const w=windClock;l.m.position.x=l.x+(.035+gust*.085)*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+(.025+gust*.045)*Math.cos(w*1.2+l.phase);l.m.rotation.z=(.045+gust*.12)*Math.sin(w*1.5+l.phase);l.m.rotation.x=gust*.065*Math.cos(w*1.8+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(episodeTime);updateMood(m.phase);updateStreetLight(episodeTime);silhouetteShadow.material.uniforms.strength.value=.20-.07*sky.material.uniforms.mood.value;updateDoor(m.phase);updateTimeFX(episodeTime);renderCaptions(episodeTime);showTime(episodeTime);renderFilm(s,cam,episodeTime);requestAnimationFrame(frame)}catch(e){playing=false;frameHalted=true;resetSound();document.querySelector('#status').textContent='Playback error at '+(t%episodeDuration).toFixed(2)+' s: '+e.message;console.error(e);}}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.15.0 extended episode, the missing minute, 52 seconds';
 }catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
 </script></html>
