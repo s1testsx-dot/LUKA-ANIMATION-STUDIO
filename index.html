@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.8.6</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.8.7</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
 try {
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
@@ -54,6 +54,14 @@ for(const x of [-8,-4.8,4.8,8]){
 for(let x=-18;x<18;x+=3)box(1.35,.015,.08,x,.035,4,0xd6c9a4);
 for(let x=-19;x<20;x+=1.25){detail(1.22,.11,.20,x,.055,1.52,0xb8b0a1,stone);detail(1.22,.11,.20,x,.055,6.48,0xb8b0a1,stone)}
 for(let x of [-4,4]){cylinder(.25,.22,.65,x,.325,-.65,0x394b49);cylinder(.28,.28,.07,x,.69,-.65,0x273936);for(let j=0;j<8;j++){let q=j*Math.PI/4;box(.035,.53,.035,x+Math.cos(q)*.24,.33,-.65+Math.sin(q)*.24,0x52625c)}box(.19,.055,.08,x,.75,-.65,0x273936)}
+// V1.8.7: art-directed shop accents and grounded architectural detail.
+const amber=new T.MeshStandardMaterial({color:0xe4bd79,emissive:0x9d5720,emissiveIntensity:.45,roughness:.65});
+for(const x of [-1.4,1.4]){
+ const pane=new T.Mesh(new T.PlaneGeometry(.93,1.02),amber);pane.position.set(x,1.22,-1.365);s.add(pane);
+ for(const d of [-.32,.32])box(.045,1.05,.045,x+d,1.22,-1.32,0x654b36);
+ box(.96,.045,.045,x,1.22,-1.32,0x654b36);
+}
+for(let i=-3;i<=3;i++){const x=i*5;detail(4.65,.12,.25,x,4.98,-1.67,0xb8a78c,stone);}
 // V1.8.1: code-built vehicle with distance-driven wheel rotation.
 const car=new T.Group();s.add(car);
 const paint=new T.MeshStandardMaterial({color:0x426e78,roughness:.38,metalness:.18});
@@ -97,7 +105,7 @@ function trafficAt(seconds){const p=((seconds%trafficPeriod)+trafficPeriod)%traf
 function updateTraffic(seconds){const pose=trafficAt(seconds);car.position.set(pose.x,.022,trafficLane);for(const wheel of wheels)wheel.rotation.z=pose.angle}
 const c=document.createElement('canvas');c.width=512;c.height=768;const a=c.getContext('2d'),ct=new T.CanvasTexture(c);ct.colorSpace=T.SRGBColorSpace;const actor=new T.Mesh(new T.PlaneGeometry(1,1).translate(0,336/768,0),new T.MeshBasicMaterial({map:ct,transparent:true,alphaTest:.025,side:T.DoubleSide,depthWrite:true}));actor.scale.set(1.5,2.25,1);s.add(actor);
 function draw(t,walking=true,distance=0,dir=1,lookUp=0){a.clearRect(0,0,512,768);a.lineCap='round';a.lineJoin='round';a.strokeStyle='#26232a';a.lineWidth=15;let phase=distance/1.65;let k=walking?Math.sin(phase*Math.PI*2)*58:0;let bob=walking?9*Math.cos(phase*Math.PI*4):0;a.save();if(dir<0){a.translate(512,0);a.scale(-1,1)}function line(p){a.beginPath();a.moveTo(...p[0]);for(let v of p.slice(1))a.lineTo(...v);a.stroke()}function leg(offset,hip){let p=(phase+offset)%1;let stride=1.65*512/1.5;let u=(p-.5)*2;let dx=walking?(p<.5?stride*(.25-p):stride*(-.25+.5*(u*u*(3-2*u)))):0;let lift=walking&&p>=.5?Math.sin(Math.PI*u)*48:0;let fx=hip+dx,fy=720-lift;let kneeX=hip+dx*.48+(walking?lift*.24:0);let kneeY=515+bob+(fy-515-bob)*.51;line([[hip,515+bob],[kneeX,kneeY],[fx,fy],[fx+14,fy]]);}leg(.5,222);leg(0,290);a.translate(0,bob);line([[192,370],[155-k*.5,455],[175-k,505]]);line([[320,370],[350+k*.5,455],[335+k,505]]);let shirt=a.createLinearGradient(180,330,332,540);shirt.addColorStop(0,"#ffd16a");shirt.addColorStop(1,"#bd8124");a.fillStyle=shirt;a.beginPath();a.roundRect(180,330,152,210,50);a.fill();a.stroke();let shade=a.createRadialGradient(220,165,20,256,215,155);shade.addColorStop(0,"#fffdf7");shade.addColorStop(1,"#d9d4ce");a.fillStyle=shade;a.beginPath();a.ellipse(256,215,145,137,0,0,7);a.fill();a.stroke();a.fillStyle='#392d28';a.beginPath();a.moveTo(116,191);a.quadraticCurveTo(85,54,250,69);a.quadraticCurveTo(400,48,402,188);a.lineTo(310,143);a.lineTo(240,175);a.lineTo(205,132);a.closePath();a.fill();a.stroke();a.fillStyle='#29252b';for(let x of [235,321]){a.beginPath();a.ellipse(x+lookUp*4,222-lookUp*15,10,t%4<.13?2:19,0,0,7);a.fill()}a.lineWidth=8;let brow=walking?0:12;line([[219,190-brow],[247,184-brow]]);line([[306,184-brow],[334,190-brow]]);a.beginPath();if(walking){a.arc(282,263,22,0,Math.PI)}else{a.ellipse(282,260,12,16,0,0,Math.PI*2)}a.stroke();a.restore();ct.needsUpdate=true}
-const shadow=new T.Mesh(new T.CircleGeometry(.43,32),new T.MeshBasicMaterial({color:0x292019,transparent:true,opacity:.24,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.scale.set(1,.48,1);shadow.position.set(-2,.025,0);s.add(shadow);let playing=true,t=0,last=performance.now();const seek=document.createElement("input");seek.type="range";seek.min=0;seek.max=12;seek.step=.01;seek.style.width="70%";document.body.append(seek);seek.oninput=()=>{t=Number(seek.value)};const restart=document.createElement("button");restart.textContent="Restart";restart.onclick=()=>{t=0};document.body.append(restart);document.querySelector('#play').onclick=()=>playing=!playing;// V1.7: deterministic sidewalk collision and grounded sprite anchor.
+const shadow=new T.Mesh(new T.CircleGeometry(.43,32),new T.MeshBasicMaterial({color:0x292019,transparent:true,opacity:.24,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.scale.set(1,.48,1);shadow.position.set(-2,.025,0);s.add(shadow);let playing=true,t=0,last=performance.now();const seek=document.createElement("input");seek.type="range";seek.min=0;seek.max=16;seek.step=.01;seek.style.width="70%";document.body.append(seek);seek.oninput=()=>{t=Number(seek.value)};const restart=document.createElement("button");restart.textContent="Restart";restart.onclick=()=>{t=0};document.body.append(restart);document.querySelector('#play').onclick=()=>playing=!playing;// V1.7: deterministic sidewalk collision and grounded sprite anchor.
 // All blockers are measured in the same world units as the existing geometry.
 const actorRadius=.79, clearance=.025;
 const blockers=[];
@@ -134,9 +142,9 @@ const pathStart={x:-9.2,z:.56},pathEnd={x:0,z:.56};
 const safeEnd=sweep(pathStart,pathEnd);
 const routeLength=Math.hypot(safeEnd.x-pathStart.x,safeEnd.z-pathStart.z);
 function sampleMotion(seconds){
- const p=((seconds%12)+12)%12;
- const forward=p<5,back=p>=7;
- const q=forward?p/5:back?(p-7)/5:1;
+ const p=((seconds%16)+16)%16;
+ const forward=p<5,back=p>=9;
+ const q=forward?p/5:back?(p-9)/7:1;
  const ramp=.09;const travel=q<ramp?q*q/(2*ramp*(1-ramp)):q>1-ramp?1-(1-q)*(1-q)/(2*ramp*(1-ramp)):(q-ramp/2)/(1-ramp);
  const u=forward?travel:back?1-travel:1;
  const pos=sweep(pathStart,{x:pathStart.x+(safeEnd.x-pathStart.x)*u,z:pathStart.z+(safeEnd.z-pathStart.z)*u});
@@ -162,6 +170,6 @@ function updateCinematicCamera(seconds){
  if(Math.abs(cam.fov-q.fov)>1e-6){cam.fov=q.fov;cam.updateProjectionMatrix()}
  cam.lookAt(q.tx,q.ty,q.tz);
 }
-function frame(now){if(playing)t+=Math.min(.05,(now-last)/1000);last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=2.25*(m.moving?1:1+.004*Math.sin(t*3));updateCinematicCamera(t);actor.rotation.y=Math.atan2(cam.position.x-m.x,cam.position.z-m.z);draw(t,m.moving,m.distance,m.dir,m.moving?0:1);shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(t);seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.8.6 motivated acting and story camera, not full episode';
+function frame(now){if(playing)t+=Math.min(.05,(now-last)/1000);last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=2.25*(m.moving?1:1+.004*Math.sin(t*3));updateCinematicCamera(t);actor.rotation.y=Math.atan2(cam.position.x-m.x,cam.position.z-m.z);draw(t,m.moving,m.distance,m.dir,m.moving?0:1);shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(t);seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.8.7 shop lighting and extended acting, not full episode';
 }catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
 </script></html>
