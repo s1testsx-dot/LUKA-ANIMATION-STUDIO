@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — Time Shop | WebGL test</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — Time Shop | V1.8 Cinematic Preview</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
 try {
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
@@ -93,6 +93,22 @@ function sampleMotion(seconds){
 }
 // Foot pixel (720 of 768) is the world-space sprite anchor, not its center.
 actor.center.set(.5,48/768);
-function frame(now){if(playing)t+=Math.min(.05,(now-last)/1000);last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=2.25*(m.moving?1:1+.004*Math.sin(t*3));cam.position.set(m.x*.45+1.2+Math.sin(m.phase*.25)*.35,2.65,8.5);cam.lookAt(m.x*.55,1.7,-.5);draw(t,m.moving,m.distance,m.dir);shadow.position.x=m.x;shadow.position.z=m.z;car.position.set(-15+(m.phase*2.5)%30,0,4.6);seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.7 grounded walking and sidewalk collision preview, not full episode';
+// V1.8: continuous establishing-to-medium dolly, with deterministic seeking.
+function smooth01(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+function shotAt(seconds){
+ const m=sampleMotion(seconds),p=m.phase;
+ const focus=smooth01((p-1)/4)*(1-smooth01((p-7)/5));
+ const follow=(sampleMotion(seconds-.32).x+2*m.x+sampleMotion(seconds+.32).x)/4;
+ return {x:follow+1.15-.50*focus,y:2.6-.35*focus,z:3.48-.34*focus,
+  fov:65-8*focus,tx:m.x+.10*(1-focus),ty:1.32+.12*focus,tz:m.z-.22};
+}
+function updateCinematicCamera(seconds){
+ const q=shotAt(seconds);
+ // Camera stays on the near side of the traffic path, clear of the car's swept volume.
+ cam.position.set(q.x,q.y,q.z);
+ if(Math.abs(cam.fov-q.fov)>1e-6){cam.fov=q.fov;cam.updateProjectionMatrix()}
+ cam.lookAt(q.tx,q.ty,q.tz);
+}
+function frame(now){if(playing)t+=Math.min(.05,(now-last)/1000);last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=2.25*(m.moving?1:1+.004*Math.sin(t*3));updateCinematicCamera(t);draw(t,m.moving,m.distance,m.dir);shadow.position.x=m.x;shadow.position.z=m.z;car.position.set(-15+(m.phase*2.5)%30,0,4.6);seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.8 cinematic camera and collision preview, not full episode';
 }catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
 </script></html>
