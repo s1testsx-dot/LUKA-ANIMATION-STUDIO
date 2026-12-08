@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.9</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.9.1</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
 try {
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
@@ -100,11 +100,12 @@ for(const x of [-.79,.79])for(const side of [-1,1]){
 }
 const contact=new T.Mesh(new T.CircleGeometry(1,24),new T.MeshBasicMaterial({color:0x161c20,transparent:true,opacity:.17,depthWrite:false}));contact.rotation.x=-Math.PI/2;contact.scale.set(1.38,.71,1);contact.position.y=.006;car.add(contact);
 // Travel continuously across the street; wrap beyond road ends, outside camera view.
-const trafficSpeed=4,trafficPeriod=12,trafficStart=-24,trafficLane=3;
+const trafficSpeed=4,trafficPeriod=12,trafficStart=-20,trafficLane=3;
 function trafficAt(seconds){const p=((seconds%trafficPeriod)+trafficPeriod)%trafficPeriod;return {x:trafficStart+trafficSpeed*p,angle:-trafficSpeed*p/wheelRadius}}
 // V1.9: time-freeze story beat; clock stops while Luka reacts.
 function worldTime(seconds){const p=((seconds%16)+16)%16;return Math.floor(seconds/16)*12+(p<5?p:p<9?5:p-4)}
 function updateTraffic(seconds){const pose=trafficAt(seconds);car.position.set(pose.x,.022,trafficLane);for(const wheel of wheels)wheel.rotation.z=pose.angle}
+const clockLabel=document.createElement('div');clockLabel.style.cssText='position:absolute;bottom:5%;left:5%;right:5%;font:600 15px system-ui;color:#fff5d6;text-shadow:0 2px 5px #000;pointer-events:none';const stage=document.querySelector('#stage');stage.style.position='relative';stage.style.width='fit-content';stage.style.margin='auto';stage.append(clockLabel);
 const fx=new T.Group();s.add(fx);fx.position.set(0,1.12,.52);
 const fxMat=new T.MeshBasicMaterial({color:0xf4d28a,transparent:true,opacity:0,depthWrite:false});
 const ring=new T.Mesh(new T.RingGeometry(.97,1.005,64),fxMat);fx.add(ring);
@@ -179,6 +180,6 @@ function updateCinematicCamera(seconds){
  if(Math.abs(cam.fov-q.fov)>1e-6){cam.fov=q.fov;cam.updateProjectionMatrix()}
  cam.lookAt(q.tx,q.ty,q.tz);
 }
-function frame(now){if(playing)t+=Math.min(.05,(now-last)/1000);last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=2.25*(m.moving?1:1+.004*Math.sin(t*3));updateCinematicCamera(t);actor.rotation.y=Math.atan2(cam.position.x-m.x,cam.position.z-m.z);draw(t,m.moving,m.distance,m.dir,m.moving?0:1);shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(worldTime(t));updateTimeFX(t);seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.9 time freeze and procedural VFX preview, not full episode';
+function frame(now){if(playing)t+=Math.min(.05,(now-last)/1000);last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=2.25*(m.moving?1:1+.004*Math.sin(t*3));updateCinematicCamera(t);actor.rotation.y=Math.atan2(cam.position.x-m.x,cam.position.z-m.z);draw(t,m.moving,m.distance,m.dir,m.moving?0:1);shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(worldTime(t));updateTimeFX(t);clockLabel.textContent=m.phase<5?'':m.phase<6?'ร้านขายเวลา?':m.phase<9?'ทำไมทุกอย่างถึงหยุดนิ่ง...':m.phase<12?'เวลาของเมืองกลับมาเดินอีกครั้ง':'';seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.9.1 story timing and Thai captions, not full episode';
 }catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
 </script></html>
