@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.10.3</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.10.4</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
 try {
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
@@ -129,11 +129,31 @@ function updateTimeFX(seconds){const p=((seconds%16)+16)%16;const active=p>=5&&p
 // V1.9.6: procedural sky dome with horizon gradient and layered cloud silhouettes.
 // Distant skyline adds depth behind the existing street, outside the walking corridor.
 for(let i=0;i<18;i++){const x=-34+i*4.1,h=3+rand()*5;const o=box(3.5,h,3,x,h/2,-13-rand()*5,[0x8299aa,0x9baeb9,0xa9b7bf][i%3]);o.castShadow=false;for(let j=0;j<Math.floor(h/1.3);j++){const trim=box(3.55,.07,.07,x,.8+j*1.3,o.position.z+1.53,0xbac6ce);trim.castShadow=false;}}
-const sky=new T.Mesh(new T.SphereGeometry(65,32,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{clock:{value:0}},vertexShader:`varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 vDir;uniform float clock;
+const sky=new T.Mesh(new T.SphereGeometry(65,32,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{clock:{value:0},mood:{value:0}},vertexShader:`varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 vDir;uniform float clock;uniform float mood;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-void main(){vec3 d=normalize(vDir);float h=max(d.y,0.);vec3 col=mix(vec3(.79,.87,.94),vec3(.12,.43,.78),pow(h,.65));vec2 uv=d.xz/max(.12,d.y+.18)*2.8+vec2(clock*.012,0.);float n=noise(uv)*.55+noise(uv*2.1)*.28+noise(uv*4.3)*.12;float cloud=smoothstep(.49,.70,n)*smoothstep(.02,.18,h);col=mix(col,vec3(1.,.97,.90),cloud*.88);float glow=pow(max(dot(d,normalize(vec3(-.6,.65,.45))),0.),24.);col=mix(col,vec3(1.,.83,.57),glow*.36);gl_FragColor=vec4(col,1.);}` }));sky.frustumCulled=false;sky.renderOrder=-100;s.add(sky);
-const c=document.createElement('canvas');c.width=512;c.height=768;const a=c.getContext('2d'),ct=new T.CanvasTexture(c);ct.colorSpace=T.SRGBColorSpace;const actor=new T.Mesh(new T.PlaneGeometry(1,1).translate(0,336/768,0),new T.MeshBasicMaterial({map:ct,transparent:true,alphaTest:.025,side:T.DoubleSide,depthWrite:true}));actor.scale.set(1.5,2.55,1);s.add(actor);
+void main(){vec3 d=normalize(vDir);float h=max(d.y,0.);vec3 col=mix(vec3(.79,.87,.94),vec3(.12,.43,.78),pow(h,.65));vec2 uv=d.xz/max(.12,d.y+.18)*2.8+vec2(clock*.012,0.);float n=noise(uv)*.55+noise(uv*2.1)*.28+noise(uv*4.3)*.12;float cloud=smoothstep(.49,.70,n)*smoothstep(.02,.18,h);col=mix(col,vec3(1.,.97,.90),cloud*.88);float glow=pow(max(dot(d,normalize(vec3(-.6,.65,.45))),0.),24.);col=mix(col,vec3(1.,.83,.57),glow*.36);vec3 dusk=mix(vec3(.39,.48,.65),vec3(.075,.12,.24),pow(h,.6));dusk=mix(dusk,vec3(.51,.55,.68),cloud*.42);col=mix(col,dusk,mood);gl_FragColor=vec4(col,1.);}` }));sky.frustumCulled=false;sky.renderOrder=-100;s.add(sky);
+// V1.10.4: selectable cinematic twilight with coordinated practical lighting.
+let twilight=false;
+const moodButton=document.createElement('button');moodButton.textContent='Lighting: Story';moodButton.onclick=()=>{twilight=!twilight;moodButton.textContent=twilight?'Lighting: Twilight':'Lighting: Story'};document.body.append(moodButton);
+const hemi=s.children.find(o=>o.isHemisphereLight);
+const dayFog=new T.Color(0xc3d9e7),nightFog=new T.Color(0x586782),daySun=new T.Color(0xffe0b0),nightSun=new T.Color(0xa9bde8);
+const lanternTexCanvas=document.createElement('canvas');lanternTexCanvas.width=lanternTexCanvas.height=128;const lg=lanternTexCanvas.getContext('2d'),grad=lg.createRadialGradient(64,64,0,64,64,64);grad.addColorStop(0,'rgba(255,191,94,.9)');grad.addColorStop(.23,'rgba(255,169,63,.4)');grad.addColorStop(1,'rgba(255,141,33,0)');lg.fillStyle=grad;lg.fillRect(0,0,128,128);
+const glowTexture=new T.CanvasTexture(lanternTexCanvas);glowTexture.colorSpace=T.SRGBColorSpace;
+const lanternGlow=[];
+for(const x of [-3,3]){const g=new T.Sprite(new T.SpriteMaterial({map:glowTexture,transparent:true,opacity:.12,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false}));g.position.set(x,3,1.48);g.scale.set(1.65,1.65,1);s.add(g);lanternGlow.push(g);}
+const practicalLights=s.children.filter(o=>o.isPointLight&&Math.abs(o.position.x)===3);
+function updateMood(p){
+ const dramatic=smooth01((p-5)/1.1)*(1-smooth01((p-8.2)/.8));
+ const mood=twilight?.92:dramatic*.36;
+ sky.material.uniforms.mood.value=mood;
+ s.fog.color.copy(dayFog).lerp(nightFog,mood);
+ sun.color.copy(daySun).lerp(nightSun,mood);sun.intensity=2.7-2.3*mood;
+ fill.intensity=.85-.35*mood;if(hemi)hemi.intensity=1.45-.85*mood;
+ warm.intensity=5+9*mood;for(const l of practicalLights)l.intensity=3+7*mood;
+ for(const g of lanternGlow)g.material.opacity=.12+.65*mood;
+}
+const c=document.createElement('canvas');c.width=512;c.height=768;const a=c.getContext('2d'),ct=new T.CanvasTexture(c);ct.colorSpace=T.SRGBColorSpace;const actor=new T.Mesh(new T.PlaneGeometry(1,1).translate(0,336/768,0),new T.MeshBasicMaterial({map:ct,transparent:true,alphaTest:.025,side:T.DoubleSide,depthWrite:true,toneMapped:false}));actor.scale.set(1.5,2.55,1);s.add(actor);
 // V1.10.2: planar character rig, distance-driven stance and swing, two-link knees.
 const rigWidth=1.5, rigHeight=2.55, groundPixel=720;
 function gaitFoot(distance,offset,strength,hip){
@@ -254,6 +274,6 @@ function updateCinematicCamera(seconds){
  if(Math.abs(cam.fov-q.fov)>1e-6){cam.fov=q.fov;cam.updateProjectionMatrix()}
  cam.lookAt(q.tx,q.ty,q.tz);
 }
-function frame(now){if(playing)t+=Math.min(.25,Math.max(0,(now-last)/1000));last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(t);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(t,m.moving,m.distance,m.dir,m.moving?0:1,gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(worldTime(t));updateDisplayClocks(worldTime(t));updateDust(worldTime(t));for(const l of windLeaves){const w=worldTime(t);l.m.position.x=l.x+.035*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+.025*Math.cos(w*1.2+l.phase);l.m.rotation.z=.045*Math.sin(w*1.5+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(t);updateTimeFX(t);clockLabel.textContent=m.phase<5?'':m.phase<6?'ร้านขายเวลา?':m.phase<9?'ทำไมทุกอย่างถึงหยุดนิ่ง...':m.phase<12?'เวลาของเมืองกลับมาเดินอีกครั้ง':'';seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.10.3 cinematic full-body framing, not full episode';
+function frame(now){if(playing)t+=Math.min(.25,Math.max(0,(now-last)/1000));last=now;const m=sampleMotion(t);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(t);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(t,m.moving,m.distance,m.dir,m.moving?0:1,gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;updateTraffic(worldTime(t));updateDisplayClocks(worldTime(t));updateDust(worldTime(t));for(const l of windLeaves){const w=worldTime(t);l.m.position.x=l.x+.035*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+.025*Math.cos(w*1.2+l.phase);l.m.rotation.z=.045*Math.sin(w*1.5+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(t);updateMood(m.phase);updateTimeFX(t);clockLabel.textContent=m.phase<5?'':m.phase<6?'ร้านขายเวลา?':m.phase<9?'ทำไมทุกอย่างถึงหยุดนิ่ง...':m.phase<12?'เวลาของเมืองกลับมาเดินอีกครั้ง':'';seek.value=m.phase;r.render(s,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.10.4 dramatic twilight and practical lighting, not full episode';
 }catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
 </script></html>
