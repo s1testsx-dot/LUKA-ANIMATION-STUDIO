@@ -92,12 +92,14 @@ function drawStreetExtra(k,distance,p=0,strength=1){const a=k.ctx,pose=extraRig(
  const light=characterLighting(p);a.save();a.globalCompositeOperation='source-atop';const shade=a.createLinearGradient(10,30,240,360);shade.addColorStop(0,'rgba(255,218,165,'+(light.warm*.70)+')');shade.addColorStop(.42,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(39,52,69,.16)');a.fillStyle=shade;a.fillRect(0,0,256,384);const cool=a.createLinearGradient(256,20,65,340);cool.addColorStop(0,'rgba(132,211,255,'+(light.cool*.72)+')');cool.addColorStop(1,'rgba(132,211,255,0)');a.fillStyle=cool;a.fillRect(0,0,256,384);a.restore();k.tex.needsUpdate=true;
 }
 
+ const watch=new T.Group(),watchGeo=[],watchMats=[];group.add(watch);watch.visible=false;function watchPart(geo,material,x,y,z){watchGeo.push(geo);watchMats.push(material);const m=new T.Mesh(geo,material);m.position.set(x,y,z);watch.add(m);return m;}
+ if(isLuka){const brass=()=>new T.MeshStandardMaterial({color:0xc7a15d,metalness:.67,roughness:.36});watchPart(new T.CylinderGeometry(.113,.113,.045,32),brass(),0,0,0).rotation.x=Math.PI/2;watchPart(new T.CircleGeometry(.092,32),new T.MeshBasicMaterial({color:0xe9ddc5}),0,0,.025);watchPart(new T.BoxGeometry(.014,.064,.009),new T.MeshBasicMaterial({color:0x3a302c}),0,.021,.031).rotation.z=.8;watchPart(new T.TorusGeometry(.028,.007,6,20),brass(),0,.139,0);}
  const extra={ctx:a,tex:ct,dir:1,coatLight:id==='teal'?'#819991':'#b28c65',coat:id==='teal'?'#55766f':'#88603f',hair:id==='teal'?'#4d3730':'#514b42'};
  function pose(state,style){currentStyle=style;currentMotion=state.shot.motion;group.position.set(state.x,.01,.48);group.rotation.y=0;
- if(isLuka)draw(state.worldTime,state.walking,state.distance,1,state.look,state.gesture,state.strength,state.surprise);
+ if(isLuka){draw(state.worldTime,state.walking,state.distance,1,state.look,state.gesture,state.strength,state.surprise);watch.visible=['study','reach'].includes(currentMotion);const wrist=wristPose(state.worldTime,state.walking,state.distance,state.strength,state.gesture);watch.position.set((wrist.x-256)*rigWidth/512+.105,.025+(groundPixel-wrist.y)*rigHeight/768,.035);}
  else drawStreetExtra(extra,state.distance,state.worldTime,state.strength);
  }
- return {group,mesh,texture:ct,pose,height,width,dispose(){group.removeFromParent();mesh.geometry.dispose();mesh.material.dispose();ct.dispose();shadow.geometry.dispose();shadow.material.dispose();shadowTex.dispose();}};
+ return {group,mesh,texture:ct,pose,height,width,dispose(){group.removeFromParent();mesh.geometry.dispose();mesh.material.dispose();ct.dispose();shadow.geometry.dispose();shadow.material.dispose();shadowTex.dispose();for(const g of watchGeo)g.dispose();for(const m of watchMats)m.dispose();}};
 }
 function seeded(seed){let n=seed>>>0;return ()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296};}
 export function createSet(T,id){
@@ -140,7 +142,7 @@ export function createSet(T,id){
  for(const x of [-2.7,2.7]){lamp(x,2.8,-1.9);cyl(.32,1.2,x,.60,-1.85,gold);const o=mesh(new T.OctahedronGeometry(.27),basic(0xb7e5ff),x,1.48,-1.85);rings.push(o);}
  }
  // Ground-level path stays free of furniture; all large set props are behind z=-1.2.
- function update(t,shot,progress){const minute=shot.id==='s09'?48:47;const active=shot.id==='s08'||shot.id==='s09';for(const q of clocks){const hand=q.len>.6?-(minute+(active?progress:0))*TAU/60:-(11+minute/60)*TAU/12;q.hand.rotation.z=hand+(id==='archive'&&shot.id!=='s10'?t*.025:0);}
+ function update(t,shot,progress){const minute=shot.cue==='bell'||shot.id==='s10'?48:47;const active=shot.cue==='resume';for(const q of clocks){const hand=q.len>.6?-(minute+(active?progress:0))*TAU/60:-(11+minute/60)*TAU/12;q.hand.rotation.z=hand+(id==='archive'&&shot.id!=='s10'?t*.025:0);}
  for(let i=0;i<rings.length;i++){rings[i].rotation.z=t*(i%2?-.18:.12);if(i<3)rings[i].rotation.y=.15*Math.sin(t*.7+i);}
  for(let i=0;i<glows.length;i++)glows[i].intensity=14+1.1*Math.sin(t*1.8+i);}
  return {scene,style:p.style,update,dispose(){for(const g of geos)g.dispose();for(const m of mats)m.dispose();for(const t of textures)t.dispose();}};
