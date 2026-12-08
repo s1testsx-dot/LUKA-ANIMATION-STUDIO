@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.13.0</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="build" style="font:600 13px system-ui;color:#eac987;margin:6px">V1.13.0 • 40 seconds • Cinematic SFX</div><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA — V1.13.1</title><style>body{margin:0;background:#171a22;color:white;font:16px system-ui;text-align:center}canvas{display:block;margin:auto;width:min(100%,39.375vh)!important;height:auto!important;aspect-ratio:9/16}button{padding:12px;margin:8px}</style><h2>LUKA — THE TIME SHOP</h2><div id="build" style="font:600 13px system-ui;color:#eac987;margin:6px">V1.13.1 • 40 seconds • Installed LUKA SFX</div><div id="status">Loading Three.js…</div><div id="stage"></div><button id="play">Pause / Play</button><script type="module">
 try {
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const r=new T.WebGLRenderer({antialias:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.querySelector('#stage').append(r.domElement);
@@ -313,13 +313,115 @@ const shadow=new T.Mesh(new T.CircleGeometry(.43,32),new T.MeshBasicMaterial({co
 // Soft directional silhouette on the street, derived from the actual animated sprite alpha.
 const shadowGeo=new T.BufferGeometry();const shadowVerts=[],shadowUV=[];for(const [u,v] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){const h=(v-48/768)*rigHeight;shadowVerts.push((u-.5)*rigWidth+h*.44,.039,-h*.36);shadowUV.push(u,v);}shadowGeo.setAttribute('position',new T.Float32BufferAttribute(shadowVerts,3));shadowGeo.setAttribute('uv',new T.Float32BufferAttribute(shadowUV,2));
 const silhouetteShadow=new T.Mesh(shadowGeo,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{actorMap:{value:ct},strength:{value:.20}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec2 vUv;uniform sampler2D actorMap;uniform float strength;void main(){float a=texture2D(actorMap,vUv).a;gl_FragColor=vec4(.09,.075,.11,smoothstep(.03,.65,a)*strength);}`}));s.add(silhouetteShadow);let playing=true,t=0,last=performance.now(),lastDraw=-1;const seek=document.createElement("input");seek.type="range";seek.min=0;seek.max=episodeDuration;seek.step=.01;seek.style.width="70%";seek.setAttribute('aria-label','Episode timeline');document.body.append(seek);
-const releaseLink=document.createElement('a');releaseLink.href='./index.html?v=1.13.0';releaseLink.textContent='Reload latest V1.13.0';releaseLink.style.cssText='display:block;color:#f0cd84;margin:8px auto';document.body.append(releaseLink);const timeReadout=document.createElement('div');timeReadout.style.cssText='font:600 14px system-ui;color:#e5d7b7;margin:5px';document.body.append(timeReadout);
+const releaseLink=document.createElement('a');releaseLink.href='./index.html?v=1.13.1';releaseLink.textContent='Reload latest V1.13.1';releaseLink.style.cssText='display:block;color:#f0cd84;margin:8px auto';document.body.append(releaseLink);const timeReadout=document.createElement('div');timeReadout.style.cssText='font:600 14px system-ui;color:#e5d7b7;margin:5px';document.body.append(timeReadout);
 function showTime(p){timeReadout.textContent=p.toFixed(1)+' / '+episodeDuration.toFixed(1)+' s';seek.value=p;}
 const chapters=document.createElement('div');chapters.style.cssText='max-width:650px;margin:5px auto';document.body.append(chapters);
 for(const [label,at] of [['Street',0],['Time Freeze',5.4],['Shop',10],['Watch',16.5],['Portal',25],['Lost City',33],['Ending',38]]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{t=at;lastDraw=-1;resetSound();last=performance.now();};chapters.append(b);}
 seek.oninput=()=>{t=Math.min(episodeDuration-.001,Number(seek.value));lastDraw=-1;resetSound()};const quality=document.createElement('button');quality.textContent='Quality: High';let high=true;quality.onclick=()=>{high=!high;r.setSize(high?720:540,high?1280:960);quality.textContent=high?'Quality: High':'Quality: Balanced'};document.body.append(quality);// V1.11.6: original procedural sound design, opt-in Web Audio with timeline synchronization.
 // V1.13.0 - Three.js Cinematic SFX skill: original procedural foley and layered scene buses.
 // All audio is synthesized locally; no samples, external services or paid generation.
+// Bundled installed LUKA SFX 1.1.0 — exact synthesis library, scoped to avoid naming collisions.
+const LUKASFX=(()=>{
+// LUKA SFX 1.1.0 — original procedural synthesis, no dependencies or network.
+const PRESETS = Object.freeze({
+ 'portal-charge': [1.35,0,'rise'], 'portal-open':[0.95,0,'open'],
+ 'portal-hum':[2,1,'hum'], 'portal-cross':[0.72,0,'cross'], 'portal-close':[0.92,0,'close'],
+ 'freeze-lead':[0.9,0,'tickrise'], 'freeze-impact':[0.78,0,'impact'],
+ 'freeze-bed':[2,1,'suspend'], 'freeze-release':[1.02,0,'release'],
+ 'time-rewind':[1.45,0,'rewind'], 'time-slow':[1.25,0,'slow'],
+ 'time-fast':[1.15,0,'fast'], 'dimension-warp':[1.25,0,'warp'],
+ 'teleport':[0.67,0,'teleport'], 'clock-tick':[0.16,0,'tick']
+});
+const TAU=2*Math.PI, sin=Math.sin;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function rng(seed){let s=seed>>>0;return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296*2-1}}
+const chirp=(t,d,a,b)=>sin(TAU*(a*t+(b-a)*t*t/(2*d)));
+// Pure PCM synthesis: fixed seed, bounded output, stereo, periodic loop tones.
+function synthesize(id,{sampleRate=48000,seed=1}={}){
+ if(!Object.hasOwn(PRESETS,id))throw Error('Unknown SFX: '+id);
+ if(!Number.isInteger(sampleRate)||sampleRate<8000||sampleRate>192000)throw Error('Invalid sample rate');
+ const [duration,loop,kind]=PRESETS[id], n=Math.round(duration*sampleRate), d=n/sampleRate;
+ const channels=[new Float32Array(n),new Float32Array(n)];
+ const rand=rng(hash(id)^seed); let lp=0, lp2=0;
+ for(let i=0;i<n;i++){
+  const t=i/sampleRate,u=t/d, raw=rand(); lp+=.035*(raw-lp);lp2+=.23*(raw-lp2);
+  const noise=lp2-lp, decay=Math.exp(-6*u), rise=smooth(u), pulse=0.6+0.4*sin(TAU*6*t);
+  const sweep=(a,b)=>chirp(t,d,a,b); let v=0,w=0;
+  switch(kind){
+   case 'rise':v=rise*(.12*sweep(65,240)+.09*sweep(132,610)+.25*noise);w=.07*rise*sweep(380,980);break;
+   case 'open':v=decay*(.24*sweep(115,45)+.16*noise)+Math.exp(-3*u)*.10*sweep(210,430);w=.09*decay*sweep(410,890);break;
+   case 'hum':v=.12*sin(TAU*61*t+.32*sin(TAU*.5*t))+.055*sin(TAU*122*t)+.035*sin(TAU*183*t);w=.035*sin(TAU*247.5*t)*sin(TAU*.5*t);break;
+   case 'cross':v=sin(Math.PI*u)**2*(.27*noise+.10*sweep(900,170)+.06*sweep(330,70));w=.08*sin(Math.PI*u)**2*sweep(710,200);break;
+   case 'close':v=(1-u)*(.19*sweep(240,48)+.10*sweep(480,90)+.17*noise);w=.05*(1-u)*sweep(920,140);break;
+   case 'tickrise':{const p=(6*u-2.6*u*u)*d;const a=Math.exp(-38*(p-Math.floor(p)));v=.13*a*(sin(TAU*780*t)+.4*sin(TAU*1320*t))+.06*rise*sweep(220,80);break;}
+   case 'impact':v=.32*decay*sweep(105,42)+.20*decay*noise+.07*Math.exp(-2*u)*sweep(620,180);w=.10*decay*sweep(520,200);break;
+   case 'suspend':v=.07*sin(TAU*55*t)+.045*sin(TAU*82.5*t+.4*sin(TAU*.5*t))+.028*sin(TAU*220*t);w=.025*sin(TAU*337*t)*sin(TAU*.5*t);break;
+   case 'release':v=sin(Math.PI*u)*(.16*sweep(55,195)+.19*noise+.07*sweep(230,740));w=.08*sin(Math.PI*u)*sweep(370,950);break;
+   case 'rewind':v=sin(Math.PI*u)*(.12*sweep(130,670)+.12*noise)*(.6+.4*sin(TAU*(10*t-2*t*t)));w=.08*sweep(490,940)*sin(Math.PI*u);break;
+   case 'slow':v=(1-u)*(.17*sweep(260,50)+.08*sweep(520,100)+.14*noise)*pulse;w=.06*(1-u)*sweep(990,200);break;
+   case 'fast':v=rise*(.15*sweep(90,530)+.19*noise)*(.65+.35*sin(TAU*(5*t+10*t*t)));w=.07*rise*sweep(300,1100);break;
+   case 'warp':v=sin(Math.PI*u)*(.14*sin(TAU*115*t+2*sin(TAU*7*t))+.14*sweep(700,120)+.19*noise);w=.09*sin(Math.PI*u)*sweep(200,780);break;
+   case 'teleport':v=decay*(.18*sweep(330,760)+.12*sweep(660,1400)+.20*noise);w=.10*decay*sweep(970,220);break;
+   case 'tick':v=Math.exp(-35*u)*(.16*sin(TAU*950*t)+.17*noise);break;
+  }
+  const env=loop?1:Math.min(smooth(t/.009),smooth((d-t-1/sampleRate)/.045));
+  channels[0][i]=clamp((v+w)*env,-.75,.75);channels[1][i]=clamp((v-w)*env,-.75,.75);
+ }
+ return {channels,sampleRate,duration:d,loop:Boolean(loop)};
+}
+// Use an existing AudioContext + effects bus to avoid duplicate listeners/output.
+function createLukaSFX(ctx,{output=ctx.destination,volume=.45,maxVoices=24,seed=1}={}){
+ if(!ctx?.createGain)throw Error('AudioContext required');
+ const master=ctx.createGain();master.gain.value=clamp(volume,0,1);master.connect(output);
+ const cache=new Map(), active=new Set();let disposed=false, muted=false, level=clamp(volume,0,1);
+ const buffer=id=>{if(!cache.has(id)){const pcm=synthesize(id,{sampleRate:ctx.sampleRate,seed});const b=ctx.createBuffer(2,pcm.channels[0].length,ctx.sampleRate);pcm.channels.forEach((c,i)=>b.copyToChannel(c,i));cache.set(id,b)}return cache.get(id)};
+ function play(id,{when=ctx.currentTime,offset=0,gain=.65,rate=1,pan=0,loop=Boolean(PRESETS[id]?.[1]),endAt=Infinity}={}){
+  if(disposed)throw Error('SFX disposed');if(!Number.isFinite(rate)||rate<=0)throw Error('Invalid rate');
+  const b=buffer(id), at=Math.max(ctx.currentTime,when);if(at>=endAt)return null;
+  offset=Math.max(0,offset);if(loop)offset%=b.duration;else if(offset>=b.duration)return null;
+  if(active.size>=maxVoices)return null;
+  const src=ctx.createBufferSource(),g=ctx.createGain(),p=ctx.createStereoPanner?.();src.buffer=b;src.loop=loop;src.playbackRate.value=rate;
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(clamp(gain,0,1),at+.008);src.connect(g);if(p){p.pan.value=clamp(pan,-1,1);g.connect(p);p.connect(master)}else g.connect(master);
+  const voice={id,src,stop(time=ctx.currentTime){const t=Math.max(ctx.currentTime,time);try{if(t<at){src.stop(t);return}if(g.gain.cancelAndHoldAtTime)g.gain.cancelAndHoldAtTime(t);else{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t)}g.gain.linearRampToValueAtTime(0,t+.015);src.stop(t+.016)}catch{}}};
+  active.add(voice);src.onended=()=>{active.delete(voice);src.disconnect();g.disconnect();p?.disconnect()};src.start(at,offset);if(Number.isFinite(endAt))voice.stop(Math.max(at,endAt-.016));return voice;
+ }
+ const stopAll=()=>{for(const v of active)v.stop();};
+ function setVolume(v){level=clamp(v,0,1);master.gain.setTargetAtTime(muted?0:level,ctx.currentTime,.02)}
+ function mute(v=true){muted=Boolean(v);setVolume(level)}
+ return {context:ctx,output:master,play,stopAll,setVolume,mute,preload:(ids=Object.keys(PRESETS))=>ids.forEach(buffer),get activeCount(){return active.size},dispose(){if(disposed)return;disposed=true;stopAll();master.disconnect();cache.clear()}};
+}
+// Adapter: caller owns the presentation timeline. Call anchor on play/seek/rate/loop,
+// tick each render, pause on pause/background/end. World clock is NOT used here.
+function createCueTransport(engine,cues,{lookahead=.12}={}){
+ const sorted=[...cues].sort((a,b)=>a.at-b.at), ids=new Set();
+ for(const c of sorted){if(!c.id||ids.has(c.id)||!Number.isFinite(c.at)||!Object.hasOwn(PRESETS,c.effect))throw Error('Invalid/duplicate cue');if(PRESETS[c.effect][1]&&!(Number.isFinite(c.end)&&c.end>c.at))throw Error('Loop requires end');ids.add(c.id)}
+ const ctx=engine.context;let running=false,tl=0,ac=0,r=1,scheduled=new Set();
+ function schedule(c,when,offset=0){const endAt=Number.isFinite(c.end)?ac+(c.end-tl)/r:Infinity;const voice=engine.play(c.effect,{when,offset,rate:r,gain:c.gain??.65,pan:c.pan??0,endAt});if(voice)scheduled.add(c.id);return voice}
+ function anchor(t,rate=1){if(!Number.isFinite(t)||!Number.isFinite(rate)||rate<=0)throw Error('Invalid transport');engine.stopAll();scheduled.clear();tl=t;ac=ctx.currentTime;r=rate;running=true;for(const c of sorted)if(c.at<t&&PRESETS[c.effect][1]&&c.end>t)schedule(c,ac,t-c.at);tick(t)}
+ function tick(t){if(!running)return;const expected=tl+(ctx.currentTime-ac)*r;if(Math.abs(expected-t)>.25){anchor(t,r);return}const horizon=t+lookahead*r;for(const c of sorted){if(scheduled.has(c.id)||c.at>horizon)continue;if(c.at<t-.035*r){if(PRESETS[c.effect][1]&&c.end>t)schedule(c,ctx.currentTime,t-c.at);else scheduled.add(c.id);continue}schedule(c,ac+(c.at-tl)/r)}}
+ function pause(){running=false;engine.stopAll();scheduled.clear()}
+ return {anchor,tick,pause};
+}
+
+return {PRESETS,synthesize,createLukaSFX,createCueTransport};})();
+const pluginCues=[
+ {id:'freeze-lead',at:4.35,effect:'freeze-lead',gain:.76},
+ {id:'freeze-hit',at:5.15,effect:'freeze-impact',gain:.90},
+ {id:'freeze-suspended',at:5.15,end:8.65,effect:'freeze-bed',gain:.46},
+ {id:'freeze-out',at:8.65,effect:'freeze-release',gain:.78},
+ {id:'watch-tick',at:16.3,effect:'clock-tick',gain:.8},
+ {id:'watch-rewind',at:16.32,effect:'time-rewind',gain:.76},
+ {id:'portal-charge',at:23.8,effect:'portal-charge',gain:.82},
+ {id:'portal-open',at:25.15,effect:'portal-open',gain:.85},
+ {id:'portal-bed',at:25.15,end:39.15,effect:'portal-hum',gain:.42},
+ {id:'dimension-cross',at:30.65,effect:'portal-cross',gain:.90},
+ {id:'tower-signal',at:34.1,effect:'time-slow',gain:.60},
+ {id:'dimension-return',at:36.2,effect:'dimension-warp',gain:.82},
+ {id:'portal-close',at:38.9,effect:'portal-close',gain:.70}
+];
+let pluginRunning=false,pluginLast=-1;
 let audio=null,soundOn=false,lastSoundTime=-1,volume=.65,voiceSerial=0;
 const soundButton=document.createElement('button');soundButton.textContent='Sound: Off';document.body.append(soundButton);
 const volumeControl=document.createElement('input');volumeControl.type='range';volumeControl.min=0;volumeControl.max=1;volumeControl.step=.05;volumeControl.value=volume;volumeControl.setAttribute('aria-label','Sound volume');volumeControl.style.cssText='width:105px;vertical-align:middle';document.body.append(volumeControl);
@@ -333,7 +435,8 @@ function initSound(){
  let seed=37211,prev=0;for(let i=0;i<data.length;i++){seed=(1664525*seed+1013904223)>>>0;const white=seed/2147483648-1;prev=.77*prev+.23*white;data[i]=white*.73+prev*.27;}
  const wind=ctx.createBufferSource(),windFilter=ctx.createBiquadFilter(),windGain=ctx.createGain();wind.buffer=noise;wind.loop=true;windFilter.type='lowpass';windFilter.frequency.value=380;windGain.gain.value=0;wind.connect(windFilter);windFilter.connect(windGain);windGain.connect(buses.ambience);wind.start();
  const hum=ctx.createOscillator(),humGain=ctx.createGain();hum.type='sine';hum.frequency.value=52;humGain.gain.value=0;hum.connect(humGain);humGain.connect(buses.cinematic);hum.start();
- return {ctx,master,buses,noise,wind,windFilter,windGain,hum,humGain,nodes:new Set()};
+ let plugin=null,transport=null;try{plugin=LUKASFX.createLukaSFX(ctx,{output:buses.cinematic,volume:.82,maxVoices:16,seed:42});plugin.preload([...new Set(pluginCues.map(c=>c.effect))]);transport=LUKASFX.createCueTransport(plugin,pluginCues,{lookahead:.10});}catch(e){console.warn('SFX library fallback:',e);plugin?.dispose();plugin=null;transport=null;}
+ return {ctx,master,buses,noise,wind,windFilter,windGain,hum,humGain,nodes:new Set(),plugin,transport};
 }
 function canVoice(){return audio&&soundOn&&audio.ctx.state==='running'&&audio.nodes.size<24;}
 function envelope(g,at,dur,vol,attack){const top=Math.max(.0002,vol);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(top,at+Math.min(attack,dur*.55));g.gain.exponentialRampToValueAtTime(.0001,at+dur);}
@@ -348,8 +451,8 @@ function noiseHit(dur,vol,low,high,bus='foley',attack=.012,pan=0,delay=0){
  const chain=[n,hp,lp,g];if(ctx.createStereoPanner){const stereo=ctx.createStereoPanner();stereo.pan.value=Math.max(-.6,Math.min(.6,pan));g.connect(stereo);stereo.connect(buses[bus]);chain.push(stereo);}else g.connect(buses[bus]);
  const offset=(++voiceSerial*.317)%Math.max(.1,noise.duration-dur-.025);n.start(at,offset);track(n,chain,at,dur);
 }
-function resetSound(){lastSoundTime=-1;if(audio){for(const n of audio.nodes){try{n.stop()}catch(e){}}const now=audio.ctx.currentTime;audio.humGain.gain.setTargetAtTime(0,now,.025);audio.windGain.gain.setTargetAtTime(0,now,.025);}}
-soundButton.onclick=async()=>{try{if(!audio)audio=initSound();soundOn=!soundOn;if(soundOn){await audio.ctx.resume();if(audio.ctx.state!=='running')throw Error('Audio blocked');audio.master.gain.setTargetAtTime(volume*.32,audio.ctx.currentTime,.04);}else{resetSound();audio.master.gain.setTargetAtTime(0,audio.ctx.currentTime,.04);}soundButton.textContent=soundOn?'Sound: On':'Sound: Off';}catch(e){soundOn=false;soundButton.textContent='Sound: Unavailable';}};
+function resetSound(){lastSoundTime=-1;pluginRunning=false;pluginLast=-1;audio?.transport?.pause();if(audio){for(const n of audio.nodes){try{n.stop()}catch(e){}}const now=audio.ctx.currentTime;audio.humGain.gain.setTargetAtTime(0,now,.025);audio.windGain.gain.setTargetAtTime(0,now,.025);}}
+soundButton.onclick=async()=>{try{if(!audio)audio=initSound();soundOn=!soundOn;if(soundOn){await audio.ctx.resume();if(audio.ctx.state!=='running')throw Error('Audio blocked');audio.master.gain.setTargetAtTime(volume*.32,audio.ctx.currentTime,.04);}else{resetSound();audio.master.gain.setTargetAtTime(0,audio.ctx.currentTime,.04);}soundButton.textContent=soundOn?(audio.plugin?'Sound: On · LUKA SFX':'Sound: On · Fallback'):'Sound: Off';}catch(e){soundOn=false;soundButton.textContent='Sound: Unavailable';}};
 const cueSheet=[
  {id:'freeze-riser',at:4.35,play:()=>{noiseHit(.78,.13,180,1800,'cinematic',.58);tone(160,72,.8,.13);}},
  {id:'freeze-impact',at:5.15,play:()=>{tone(88,43,.62,.28);noiseHit(.26,.19,80,1400,'cinematic');tone(740,420,1.3,.065,'sine',.08);}},
@@ -367,17 +470,20 @@ function walkingDistanceAt(p){if(p>=0&&p<5)return {set:'stone',d:sampleMotion(p)
 function contactIndex(d){return Math.floor((d+1e-7)/.65);}
 function updateSound(p){
  if(!soundOn||!audio)return;const {ctx,hum,humGain,windFilter,windGain}=audio,now=ctx.currentTime;
- if(!playing||document.hidden){humGain.gain.setTargetAtTime(0,now,.025);windGain.gain.setTargetAtTime(0,now,.035);lastSoundTime=p;return;}
+ if(!playing||document.hidden){if(pluginRunning){audio.transport?.pause();pluginRunning=false;pluginLast=-1;}humGain.gain.setTargetAtTime(0,now,.025);windGain.gain.setTargetAtTime(0,now,.035);lastSoundTime=p;return;}
  const old=lastSoundTime;lastSoundTime=p;const freeze=smooth01((p-4.35)/.8)*(1-smooth01((p-8.65)/.8)),portal=smooth01((p-23.8)/2.3)*(1-smooth01((p-38)/2)),outside=p<10,cityScene=p>=31&&p<36.2;
- windFilter.frequency.setTargetAtTime(outside?540-440*freeze:cityScene?850:170,now,.09);windGain.gain.setTargetAtTime(outside?.10*(1-.93*freeze):cityScene?.13:.026,now,.12);hum.frequency.setTargetAtTime(49+portal*19,now,.08);humGain.gain.setTargetAtTime(.046*freeze+.065*portal,now,.07);
- if(old<0||p<old||p-old>.2){if(p<old)resetSound();lastSoundTime=p;return;}
- for(const cue of cueSheet)if(old<cue.at&&p>=cue.at)cue.play();
+ windFilter.frequency.setTargetAtTime(outside?540-440*freeze:cityScene?850:170,now,.09);windGain.gain.setTargetAtTime(outside?.10*(1-.93*freeze):cityScene?.13:.026,now,.12);hum.frequency.setTargetAtTime(49+portal*19,now,.08);humGain.gain.setTargetAtTime(audio.transport?0:.046*freeze+.065*portal,now,.07);
+ if(p<old||p-old>.2){resetSound();lastSoundTime=p;}
+ if(audio.transport){try{if(!pluginRunning||p<pluginLast){audio.transport.anchor(p);pluginRunning=true;}else audio.transport.tick(p);pluginLast=p;}catch(e){console.warn('SFX transport fallback:',e);audio.transport.pause();audio.plugin.dispose();audio.plugin=null;audio.transport=null;pluginRunning=false;soundButton.textContent='Sound: On · Fallback';}}
+ if(old<0||p<old||p-old>.2)return;
+ const retain=new Set(['door-latch','door-swing','shop-entry']);
+ for(const cue of cueSheet)if(old<cue.at&&p>=cue.at&&(!audio.transport||retain.has(cue.id)))cue.play();
  const a=walkingDistanceAt(old),b=walkingDistanceAt(p);
  if(a&&b&&a.set===b.set&&contactIndex(b.d)>contactIndex(a.d)){
   const k=contactIndex(b.d),pan=k%2?-.16:.16,wood=b.set==='wood';
   noiseHit(wood?.13:.095,wood?.15:.19,wood?100:220,wood?1700:2700,'foley',.009,pan);tone(wood?150:112,wood?74:57,.09,.07,'triangle',0,'foley');
  }
- if(p>=10&&p<23.8&&Math.floor(p*2)>Math.floor(old*2)){noiseHit(.035,.062,1300,4200,'foley',.003);tone(1450,1180,.035,.016,'sine',0,'foley');}
+ if(p>=10&&p<23.8&&Math.floor(p*2)>Math.floor(old*2)){if(audio.plugin)audio.plugin.play('clock-tick',{gain:.20,pan:-.12});else{noiseHit(.035,.062,1300,4200,'foley',.003);tone(1450,1180,.035,.016,'sine',0,'foley');}}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resetSound();});
 const restart=document.createElement("button");restart.textContent="Restart";restart.onclick=()=>{t=0;lastDraw=-1;last=performance.now();resetSound()};document.body.append(restart);document.querySelector('#play').onclick=()=>{playing=!playing;if(!playing)resetSound()};// V1.7: deterministic sidewalk collision and grounded sprite anchor.
@@ -670,6 +776,6 @@ function renderInterior(p){
 }
 // Precompile both sets and transparent effect materials before playback. No first-use shader variants intentionally introduced at freeze.
 fx.visible=floorFX.visible=dial.visible=true;watchAura.visible=true;portal.visible=true;vision.visible=true;updateCinematicCamera(0);icam.position.set(0,1.6,3.55);icam.lookAt(0,1.3,.56);r.compile(s,cam);r.compile(interior,icam);cityShot(21);r.compile(city,cityCam);const oldAspect=cityCam.aspect;cityCam.aspect=1;cityCam.updateProjectionMatrix();r.setRenderTarget(visionTarget);r.render(city,cityCam);r.setRenderTarget(null);cityCam.aspect=oldAspect;cityCam.updateProjectionMatrix();last=performance.now();
-function frame(now){try{if(playing)t+=Math.min(.08,Math.max(0,(now-last)/1000));last=now;const episodeTime=((t%episodeDuration)+episodeDuration)%episodeDuration;updateSound(episodeTime);if(episodeTime>=10){renderInterior(episodeTime);requestAnimationFrame(frame);return;}const m=sampleMotion(episodeTime);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(episodeTime);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(episodeTime,m.moving,m.distance,m.dir,smooth01((m.phase-4.7)/.75),gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;silhouetteShadow.position.set(m.x,0,m.z);updateTraffic(worldTime(episodeTime));updateDisplayClocks(worldTime(episodeTime));updateDust(worldTime(episodeTime));for(const l of windLeaves){const w=worldTime(episodeTime);l.m.position.x=l.x+.035*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+.025*Math.cos(w*1.2+l.phase);l.m.rotation.z=.045*Math.sin(w*1.5+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(episodeTime);updateMood(m.phase);silhouetteShadow.material.uniforms.strength.value=.20-.07*sky.material.uniforms.mood.value;updateDoor(m.phase);updateTimeFX(episodeTime);renderCaptions(episodeTime);showTime(episodeTime);r.render(s,cam);requestAnimationFrame(frame)}catch(e){playing=false;document.querySelector('#status').textContent='Playback error at '+(t%episodeDuration).toFixed(2)+' s: '+e.message;console.error(e);}}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.13.0 cinematic sound engine and foley, 40 seconds';
+function frame(now){try{if(playing)t+=Math.min(.08,Math.max(0,(now-last)/1000));last=now;const episodeTime=((t%episodeDuration)+episodeDuration)%episodeDuration;updateSound(episodeTime);if(episodeTime>=10){renderInterior(episodeTime);requestAnimationFrame(frame);return;}const m=sampleMotion(episodeTime);actor.position.set(m.x,.025,m.z);actor.scale.y=rigHeight;updateCinematicCamera(episodeTime);actor.rotation.y=0;const gesture=m.moving?0:smooth01((m.phase-5)/.65)*(1-smooth01((m.phase-8.1)/.8));const drawFrame=Math.floor(t*30);if(drawFrame!==lastDraw){const weight=m.moving?Math.min(smooth01(m.distance/.45),smooth01((routeLength-m.distance)/.45)):0;draw(episodeTime,m.moving,m.distance,m.dir,smooth01((m.phase-4.7)/.75),gesture,weight);lastDraw=drawFrame;}shadow.position.x=m.x;shadow.position.z=m.z;silhouetteShadow.position.set(m.x,0,m.z);updateTraffic(worldTime(episodeTime));updateDisplayClocks(worldTime(episodeTime));updateDust(worldTime(episodeTime));for(const l of windLeaves){const w=worldTime(episodeTime);l.m.position.x=l.x+.035*Math.sin(w*1.5+l.phase);l.m.position.z=l.z+.025*Math.cos(w*1.2+l.phase);l.m.rotation.z=.045*Math.sin(w*1.5+l.phase);}sky.position.copy(cam.position);sky.material.uniforms.clock.value=worldTime(episodeTime);updateMood(m.phase);silhouetteShadow.material.uniforms.strength.value=.20-.07*sky.material.uniforms.mood.value;updateDoor(m.phase);updateTimeFX(episodeTime);renderCaptions(episodeTime);showTime(episodeTime);r.render(s,cam);requestAnimationFrame(frame)}catch(e){playing=false;document.querySelector('#status').textContent='Playback error at '+(t%episodeDuration).toFixed(2)+' s: '+e.message;console.error(e);}}requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION+' loaded — V1.13.1 bundled LUKA SFX 1.1.0, 40 seconds';
 }catch(e){document.querySelector('#status').textContent='Load/render error: '+e.message}
 </script></html>
