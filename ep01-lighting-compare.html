@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUKA EP1 — A/B Lighting</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151e;color:#eceaf0;font:16px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:20px}h1{font-size:26px;margin:0 0 5px;color:#e8c78b}p{line-height:1.6;color:#abb6c6}button,a{font:inherit}button{cursor:pointer;background:#e8c78b;color:#10151e;padding:11px 14px;border:0;border-radius:7px;font-weight:650}button:disabled{opacity:.45}a{color:#e8c78b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}figure{margin:0;min-width:0}figcaption{padding:8px 0;font-size:13px;color:#bec7d4}img{width:100%;display:block;background:#202a36;border-radius:8px}section{border-top:1px solid #384252;padding-top:12px}h2{font-size:18px}#status{color:#e8c78b;min-height:44px}iframe.worker{position:fixed;left:0;top:0;width:320px;height:560px;opacity:.001;pointer-events:none;z-index:-1;border:0}input{width:100%}
+</style></head><body><main>
+<h1>EP.01 — Lighting B / A–B</h1><p>ภาพจริงจาก Source Code สองเวอร์ชัน · เฟรมเวลาเดียวกัน · Cinema 720 × 1280 · ไม่มี AI Generation</p>
+<div class="actions"><button id="run">เรนเดอร์ภาพเปรียบเทียบ 3 ฉาก</button><button id="single">เรนเดอร์เวลาที่เลือก</button></div>
+<label>เวลาในคลิป <output id="value">12.0</output> วินาที<input type="range" id="time" min="0" max="59.9" step=".1" value="12"></label>
+<p id="status" role="status">กดปุ่มเพื่อเรนเดอร์บน GPU ของอุปกรณ์นี้ เปิดแท็บนี้ไว้ระหว่างทำงาน</p>
+<div id="results"></div><p><a href="./index.html?v=1.21.18">เล่นเวอร์ชันเดิม</a> · <a href="./luka-ep01-v1.21.19.html?v=1.21.19">เล่น Lighting B</a></p>
+<p>หาก WebGL หรือ Shader ไม่พร้อม ระบบจะแสดงข้อผิดพลาดแทนการสร้างภาพปลอม ผลนี้เป็นการเปรียบเทียบภาพนิ่ง ไม่ใช่การวัด FPS</p>
+</main><script>
+const $=id=>document.getElementById(id), runs=[{name:'ฉากหยุดเวลา',t:12},{name:'ประตูมิติ',t:36},{name:'หอนาฬิกา',t:42.9}], sources=['./luka-ep01-v1.21.17.html','./luka-ep01-v1.21.19.html'],labels=['ก่อน: V1.21.18','หลัง: V1.21.19'];
+$('time').oninput=()=>$('value').textContent=Number($('time').value).toFixed(1);
+let busy=false;
+const bridge=`
+// A/B capture bridge: only in isolated preview documents.
+offlineExport=true;playing=false;directorLoop=false;resetSound();
+document.querySelector('#lukaCover').style.display='none';
+lukaMode='cinema';pendingLukaQuality='cinema';applyLukaQuality();
+filmPost.enabled=true;filmPost.failed=false;
+window.lukaABCapture=(time)=>{
+ if(document.hidden||frameHalted||lukaObserved.contextLost)throw Error('WebGL unavailable or tab hidden');
+ t=time;lastDraw=-1;lukaShadowP=-1;lastMirrorP=-1;lukaLastPaint=-1;lukaDirty=true;last=performance.now();
+ frame(performance.now());
+ if(frameHalted||lukaObserved.contextLost||filmPost.failed||postShaderErrors)throw Error('Renderer or cinematic shader failed');
+ if(Math.abs(lukaObserved.time-storyTime(time))>.0001)throw Error('Requested frame was not rendered');
+ const image=document.createElement('canvas');image.width=r.domElement.width;image.height=r.domElement.height;
+ image.getContext('2d').drawImage(r.domElement,0,0);
+ return {url:image.toDataURL('image/png'),w:image.width,h:image.height,story:lukaObserved.time};
+};
+window.lukaABDispose=()=>{disposePostPipeline();r.dispose();r.forceContextLoss();};
+`;
+async function openWorker(path){
+ const res=await fetch(path,{cache:'no-store'});if(!res.ok)throw Error('Source HTTP '+res.status);
+ let html=await res.text();const marker="requestAnimationFrame(frame);document.querySelector('#status').textContent='Three.js r'+T.REVISION";
+ if(html.split(marker).length!==2)throw Error('Capture hook did not match source');
+ html=html.replace(marker,()=>bridge+"document.querySelector('#status').textContent='Three.js r'+T.REVISION");
+ html=html.replace(/<html lang="en">/,'<html lang="en"><head><base href="'+new URL('./',location.href).href+'"></head>');
+ const worker=document.createElement('iframe');worker.className='worker';worker.title='Isolated render worker';worker.srcdoc=html;document.body.append(worker);
+ try{
+  for(let i=0;i<240;i++){await new Promise(r=>setTimeout(r,250));if(typeof worker.contentWindow.lukaABCapture==='function')return worker;const status=worker.contentDocument?.querySelector('#status')?.textContent||'';if(/Load\/render error|WebGL context lost/i.test(status))throw Error(status);}
+  throw Error('Renderer startup timed out');
+ }catch(e){worker.remove();throw e;}
+}
+async function compare(shots){
+ if(busy)return;busy=true;$('run').disabled=$('single').disabled=true;$('results').replaceChildren();const rows=shots.map(s=>({shot:s,frames:[]}));
+ try{
+  for(let v=0;v<sources.length;v++){
+   $('status').textContent='กำลังเปิด '+labels[v]+'…';const worker=await openWorker(sources[v]);
+   try{for(const row of rows){$('status').textContent='เรนเดอร์ '+labels[v]+' / '+row.shot.name;await new Promise(r=>requestAnimationFrame(r));row.frames.push(worker.contentWindow.lukaABCapture(row.shot.t));}}
+   finally{try{worker.contentWindow.lukaABDispose?.();}catch(e){}worker.remove();}
+  }
+  for(const row of rows){
+   const section=document.createElement('section'),h=document.createElement('h2'),pair=document.createElement('div');h.textContent=row.shot.name+' · '+row.shot.t.toFixed(1)+' s';pair.className='pair';section.append(h,pair);
+   row.frames.forEach((f,i)=>{const fig=document.createElement('figure'),c=document.createElement('figcaption'),im=new Image();c.textContent=labels[i]+' · '+f.w+' × '+f.h;im.src=f.url;im.alt=c.textContent;fig.append(c,im);pair.append(fig);});
+   const save=document.createElement('button');save.textContent='บันทึกภาพคู่ PNG';save.onclick=async()=>{const imgs=await Promise.all(row.frames.map(f=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=f.url;})));const w=imgs[0].width,h=imgs[0].height,c=document.createElement('canvas');c.width=w*2;c.height=h+64;const x=c.getContext('2d');x.fillStyle='#111722';x.fillRect(0,0,c.width,c.height);imgs.forEach((im,i)=>{x.fillStyle='#e8c78b';x.font='24px sans-serif';x.fillText((i?'AFTER V1.21.19':'BEFORE V1.21.18')+' / '+row.shot.t.toFixed(1)+'s',i*w+16,40);x.drawImage(im,i*w,64,w,h);});const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='LUKA_AB_'+row.shot.t.toFixed(1)+'s.png';a.click();};section.append(save);$('results').append(section);
+  }
+  $('status').textContent='เรนเดอร์สำเร็จ '+rows.length*2+' ภาพจากโค้ดจริง';
+ }catch(e){$('status').textContent='ไม่สามารถเรนเดอร์ได้: '+e.message;}
+ finally{busy=false;$('run').disabled=$('single').disabled=false;}
+}
+$('run').onclick=()=>compare(runs);$('single').onclick=()=>compare([{name:'เฟรมที่เลือก',t:Number($('time').value)}]);
+</script></body></html>
