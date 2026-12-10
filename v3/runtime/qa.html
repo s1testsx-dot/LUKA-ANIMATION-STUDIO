@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><body><pre id="out">PENDING</pre><script type=module>
+import * as T from './three.module.js';
+import {createCharacter,createSet} from './studio-assets.mjs';
+import {compile,newProject,sample as originalSample} from './studio-core.mjs';
+import {bake,sample} from './hybrid-pose.mjs';
+try{
+ const p=compile(newProject());let checked=0;
+ for(let f=1;f<=3600;f++)for(let i=0;i<2;i++){const v=sample(f,i);for(const l of [...v.legs,...v.arms])for(const q of [l.root,l.joint||l.elbow,l.end||l.hand])if(!Number.isFinite(q.x)||!Number.isFinite(q.y))throw Error('invalid pose');checked++;}
+ await fetch('/pose.json',{method:'POST',body:JSON.stringify(bake())}); const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(360,640);r.setClearColor(0x223344);document.body.append(r.domElement);
+ const cam=new T.PerspectiveCamera(43,360/640,.1,90);cam.position.set(0,1.9,5.3);cam.lookAt(0,1.3,0);
+ const cast=createCharacter(T,'luka'),env=createSet(T,'alley');let nonblank=0;
+ for(const f of [360,450,540,630]){const s=originalSample(p,f);env.update(s.worldTime,s.shot,s.progress);cast.pose(s,env.style);env.scene.add(cast.group);r.render(env.scene,cam);const gl=r.getContext(),px=new Uint8Array(360*640*4);gl.readPixels(0,0,360,640,gl.RGBA,gl.UNSIGNED_BYTE,px);let distinct=new Set();for(let i=0;i<px.length;i+=400)distinct.add(px[i]+','+px[i+1]+','+px[i+2]);if(distinct.size>10)nonblank++;}
+ const result={status:'PASS',revision:T.REVISION,checked,nonblank,renderer:r.getContext().getParameter(r.getContext().VERSION),calls:r.info.render.calls};
+ await fetch('/pose.json',{method:'POST',body:JSON.stringify(bake())});await fetch('/browser-qa.json',{method:'POST',body:JSON.stringify(result)});await fetch('/browser-frame.png',{method:'POST',body:await new Promise(ok=>r.domElement.toBlob(ok,'image/png'))});document.getElementById('out').textContent=JSON.stringify(result);
+}catch(e){document.getElementById('out').textContent='FAIL '+e.stack;await fetch('/browser-qa.json',{method:'POST',body:JSON.stringify({status:'FAIL',error:String(e)})});}
+</script></body>

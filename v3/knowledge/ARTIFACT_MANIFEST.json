@@ -1,0 +1,474 @@
+{
+  "source": "Alpha 1–4 production folder",
+  "original_main": "3d1ef1cca5a792c047daee49dac8cc1cc836be8f",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 124,
+      "sha256": "e4d737aad801c5339cc2097771b3bc3b25e77be1737b6077e29a28be89ee07ed",
+      "archive": "local-only"
+    },
+    {
+      "path": "Alpha2_Blender_Review.png",
+      "bytes": 646088,
+      "sha256": "6c4e3106e65c789c07886fad68632f2d417bb858b7c67eaee4b0d90efbb2b454",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha2_Walk_QA_0361-0720.mp4",
+      "bytes": 980162,
+      "sha256": "dcc826e5ab9beb6aad255f5e7b5ca0b9414bc981690224dfba5e853b04a5f764",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha3_Contact_Review.jpg",
+      "bytes": 58382,
+      "sha256": "ec43876481bd62f6ec986c26a0ea060fd31706401540db13b3974756c5a293d1",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha3_Frame_0420.png",
+      "bytes": 297812,
+      "sha256": "f026e0968f116422738b0d038e781bb25c9c6cc14403bab54c7e6b2c068e6764",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha3_Frame_0480.png",
+      "bytes": 300193,
+      "sha256": "a9eab9cee4120ecb9bfd996a6f9bf181a73e8158db64975004bbedcf056e7276",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha3_Frame_0540.png",
+      "bytes": 298409,
+      "sha256": "fc5689e51bc831b2184efc376138394c2c8b957f4c6ce82173eff184d8671191",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha3_Frame_0600.png",
+      "bytes": 292359,
+      "sha256": "bfdfbe7ca0d85301bca3f7653a694df7bc1dd8df281955dfd5dcafce162e80fd",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha3_Frame_0900.png",
+      "bytes": 300458,
+      "sha256": "8130c23c8005bda18d8dbc2c9768756f77a1a283e6b1a031077cf18a612f501a",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha3_Frame_1000.png",
+      "bytes": 277884,
+      "sha256": "347510c66c08fa745c36c000bb26db9343aff4f93ba531fbb3ec4086c493fc26",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha3_Frame_1750.png",
+      "bytes": 348732,
+      "sha256": "2b53e2b356e6773da2fff039a608dccac7d03e16dd2c1ded5d1df6b849b9037c",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha3_Frame_2480.png",
+      "bytes": 352083,
+      "sha256": "dbda09c8aae3ad14c288fa050ab82a71cf201cf7d0d78cca6f02725c7d9075db",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "alpha4-video-qa.json",
+      "bytes": 311,
+      "sha256": "5762bbef1db77e259976a2b7f993c1d680257be84ab5ef35727adfeca0b01850",
+      "archive": "sanitized-text"
+    },
+    {
+      "path": "Alpha4_Frame_0420.png",
+      "bytes": 425272,
+      "sha256": "f883271a19de767738b9e0f8d68cf8c290499f310b8e27c1ec875e54a8a5d761",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Frame_0480.png",
+      "bytes": 426593,
+      "sha256": "56ec0f0d9ff8aca6e9defbcc288a90058c16b0e5b6155a38075b5f2ecc726296",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Frame_0540.png",
+      "bytes": 427284,
+      "sha256": "db6c9fa604b077ff643fc5b489a098fc99bb039e61f5366546aa15fb6cc25695",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Frame_0600.png",
+      "bytes": 419358,
+      "sha256": "cf41f1283fc6a3d95257f9eeaa1bf7fabfe31bfe28099163a9575ed0af6a6d70",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Frame_0900.png",
+      "bytes": 431560,
+      "sha256": "2b4527c7adb1a77bfb2b35a2c3d16ce223435f912460a8e464e432e37fe0dbf8",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Frame_1000.png",
+      "bytes": 395755,
+      "sha256": "95bdf1ef98b9fe7967ac33b4b558651dc1d1b0f964cef9f744429d16b5baaa37",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Frame_1750.png",
+      "bytes": 502913,
+      "sha256": "fb3affa8b3234e623a55cbaa03be3ce4e1c8d91d812c5e830a221a9605a40628",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Frame_2480.png",
+      "bytes": 507447,
+      "sha256": "657d239095059c2ba00519adf4c2241b9e12097ba2188ee146d78d7ef412c797",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Preview/Part01_0001-0360.mp4",
+      "bytes": 756293,
+      "sha256": "60c3045350f680d87dca3451ba272deb4be4cbc221b051667ae61c91a9e6b66b",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Preview/Part02_0361-0720.mp4",
+      "bytes": 1959854,
+      "sha256": "70aa14aae585665c598e016e1af9fd3403060aa5002aed1ea2ab03c75867e61a",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Preview/Part03_0721-1080.mp4",
+      "bytes": 1338182,
+      "sha256": "5aaf65c4e669ede7247ce25f8864be43162a98683c45f6960bd9caebdc344e4d",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Preview/Part04_1081-1440.mp4",
+      "bytes": 767467,
+      "sha256": "f0c1097748debdf70e9da4ff7b9a086a09237f25010c45302f23976ca8257ace",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Preview/Part05_1441-1800.mp4",
+      "bytes": 1552193,
+      "sha256": "421a40a22cc3f8369732fa7d52dd93959fcc15c6f84ba3f10f7e4d58d597ea7c",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Preview/Part06_1801-2160.mp4",
+      "bytes": 2030962,
+      "sha256": "a3881c1c413f54dacf02e4be23234360f9b45aee15a000d2bfbe02907a1376ce",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Preview/Part07_2161-2520.mp4",
+      "bytes": 1815614,
+      "sha256": "f86258430da96bb8b4f78a68efdde71edb65976234f6bcfd50c79d5fca1ee9b0",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Preview/Part08_2521-2880.mp4",
+      "bytes": 1966146,
+      "sha256": "303525e26fce46b48bb64366f1845accd52f55f60a42b5b880fa17c0e5212fc6",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Preview/Part09_2881-3240.mp4",
+      "bytes": 1393922,
+      "sha256": "a0b0f7e6cc0b1b64825975a879a2cf3fc94445eac02e46c2b138ec5aff9094ef",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Preview/Part10_3241-3600.mp4",
+      "bytes": 1354227,
+      "sha256": "1c3e3640a315ae6bf0c776f295218f22c71d161650ab149c88297acce49258d1",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_QA_Report.json",
+      "bytes": 1247,
+      "sha256": "8f74a8fbd51946ed306059ae67b6e6b47c524a3c0d5f36737f6b3234a5d46a98",
+      "archive": "sanitized-text"
+    },
+    {
+      "path": "Alpha4_Review.jpg",
+      "bytes": 59296,
+      "sha256": "73543d6e682d3fd535a6b2edc8a5fed79fa10a6dd1af8bd0f6c42928ed1a9908",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "Alpha4_Verified_14_Shots.jpg",
+      "bytes": 79087,
+      "sha256": "a4c4b1ac05823ea99895822c1136b8a150101e055dcf08f98f1965223df7e459",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "approved-pose.mjs",
+      "bytes": 2457,
+      "sha256": "bf1b1ee9b0476e52ca18f4a8fb3707dcef7f487ed79b9301e3cd0550ee3207f0",
+      "archive": "exact-text"
+    },
+    {
+      "path": "blender-frame-0450.png",
+      "bytes": 303753,
+      "sha256": "cde70858fd24adc6fe214575ccb38c5d20aecdd2f06882790d3d04f4c480b6d9",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "blender-frame-0540.png",
+      "bytes": 305930,
+      "sha256": "708d19bdfb4fda2c1c95691dff73b64fa577b5122809216ef7077153c1003394",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "blender-frame-0630.png",
+      "bytes": 295805,
+      "sha256": "21b2b3ab710e0ba9a6f5603e5fefde43dceb07c0e4260b1db4e13bb01660306d",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "blender-frame-0900.png",
+      "bytes": 310001,
+      "sha256": "c298acd6df16738a25fed5c0b36d5b34f9735f4889ed179b2207864d0cddedf6",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "blender-frame-1750.png",
+      "bytes": 359413,
+      "sha256": "683fa7cc40ac3f90bf9b9b8950267f4938093ad08ea72b2d9cfb1065f6fd28d4",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "blender-frame-2480.png",
+      "bytes": 363087,
+      "sha256": "de594ef97a53837a85f7cc50c24542bff4f6678276cf6015c75f133945c0061c",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "blender-review.jpg",
+      "bytes": 42653,
+      "sha256": "c0c968c2c08c2f6387eb5f695e6af1f191db65b15cf81fb02752688e400933b9",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "browser-frame.png",
+      "bytes": 199837,
+      "sha256": "4aa36b240b5f56fed642c0f5a6f613a5a91fdb5e9d039549ac04c17f526f3d88",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "browser-qa.json",
+      "bytes": 121,
+      "sha256": "9fc1a3f9e52e5c7372590d92609bdaf092530b98702d6b13b11142f6bb3c4fd6",
+      "archive": "exact-text"
+    },
+    {
+      "path": "contact-pose-v3.json",
+      "bytes": 931115,
+      "sha256": "0f7042b2f41528eeadb84b9234eedcc7a48804785383b7cdc070a7f0f83ae47b",
+      "archive": "regenerable-data-not-uploaded"
+    },
+    {
+      "path": "contact-pose-v3.mjs",
+      "bytes": 3711,
+      "sha256": "ddd000f5aab3da41cd806fb5aa48f4941da0a9d9ea96cbdf3cad92396568444c",
+      "archive": "exact-text"
+    },
+    {
+      "path": "contact-pose-v4.json",
+      "bytes": 927556,
+      "sha256": "722f1c2d5e562e4a67ca3909ce679db674850832949725f2996c0fe2b0c3522e",
+      "archive": "regenerable-data-not-uploaded"
+    },
+    {
+      "path": "contact-pose-v4.mjs",
+      "bytes": 3837,
+      "sha256": "b0cfb8a360ea6905701450bd6a8b882e2cd774ecb5be191021fd2ab3e09fb6ba",
+      "archive": "exact-text"
+    },
+    {
+      "path": "contact-qa-v4.html",
+      "bytes": 369,
+      "sha256": "2f8c8769458c7b1085c9fdbabbb670ef1dcd8c50864db5feca61273235dc1381",
+      "archive": "exact-text"
+    },
+    {
+      "path": "contact-qa-v4.json",
+      "bytes": 119,
+      "sha256": "47c16e5bd4c0d9bd3508b45a258867898a8d620f102fda48cce60cea6760f597",
+      "archive": "exact-text"
+    },
+    {
+      "path": "contact-qa.html",
+      "bytes": 366,
+      "sha256": "081961dec47a58b6f1d1d70b9cc3344b63c73ff0297daf2a0f8df130b24f6e43",
+      "archive": "exact-text"
+    },
+    {
+      "path": "contact-qa.json",
+      "bytes": 119,
+      "sha256": "47c16e5bd4c0d9bd3508b45a258867898a8d620f102fda48cce60cea6760f597",
+      "archive": "exact-text"
+    },
+    {
+      "path": "hybrid-browser-frame-v4.png",
+      "bytes": 473496,
+      "sha256": "309fb1d56caf1dd4ff6cd53cfea6c94f6a1195fbf1e37dff58a019cc1498bd0f",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "hybrid-browser-frame.png",
+      "bytes": 469522,
+      "sha256": "5ff3c3fa7ca4daaf3dd6162c169e0bf3df1b8bf670061731c5ed41f62a9d94d2",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "hybrid-pose.mjs",
+      "bytes": 2094,
+      "sha256": "196e984361d97a0b356694aba7c3e54164ad420b69c824c7f5571fa17ba98c85",
+      "archive": "exact-text"
+    },
+    {
+      "path": "hybrid-preview-v4.html",
+      "bytes": 9340,
+      "sha256": "8077cdeec73ab78ec0d881b0a7ceb5af043468c5ddb1fe8703cd7c079013e123",
+      "archive": "exact-text"
+    },
+    {
+      "path": "hybrid-preview.html",
+      "bytes": 9170,
+      "sha256": "c4113e01982a13d807c4283d2ae35870ffd8d6671c241ccc00ae6a978cf36b2f",
+      "archive": "exact-text"
+    },
+    {
+      "path": "LUKA_V3_EP01_Alpha1_68728e.blend",
+      "bytes": 17368638,
+      "sha256": "2c8ffe82827ab76af80f008eda051965d409fc3fc3a77cb33f6e7dd742f7f969",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "LUKA_V3_EP01_Alpha2_26379e.blend",
+      "bytes": 19126773,
+      "sha256": "c18e543d6e779802b1de3751a1670d122ac1b846a7505114652196779a3661f9",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "LUKA_V3_EP01_Alpha3_64000c.blend",
+      "bytes": 21250703,
+      "sha256": "c8cb3a20c08433028ec042ff103f9b4e8120fd6a6a624bcaa80ccb3adcb8a233",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "LUKA_V3_EP01_Alpha4_ac50b4.blend",
+      "bytes": 23080657,
+      "sha256": "6f8311ed8462e843dd18a349f8d348246ddfc0b6ac43aab7370c812120a7d2cf",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "LUKA_V3_EP01_Alpha4_PREVIEW_0001-1200.mp4",
+      "bytes": 13997997,
+      "sha256": "2f6d62ba65afc89d76d51238690779955a333ed9151337b8c8b06382f3548372",
+      "archive": "local-binary-not-uploaded"
+    },
+    {
+      "path": "OPEN_LUKA_STUDIO.cmd",
+      "bytes": 137,
+      "sha256": "10ce98fc93514daaf45b00762fb8865d954919845bc8b1d896cdd25f1fe8bd2b",
+      "archive": "local-path-excluded"
+    },
+    {
+      "path": "OPEN_LUKA_V3_ALPHA4.cmd",
+      "bytes": 140,
+      "sha256": "0a69ac7d812f741424f8a051d5353ce67661a787c31c8e629dcd77861451ab65",
+      "archive": "local-path-excluded"
+    },
+    {
+      "path": "pose.json",
+      "bytes": 843189,
+      "sha256": "d264e38b939d08ecfa0214cf237ab3b88aca8c43a0040812b531617b38a55e90",
+      "archive": "regenerable-data-not-uploaded"
+    },
+    {
+      "path": "preview-qa-v4.json",
+      "bytes": 56,
+      "sha256": "d4a0fb7b4688c0b278bce3fd28f5182781348469884323429103ea4fad87ada3",
+      "archive": "exact-text"
+    },
+    {
+      "path": "preview-qa.json",
+      "bytes": 56,
+      "sha256": "d4a0fb7b4688c0b278bce3fd28f5182781348469884323429103ea4fad87ada3",
+      "archive": "exact-text"
+    },
+    {
+      "path": "qa.html",
+      "bytes": 2125,
+      "sha256": "eea4b726856f0c9c768163b154cb8ee4a2cd56c8a1180ff8b4313d13fe8b9775",
+      "archive": "exact-text"
+    },
+    {
+      "path": "README-V3.md",
+      "bytes": 1281,
+      "sha256": "ccd8d012258ea411a4bf5f330a2776c3aaaefa4d32bfdd2a5814ab14c93740b3",
+      "archive": "exact-text"
+    },
+    {
+      "path": "serve-preview-v4.py",
+      "bytes": 513,
+      "sha256": "42ae954936328c75e9475921478b4e67254497d2f50aa056504ad41cadca1ee5",
+      "archive": "exact-text"
+    },
+    {
+      "path": "serve-preview.py",
+      "bytes": 507,
+      "sha256": "8fbef26fc33e1afa74f26c554829f7dd552eb0b8cc5216b4093a15230ccd66eb",
+      "archive": "exact-text"
+    },
+    {
+      "path": "SOURCE_PROVENANCE.json",
+      "bytes": 725,
+      "sha256": "cb8e31c6b15050cacda936d4aa52ff933e6c9bd77d9ae63c2211127c78cb4912",
+      "archive": "exact-text"
+    },
+    {
+      "path": "studio-assets.mjs",
+      "bytes": 23403,
+      "sha256": "28478f643907cbf108d3490312810c105ae7a040f80c7793a0ee6b1e09365bba",
+      "archive": "exact-text"
+    },
+    {
+      "path": "studio-core.mjs",
+      "bytes": 7674,
+      "sha256": "1021cdfa0901b9a323280088a4c251ae501e000fb0645ea0ec4e27ceab765ca5",
+      "archive": "exact-text"
+    },
+    {
+      "path": "studio-offline.html",
+      "bytes": 26014,
+      "sha256": "234b92b25d5cffa8dbaed8d711952bf465f723d9f6f71329733859ff2715c2dd",
+      "archive": "exact-text"
+    },
+    {
+      "path": "studio-tests.mjs",
+      "bytes": 3531,
+      "sha256": "b4eddabe642d09ef274d5a04f4b73f61682654b47ccf969ecf014dc12d775e5d",
+      "archive": "exact-text"
+    },
+    {
+      "path": "studio.html",
+      "bytes": 25992,
+      "sha256": "3b0998550c9a7f559ed18b2663dd96d1c7223cfd9024ae4b727255476db2f6ac",
+      "archive": "exact-text"
+    },
+    {
+      "path": "three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+      "archive": "pinned-external-dependency"
+    }
+  ]
+}

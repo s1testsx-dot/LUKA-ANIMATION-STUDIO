@@ -1,0 +1,55 @@
+{
+  "frames_checked": [
+    61,
+    181,
+    276,
+    336,
+    421,
+    516,
+    576,
+    661,
+    756,
+    816,
+    901,
+    1021,
+    1116,
+    1176
+  ],
+  "stance_samples": 72,
+  "stance_drift": 6.225374009627416e-07,
+  "floor": -1.7285346487483366e-09,
+  "sheet": "Alpha4_Verified_14_Shots.jpg",
+  "browser": {
+    "checked": 10,
+    "shots": 10,
+    "revision": "160",
+    "webgl2": true
+  },
+  "video": {
+    "file": "LUKA_V3_EP01_Alpha4_PREVIEW_0001-1200.mp4",
+    "frames": 1200,
+    "fps": 20.0,
+    "duration": 60.0,
+    "size": [
+      540,
+      960
+    ],
+    "bytes": 13997997,
+    "sha256": "2f6d62ba65afc89d76d51238690779955a333ed9151337b8c8b06382f3548372"
+  },
+  "solver": {
+    "samples": 7200,
+    "stanceDrift": 0,
+    "maxLegError": 3.3306690738754696e-16,
+    "maxArmError": 2.7755575615628914e-16,
+    "airborne": 0
+  },
+  "known_issues": [
+    "leg overlap in some walk silhouettes",
+    "no full-motion visual inspection",
+    "no audio mix",
+    "master 1080x1920 60 fps not rendered",
+    "local Git commit unresolved",
+    "iPad playback not tested"
+  ]
+}
