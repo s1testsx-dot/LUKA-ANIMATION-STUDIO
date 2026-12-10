@@ -7,5 +7,6 @@
 | Alpha 3 | Fixed-contact two-link IK, browser numeric audit and Blender integration | Local checkpoint exists |
 | Alpha 4 | Adaptive hip, revised elbow direction, road/wood materials, shared preview; 60s MP4 at 20 FPS | Preview verified, not master |
 | Alpha 5 experimental | Reversed leg/foot depth lanes for Luka in a separate Blender scene; 120 sampled walking frames; five rendered stills | Experimental checkpoint saved; full-motion review pending |
+| Alpha 6 experimental | Brighter flat limb ink, lower captions; six stills and a six-second 20 FPS walking preview, 12 decoded frames checked | Separate local checkpoint; motion remains experimental |
 
 Read the QA JSON directly. No quality parity with the reference clip is claimed. No new full video was rendered for Alpha 5.

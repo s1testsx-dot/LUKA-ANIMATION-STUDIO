@@ -1,0 +1,94 @@
+{
+  "scene": "LUKA_V3_Episode_V0_6",
+  "version": "V3.0-alpha.6-experimental",
+  "changes": {
+    "limb_materials": 16,
+    "caption_objects": 28,
+    "ink_linear_rgb": [
+      0.078,
+      0.055,
+      0.066
+    ],
+    "caption_y_multiplier": 1.24
+  },
+  "checkpoint": {
+    "name": "LUKA_V3_EP01_Alpha6_f2e0a6.blend",
+    "bytes": 27101974,
+    "sha256": "6eb461578aac02d5dc7a4cc461b34364d97111894a725fc669a857ee987f8f77"
+  },
+  "renders": [
+    {
+      "name": "Alpha6_Frame_0420.png",
+      "bytes": 425669,
+      "sha256": "796f06bd42f3b65abcc0d4c1e6cab1a3abc6940e20863b43f27eaa32ff27df62"
+    },
+    {
+      "name": "Alpha6_Frame_0480.png",
+      "bytes": 427637,
+      "sha256": "951c7eb96508238b69dfc1c00e36485dec070da15f9e16b87df0a26ade163f16"
+    },
+    {
+      "name": "Alpha6_Frame_0540.png",
+      "bytes": 428354,
+      "sha256": "ad28a5d9bf6e9f966ffb9c96814fc3c6420027b2fe7e545430e16a0efd9ec177"
+    },
+    {
+      "name": "Alpha6_Frame_0600.png",
+      "bytes": 420005,
+      "sha256": "f708082c5b12b3145b7a2384980da526877b8448e41998a2fe17c207bd4317b7"
+    },
+    {
+      "name": "Alpha6_Frame_0900.png",
+      "bytes": 428972,
+      "sha256": "ddd543f5bfe41efa049cd2cf5cfede6f9f9b5759e86ab293c23eb975cf0f6036"
+    },
+    {
+      "name": "Alpha6_Frame_2700.png",
+      "bytes": 431679,
+      "sha256": "2c57c5de63676a978001430ed1c5f04862d625fdef8f3c4727274ba130365f2c"
+    }
+  ],
+  "video": {
+    "name": "Alpha6_Walk_QA_0361-0720.mp4",
+    "frames": 120,
+    "fps": 20.0,
+    "duration": 6.0,
+    "size": [
+      360,
+      640
+    ],
+    "bytes": 1007529,
+    "sha256": "9d89fc0ab8e7bcfa303af442c6e6c623b7b9f41be8c475daedd557c80c504c95"
+  },
+  "decoded_frame_samples": [
+    5,
+    15,
+    25,
+    35,
+    45,
+    55,
+    65,
+    75,
+    85,
+    95,
+    105,
+    115
+  ],
+  "comparison_baselines": {
+    "420": 5,
+    "480": 5,
+    "540": 5,
+    "600": 5,
+    "900": 4,
+    "2700": 5
+  },
+  "observations": [
+    "Limb visibility improved in sampled frames; captions are lower and walking feet more visible.",
+    "Some knee bends and arm poses still appear stiff.",
+    "No full-motion approval; no new 60-second preview or master rendered."
+  ],
+  "limitations": [
+    "No ffmpeg or ffprobe found on PATH; video is retained locally.",
+    "Browser preview not updated for Alpha 6."
+  ]
+}

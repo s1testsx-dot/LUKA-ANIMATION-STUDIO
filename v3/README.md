@@ -1,4 +1,4 @@
-# LUKA V3 Hybrid Engine — Alpha 1–5 experimental archive
+# LUKA V3 Hybrid Engine — Alpha 1–6 experimental archive
 
 Development archive, not a released master. Start with [Knowledge Base](knowledge/INDEX.md) and [Version history](versions/HISTORY.md).
 
@@ -11,3 +11,5 @@ Development archive, not a released master. Start with [Knowledge Base](knowledg
 The historical Three.js r160 dependency is not vendored here. Obtain `three@0.160.0/build/three.module.js` from the official package and place it in runtime. Run `python serve-preview-v4.py` inside runtime for a loopback-only preview. The browser QA pages that POST evidence need a separate local test handler, not the simple preview server. No public server is configured.
 
 Original binary Blender checkpoints, MP4s, other render images and machine-specific launchers remain on the production PC. See the manifest for original SHA-256 values, and Alpha5_Actual_QA.json for the new checkpoint. The repo is public; no credentials, tunnel IDs or local absolute paths are intentionally published. Main is untouched. No AI media generation or Codex.
+
+Alpha 6 visual diagnostic and 6-second walk preview metadata are in `qa/Alpha6_Actual_QA.json`. Browser remains Alpha 4; local Blender checkpoint is Alpha 6.

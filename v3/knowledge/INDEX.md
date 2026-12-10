@@ -15,3 +15,5 @@
 - Browser and Blender share pose data, not identical rendered visuals.
 - Review pictures are actual renders with application metadata removed; original image hashes are retained in the manifest.
 - Full native 1080x1920/60 FPS, audio, full-motion review and iPad playback remain unverified.
+
+- Alpha 6: dark limb ink blended into the background, and captions obscured walking feet. Adjusted limb ink and caption positions without modifying the pose solver. Six stills and twelve decoded video samples confirm the changes; stiffness remains.
