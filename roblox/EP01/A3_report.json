@@ -1,0 +1,27 @@
+{
+  "day_hdri": "qwantani_mid_morning_puresky_2k.hdr",
+  "root_z": 0.038,
+  "grip_samples": [
+    {
+      "frame": 400,
+      "hand_to_handle": 0.01
+    },
+    {
+      "frame": 420,
+      "hand_to_handle": 0.01
+    },
+    {
+      "frame": 435,
+      "hand_to_handle": 0.01
+    },
+    {
+      "frame": 450,
+      "hand_to_handle": 0.01
+    }
+  ],
+  "reach_keys": 121,
+  "objects": 769,
+  "file": "RBX_EP01_A3.blend",
+  "bytes": 149796730,
+  "sha256": "96fa0bc554378a291434b58397d90650e2f481961bce7064bda622b8fc6213e3"
+}

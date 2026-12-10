@@ -1,0 +1,20 @@
+{
+  "file": "RBX_EP01_A3_PREVIEW_0001-0840.mp4",
+  "frames": 840,
+  "fps": 30.0,
+  "duration": 28.0,
+  "resolution": [
+    270,
+    480
+  ],
+  "bytes": 754627,
+  "sha256": "c33fea43acf371965361c7e3101e21f60db6fec18bb892760327e191df2947d6",
+  "source_frame_step": 1,
+  "image_sequence_count": 840,
+  "audio": false,
+  "preview_raytracing": false,
+  "source_resolution": [
+    1080,
+    1920
+  ]
+}
