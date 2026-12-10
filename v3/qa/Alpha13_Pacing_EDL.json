@@ -1,0 +1,98 @@
+{
+  "source_fps": 60,
+  "output_fps": 60,
+  "frames": 2460,
+  "seconds": 41.0,
+  "beats": [
+    {
+      "beat": "Hook: stopped clock",
+      "source_first": 1,
+      "source_last": 180,
+      "output_first": 1,
+      "output_last": 180,
+      "seconds": 3.0,
+      "speed": 1.0
+    },
+    {
+      "beat": "Courier",
+      "source_first": 361,
+      "source_last": 720,
+      "output_first": 181,
+      "output_last": 450,
+      "seconds": 4.5,
+      "speed": 1.3333
+    },
+    {
+      "beat": "Keeper explains",
+      "source_first": 721,
+      "source_last": 1080,
+      "output_first": 451,
+      "output_last": 720,
+      "seconds": 4.5,
+      "speed": 1.3333
+    },
+    {
+      "beat": "Clock proof",
+      "source_first": 1081,
+      "source_last": 1290,
+      "output_first": 721,
+      "output_last": 900,
+      "seconds": 3.0,
+      "speed": 1.1667
+    },
+    {
+      "beat": "Search",
+      "source_first": 1441,
+      "source_last": 1800,
+      "output_first": 901,
+      "output_last": 1200,
+      "seconds": 5.0,
+      "speed": 1.2
+    },
+    {
+      "beat": "Empty socket",
+      "source_first": 1801,
+      "source_last": 2040,
+      "output_first": 1201,
+      "output_last": 1380,
+      "seconds": 3.0,
+      "speed": 1.3333
+    },
+    {
+      "beat": "Discovery",
+      "source_first": 2161,
+      "source_last": 2520,
+      "output_first": 1381,
+      "output_last": 1650,
+      "seconds": 4.5,
+      "speed": 1.3333
+    },
+    {
+      "beat": "Return",
+      "source_first": 2521,
+      "source_last": 2880,
+      "output_first": 1651,
+      "output_last": 1920,
+      "seconds": 4.5,
+      "speed": 1.3333
+    },
+    {
+      "beat": "Clock restarts",
+      "source_first": 2881,
+      "source_last": 3240,
+      "output_first": 1921,
+      "output_last": 2190,
+      "seconds": 4.5,
+      "speed": 1.3333
+    },
+    {
+      "beat": "Twist and reaction",
+      "source_first": 3241,
+      "source_last": 3600,
+      "output_first": 2191,
+      "output_last": 2460,
+      "seconds": 4.5,
+      "speed": 1.3333
+    }
+  ]
+}

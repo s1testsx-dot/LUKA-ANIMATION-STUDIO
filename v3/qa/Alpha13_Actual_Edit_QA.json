@@ -1,0 +1,132 @@
+{
+  "preview": {
+    "name": "LUKA_V3_EP01_Alpha13_Paced_PREVIEW_0001-0820.mp4",
+    "frames": 820,
+    "fps": 20.0,
+    "duration": 41.0,
+    "size": [
+      360,
+      640
+    ],
+    "bytes": 4766038,
+    "sha256": "93ed30360fb8e7972241b67188afe1382b96849d795c5d1de2a612bca6694bb1"
+  },
+  "beats": [
+    {
+      "beat": "Hook",
+      "source_first": 1,
+      "source_last": 180,
+      "source_step": 3,
+      "output_first": 1,
+      "output_last": 60,
+      "duration": 3.0,
+      "file": "Alpha13_Hook_Preview_0001-0180.mp4",
+      "sha256": "7e0a442d6e2bc637730574ac327613eb4b4406c0629c3e67c57de2aebceb484e"
+    },
+    {
+      "beat": "Courier",
+      "source_first": 361,
+      "source_last": 720,
+      "source_step": 4,
+      "output_first": 61,
+      "output_last": 150,
+      "duration": 4.5,
+      "file": "Alpha13_Edit_02_0361-0720.mp4",
+      "sha256": "5bd74c4ddc1d6583beff63b092b8c51c71b7023842c69ee9571acb6147c18c80"
+    },
+    {
+      "beat": "Keeper",
+      "source_first": 721,
+      "source_last": 1080,
+      "source_step": 4,
+      "output_first": 151,
+      "output_last": 240,
+      "duration": 4.5,
+      "file": "Alpha13_Edit_03_0721-1080.mp4",
+      "sha256": "731ef525098e9246f397a978836e68ac9b88b84ecb7d3d735a62d4aa22132f7f"
+    },
+    {
+      "beat": "Clock proof",
+      "source_first": 1081,
+      "source_last": 1260,
+      "source_step": 3,
+      "output_first": 241,
+      "output_last": 300,
+      "duration": 3.0,
+      "file": "Alpha13_Edit_04_1081-1260.mp4",
+      "sha256": "1472f406583a6142b60dfb581f397f983ed7dc7264d52587b57f1182f1972e47"
+    },
+    {
+      "beat": "Search",
+      "source_first": 1441,
+      "source_last": 1740,
+      "source_step": 3,
+      "output_first": 301,
+      "output_last": 400,
+      "duration": 5.0,
+      "file": "Alpha13_Edit_05_1441-1740.mp4",
+      "sha256": "e82e4d5e6538b1fb5b8cec04457e67a6ab0d09b560ba138927472e7162fccecd"
+    },
+    {
+      "beat": "Empty socket",
+      "source_first": 1801,
+      "source_last": 2040,
+      "source_step": 4,
+      "output_first": 401,
+      "output_last": 460,
+      "duration": 3.0,
+      "file": "Alpha13_Edit_06_1801-2040.mp4",
+      "sha256": "b38cd3d84729206d961fb6fcd6fc90a2117fa9a95bfbd29ce5a695b3da6a7505"
+    },
+    {
+      "beat": "Discovery",
+      "source_first": 2161,
+      "source_last": 2520,
+      "source_step": 4,
+      "output_first": 461,
+      "output_last": 550,
+      "duration": 4.5,
+      "file": "Alpha13_Edit_07_2161-2520.mp4",
+      "sha256": "0a271368c877e0aed1b5b5a64eec3f86c35f269635a40e439523dcb13c6a4e70"
+    },
+    {
+      "beat": "Return",
+      "source_first": 2521,
+      "source_last": 2880,
+      "source_step": 4,
+      "output_first": 551,
+      "output_last": 640,
+      "duration": 4.5,
+      "file": "Alpha13_Edit_08_2521-2880.mp4",
+      "sha256": "9a0f6eb9cb74d7730afbe86f46bc497ad9db506a38d5560124df65db7979a6f8"
+    },
+    {
+      "beat": "Clock restarts",
+      "source_first": 2881,
+      "source_last": 3240,
+      "source_step": 4,
+      "output_first": 641,
+      "output_last": 730,
+      "duration": 4.5,
+      "file": "Alpha13_Edit_09_2881-3240.mp4",
+      "sha256": "04b3d58f1c6d699fad301748fae4116edc5d2ac65984aa9ea650ec49011f7ca3"
+    },
+    {
+      "beat": "Twist",
+      "source_first": 3241,
+      "source_last": 3600,
+      "source_step": 4,
+      "output_first": 731,
+      "output_last": 820,
+      "duration": 4.5,
+      "file": "Alpha13_Edit_10_3241-3600.mp4",
+      "sha256": "b33a9ef814ed9db9bb6901813de337d34c728407cc130773c87f5237857e5129"
+    }
+  ],
+  "master_source_fps": 60,
+  "master_target_fps": 60,
+  "draft_raytracing": false,
+  "audio": false,
+  "master_exported": false,
+  "notes": "Actual draft uses trimmed source ranges for clock proof and search rather than the original proposed EDL; preserve this actual EDL for reconstruction."
+}

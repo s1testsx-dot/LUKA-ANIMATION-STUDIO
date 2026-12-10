@@ -1,0 +1,29 @@
+{
+  "renders": [
+    {
+      "frame": 540,
+      "name": "Alpha13_Frame_0540.png",
+      "sha256": "298c1c84c54ac228ae70319cdf842c231daab3370c8e4d0d152e256c423ee37f",
+      "bytes": 668986
+    },
+    {
+      "frame": 980,
+      "name": "Alpha13_Frame_0980.png",
+      "sha256": "539ffcfce26ee811210b9eea16cba1d68e032fcfaffe8a6eb9c29a316f19c734",
+      "bytes": 572349
+    },
+    {
+      "frame": 2700,
+      "name": "Alpha13_Frame_2700.png",
+      "sha256": "a04a5e8af0f87fd6fadf82a952623e30de0e7f0e18d3edb6466732fd3b3d25ff",
+      "bytes": 656118
+    },
+    {
+      "frame": 3000,
+      "name": "Alpha13_Frame_3000.png",
+      "sha256": "be1dd4eef34ff687667b4c982448cfe43bbf7a26785db6931022c58f4f562ee5",
+      "bytes": 655263
+    }
+  ],
+  "sheet": "Alpha13_Mountain_Comparison.jpg"
+}

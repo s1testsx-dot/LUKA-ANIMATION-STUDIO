@@ -13,5 +13,7 @@
 | Alpha 9 | 15 actual CC0 2K PBR maps, six materials, 202 scene objects; packed image files | Checkpoint saved |
 | Alpha 10 | 14 revised lights, EEVEE ray tracing, AgX grading; nine comparison renders across Alpha 8–10 | Checkpoint saved; sampled stills only |
 | Alpha 11 | Photographic night HDRI, 14,467 procedural grass blades, 270 roadside stones, four rendered samples | Checkpoint saved; environment still stylized |
+| Alpha 12 | Three mountain heightfields, 49,825 vertices, six packed 2K PBR maps and four rendered frames | Local checkpoint saved |
+| Alpha 13 | Reduced mountain heights, directional moonlight, 41-second edit; 820 draft frames and 120 native-60fps test frames | Local checkpoint and draft verified; master pending |
 
 Read the QA JSON directly. No quality parity with the reference clip is claimed. No new full video was rendered for Alpha 5.

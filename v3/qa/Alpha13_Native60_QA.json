@@ -1,0 +1,15 @@
+{
+  "name": "Alpha13_Native60_Walk_0420-0539.mp4",
+  "frames": 120,
+  "fps": 60.0,
+  "duration": 2.0,
+  "size": [
+    360,
+    640
+  ],
+  "bytes": 563916,
+  "sha256": "c5cb0b8f116892f4c61932da2c6963afa83275da561759e98bc9a259ce113a1e",
+  "source_frame_step": 1,
+  "draft_raytracing": false,
+  "audio": false
+}

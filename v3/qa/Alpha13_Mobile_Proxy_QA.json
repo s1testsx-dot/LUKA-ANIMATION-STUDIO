@@ -1,0 +1,13 @@
+{
+  "name": "Alpha13_Mobile_Proxy_0001-0820.mp4",
+  "frames": 820,
+  "fps": 20.0,
+  "duration": 41.0,
+  "size": [
+    240,
+    426
+  ],
+  "bytes": 749099,
+  "sha256": "588f14a6dfc4dfbdaa5662f33d837ad1f59919c275dad8c313faab4472349aef",
+  "purpose": "Low-bitrate transfer proxy of 41-second draft, not master"
+}

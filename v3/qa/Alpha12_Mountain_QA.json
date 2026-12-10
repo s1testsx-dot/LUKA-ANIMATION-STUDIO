@@ -1,0 +1,30 @@
+{
+  "layers": [
+    {
+      "layer": "Near",
+      "vertices": 13213,
+      "faces": 12960,
+      "max_height": 5.63
+    },
+    {
+      "layer": "Middle",
+      "vertices": 17091,
+      "faces": 16800,
+      "max_height": 16.73
+    },
+    {
+      "layer": "Far",
+      "vertices": 19521,
+      "faces": 19200,
+      "max_height": 44.62
+    }
+  ],
+  "packed_new_maps": 6,
+  "method": "ridged multiscale heightfield with slope-blended photographic PBR and distance-layer atmospheric tint",
+  "checkpoint": "LUKA_V3_EP01_Alpha12_c9ca2b.blend",
+  "bytes": 111956427,
+  "sha256": "dafe457b186118ffdfd73d831bdf2f61ba945c1d6902ece88e50418754d65ba3",
+  "saved": [
+    "FINISHED"
+  ]
+}

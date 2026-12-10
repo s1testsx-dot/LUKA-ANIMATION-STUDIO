@@ -1,0 +1,60 @@
+{
+  "credit": "Powered by Poly Haven",
+  "license_url": "https://polyhaven.com/license",
+  "files": [
+    {
+      "asset": "rock_face_03",
+      "map": "Diffuse",
+      "file": "rock_face_03_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_diff_2k.jpg",
+      "bytes": 3814362,
+      "sha256": "644ee79df7ffbf5f6afc330b64dd3f33794bab8820915fe61ffe0c88ecfd7ece",
+      "license": "CC0"
+    },
+    {
+      "asset": "rock_face_03",
+      "map": "Rough",
+      "file": "rock_face_03_rough_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_rough_2k.jpg",
+      "bytes": 2601552,
+      "sha256": "9ca3e9e196685f702328f24d66f039b72f5330fc35cf2a2c265cfa50a7916301",
+      "license": "CC0"
+    },
+    {
+      "asset": "rock_face_03",
+      "map": "nor_gl",
+      "file": "rock_face_03_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_nor_gl_2k.jpg",
+      "bytes": 4473242,
+      "sha256": "a498cef4ba6191f6959b6d03fb835263c77271948264a289af24497ab7111dec",
+      "license": "CC0"
+    },
+    {
+      "asset": "aerial_grass_rock",
+      "map": "Diffuse",
+      "file": "aerial_grass_rock_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_diff_2k.jpg",
+      "bytes": 2624635,
+      "sha256": "1a2ddfa4652adbe00447b940c40019d46f4b88245bc1b341cdf622c2110b7bc5",
+      "license": "CC0"
+    },
+    {
+      "asset": "aerial_grass_rock",
+      "map": "Rough",
+      "file": "aerial_grass_rock_rough_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_rough_2k.jpg",
+      "bytes": 1495844,
+      "sha256": "fc0fff40e3378f2f54d225db6e3e566a8563bb2c143eef0f09b543c9d4698776",
+      "license": "CC0"
+    },
+    {
+      "asset": "aerial_grass_rock",
+      "map": "nor_gl",
+      "file": "aerial_grass_rock_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_nor_gl_2k.jpg",
+      "bytes": 3799025,
+      "sha256": "c6aa14b042ce243f93a6ca807f46a085711c23ad316b104578e92df7770ee285",
+      "license": "CC0"
+    }
+  ]
+}
