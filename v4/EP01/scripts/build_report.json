@@ -1,0 +1,244 @@
+{
+  "actors": [
+    {
+      "name": "Luka",
+      "meshes": 29,
+      "motion": "stationary grounded pose with head and shoulder gestures"
+    },
+    {
+      "name": "Keeper",
+      "meshes": 23,
+      "motion": "stationary grounded pose with head and shoulder gestures"
+    }
+  ],
+  "objects": 299,
+  "camera_keyframes": 12,
+  "duration": 41,
+  "frames": 2460,
+  "path": [
+    [
+      0,
+      [
+        -5.5,
+        -4.45,
+        2.67
+      ],
+      [
+        -5.5,
+        0.7,
+        2.48
+      ]
+    ],
+    [
+      2.2,
+      [
+        -5.5,
+        -4.45,
+        2.67
+      ],
+      [
+        -5.5,
+        0.7,
+        2.48
+      ]
+    ],
+    [
+      5.5,
+      [
+        -6.1,
+        -7.0,
+        2.85
+      ],
+      [
+        -6.05,
+        0.55,
+        1.93
+      ]
+    ],
+    [
+      9.5,
+      [
+        -6.1,
+        -7.0,
+        2.85
+      ],
+      [
+        -6.05,
+        0.55,
+        1.93
+      ]
+    ],
+    [
+      12,
+      [
+        -0.6,
+        -6.8,
+        2.85
+      ],
+      [
+        -0.55,
+        0.6,
+        2.0
+      ]
+    ],
+    [
+      16,
+      [
+        -0.6,
+        -6.8,
+        2.85
+      ],
+      [
+        -0.55,
+        0.6,
+        2.0
+      ]
+    ],
+    [
+      19,
+      [
+        0,
+        -4.4,
+        2.66
+      ],
+      [
+        0,
+        0.8,
+        2.36
+      ]
+    ],
+    [
+      26.8,
+      [
+        0,
+        -4.4,
+        2.66
+      ],
+      [
+        0,
+        0.8,
+        2.36
+      ]
+    ],
+    [
+      30,
+      [
+        5.5,
+        -5.5,
+        2.75
+      ],
+      [
+        5.5,
+        0.8,
+        2.3
+      ]
+    ],
+    [
+      34.5,
+      [
+        5.5,
+        -5.5,
+        2.75
+      ],
+      [
+        5.5,
+        0.8,
+        2.3
+      ]
+    ],
+    [
+      38.8,
+      [
+        -5.5,
+        -4.45,
+        2.67
+      ],
+      [
+        -5.5,
+        0.7,
+        2.48
+      ]
+    ],
+    [
+      41,
+      [
+        -5.5,
+        -4.45,
+        2.67
+      ],
+      [
+        -5.5,
+        0.7,
+        2.48
+      ]
+    ]
+  ],
+  "captions": [
+    [
+      0,
+      2.2,
+      "A scientist tried to make\nstrong glue."
+    ],
+    [
+      2.2,
+      5.5,
+      "Instead, it barely stuck."
+    ],
+    [
+      5.5,
+      8.6,
+      "Spencer Silver found\nsomething unusual."
+    ],
+    [
+      8.6,
+      12,
+      "It held paper, then let go.\nBut what was it for?"
+    ],
+    [
+      12,
+      15.5,
+      "Art Fry kept losing\nhis bookmarks."
+    ],
+    [
+      15.5,
+      19,
+      "Permanent glue would\ndamage the pages."
+    ],
+    [
+      19,
+      22.5,
+      "You see, the weakness\nwas the solution."
+    ],
+    [
+      22.5,
+      27,
+      "Stick it. Peel it.\nUse it again."
+    ],
+    [
+      27,
+      31,
+      "The bookmarks became\nreusable messages."
+    ],
+    [
+      31,
+      35,
+      "Post-it Notes launched\nacross America in 1980."
+    ],
+    [
+      35,
+      38.5,
+      "The flaw made\nthe product useful."
+    ],
+    [
+      38.5,
+      41,
+      "And it began with\nthe opposite goal."
+    ]
+  ],
+  "checkpoint": "LUKA_V4_EP01_Alpha1.blend",
+  "bytes": 119519256,
+  "sha256": "56e77e384af490cbb4b226a6cf04cbbe325538e5737c8eb18a9f6e7c0540d0e7",
+  "saved": [
+    "FINISHED"
+  ]
+}

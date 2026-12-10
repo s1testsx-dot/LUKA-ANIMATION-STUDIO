@@ -1,0 +1,45 @@
+{
+  "frames": [
+    {
+      "frame": 1,
+      "file": "A2_0001.png",
+      "sha256": "f7ddac02c725fb2c3471e9dd5a36700e60adf0fa603805fffc12aa5b4446aef0"
+    },
+    {
+      "frame": 100,
+      "file": "A2_0100.png",
+      "sha256": "e4f6674c3793f7d76ae2c450b4d53531e2318129dabfa353b007da748804e896"
+    },
+    {
+      "frame": 430,
+      "file": "A2_0430.png",
+      "sha256": "aef768788d2e97c7ef604a44e5e3f2f8dc97ce90ea16b01f6c7039926ca0adc7"
+    },
+    {
+      "frame": 880,
+      "file": "A2_0880.png",
+      "sha256": "50ec44c1116ba6dc57d4e229e8a60dc95874f1440950d14bcd7113fe9230bd54"
+    },
+    {
+      "frame": 1270,
+      "file": "A2_1270.png",
+      "sha256": "59167fcc6fa81e16c3bebdf0e179c393ad75b91cdb047e194e675d333621d75e"
+    },
+    {
+      "frame": 1500,
+      "file": "A2_1500.png",
+      "sha256": "701b3e5d0b95e396f00277c526d22a90e094d44fa55d507c4610f9e86d8d7f9f"
+    },
+    {
+      "frame": 1890,
+      "file": "A2_1890.png",
+      "sha256": "a2160ad7e393662838da9af9bdb5de28e5f238f5fed048befe6f2f6fcee168e6"
+    },
+    {
+      "frame": 2459,
+      "file": "A2_2459.png",
+      "sha256": "50f45e72da3b0e6e182c1c53db1c33d134fb78454f1abae989e117c43810c059"
+    }
+  ],
+  "sheet": "Alpha2_Review.jpg"
+}

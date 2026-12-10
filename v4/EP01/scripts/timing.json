@@ -1,0 +1,49 @@
+{
+  "fps": 60,
+  "seconds": 41,
+  "frames": 2460,
+  "beats": [
+    [
+      0,
+      5.5,
+      "A",
+      "In 1968, a scientist at 3M tried to make a strong adhesive. Instead, he made one that barely stuck."
+    ],
+    [
+      5.5,
+      12,
+      "B",
+      "Spencer Silver had discovered something unusual: the glue could hold paper, then release it without tearing it. But what was it for?"
+    ],
+    [
+      12,
+      19,
+      "C",
+      "Years later, his colleague Art Fry kept losing paper bookmarks from his hymnbook. Permanent glue would damage the pages."
+    ],
+    [
+      19,
+      27,
+      "D",
+      "You see, the weakness was the solution. Fry made bookmarks with Silver’s adhesive, then realized they could also carry messages."
+    ],
+    [
+      27,
+      35,
+      "D",
+      "By 1980, Post-it Notes were launched across America. The very thing that seemed wrong made them useful."
+    ],
+    [
+      35,
+      41,
+      "E",
+      "And it all started with a scientist who was trying to make exactly the opposite."
+    ]
+  ],
+  "sources": [
+    "https://www.moma.org/collection/works/4720",
+    "https://lemelson.mit.edu/resources/art-fry-spencer-silver",
+    "https://www.invent.org/blog/inventors/art-fry-post-it-notes",
+    "https://www.post-it.com/3M/en_US/post-it/contact-us/about-us/"
+  ]
+}

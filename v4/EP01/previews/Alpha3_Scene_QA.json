@@ -1,0 +1,80 @@
+{
+  "scene": "LUKA_V4_EP01_Alpha3",
+  "objects": 310,
+  "source_frames": [
+    1,
+    2460
+  ],
+  "source_fps": 60.0,
+  "master_resolution": [
+    1080,
+    1920
+  ],
+  "one_camera_count": 1,
+  "camera_markers": 0,
+  "camera_loop_matrix_match": true,
+  "opening_note_loop_matrix_match": true,
+  "foot_samples": {
+    "1": {
+      "V4_LUKA14_Luka_Foot0": -0.0,
+      "V4_LUKA14_Luka_Foot1": -0.0,
+      "V4_LUKA14_Keeper_Foot0": -0.0,
+      "V4_LUKA14_Keeper_Foot1": -0.0
+    },
+    "100": {
+      "V4_LUKA14_Luka_Foot0": -0.0,
+      "V4_LUKA14_Luka_Foot1": -0.0,
+      "V4_LUKA14_Keeper_Foot0": -0.0,
+      "V4_LUKA14_Keeper_Foot1": -0.0
+    },
+    "330": {
+      "V4_LUKA14_Luka_Foot0": -0.0,
+      "V4_LUKA14_Luka_Foot1": -0.0,
+      "V4_LUKA14_Keeper_Foot0": -0.0,
+      "V4_LUKA14_Keeper_Foot1": -0.0
+    },
+    "430": {
+      "V4_LUKA14_Luka_Foot0": -0.0,
+      "V4_LUKA14_Luka_Foot1": -0.0,
+      "V4_LUKA14_Keeper_Foot0": -0.0,
+      "V4_LUKA14_Keeper_Foot1": -0.0
+    },
+    "720": {
+      "V4_LUKA14_Luka_Foot0": -0.0,
+      "V4_LUKA14_Luka_Foot1": -0.0,
+      "V4_LUKA14_Keeper_Foot0": -0.0,
+      "V4_LUKA14_Keeper_Foot1": -0.0
+    },
+    "880": {
+      "V4_LUKA14_Luka_Foot0": -0.0,
+      "V4_LUKA14_Luka_Foot1": -0.0,
+      "V4_LUKA14_Keeper_Foot0": -0.0,
+      "V4_LUKA14_Keeper_Foot1": -0.0
+    },
+    "1270": {
+      "V4_LUKA14_Luka_Foot0": -0.0,
+      "V4_LUKA14_Luka_Foot1": -0.0,
+      "V4_LUKA14_Keeper_Foot0": -0.0,
+      "V4_LUKA14_Keeper_Foot1": -0.0
+    },
+    "1500": {
+      "V4_LUKA14_Luka_Foot0": -0.0,
+      "V4_LUKA14_Luka_Foot1": -0.0,
+      "V4_LUKA14_Keeper_Foot0": -0.0,
+      "V4_LUKA14_Keeper_Foot1": -0.0
+    },
+    "1890": {
+      "V4_LUKA14_Luka_Foot0": -0.0,
+      "V4_LUKA14_Luka_Foot1": -0.0,
+      "V4_LUKA14_Keeper_Foot0": -0.0,
+      "V4_LUKA14_Keeper_Foot1": -0.0
+    },
+    "2460": {
+      "V4_LUKA14_Luka_Foot0": -0.0,
+      "V4_LUKA14_Luka_Foot1": -0.0,
+      "V4_LUKA14_Keeper_Foot0": -0.0,
+      "V4_LUKA14_Keeper_Foot1": -0.0
+    }
+  },
+  "limitation": "Stationary poses only; no walking or collision sweep established. Caption and audio loop not verified."
+}

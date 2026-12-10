@@ -1,0 +1,16 @@
+{
+  "name": "LUKA_V4_EP01_PREVIEW_0001-0615.mp4",
+  "frames": 615,
+  "fps": 15.0,
+  "duration": 41.0,
+  "resolution": [
+    270,
+    480
+  ],
+  "bytes": 686001,
+  "sha256": "8d1269d73d7c1cbb674ce1fa1933c4caa80808c60194f278e86b161b37448514",
+  "audio": false,
+  "source_png_count": 615,
+  "source_frame_step": 4,
+  "raytracing_preview": false
+}

@@ -1,0 +1,14 @@
+{
+  "file": "V4_Alpha3_Hook60_0001-0120.mp4",
+  "frames": 120,
+  "fps": 60.0,
+  "duration": 2.0,
+  "resolution": [
+    360,
+    640
+  ],
+  "bytes": 478437,
+  "sha256": "d2158d2a1a7b5b4ee4f7d1ad1c464f03abb62960fe54012fe5e0ca7ad7bfb202",
+  "source_frame_step": 1,
+  "audio": false
+}
