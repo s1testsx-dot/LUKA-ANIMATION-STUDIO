@@ -1,0 +1,102 @@
+{
+  "version": "V3.0-alpha.7\u20138-experimental",
+  "checkpoints": [
+    {
+      "name": "LUKA_V3_EP01_Alpha7_f32530.blend",
+      "bytes": 29271411,
+      "sha256": "f9b8ec9c7dd8de64fbe2bd7cb91b3a27bba9b8c06e2f88f1c28f1c258e7cc240"
+    },
+    {
+      "name": "LUKA_V3_EP01_Alpha8_7578e5.blend",
+      "bytes": 31517616,
+      "sha256": "c24cddc18cc25134f30d8a8445c9da54b421bd97081fba00d9f5913c20c131e8"
+    }
+  ],
+  "alpha7": {
+    "walking_pose_samples": 122,
+    "max_leg_link_error": 1.0344435708020683e-07,
+    "foot_lift_scale": 0.5,
+    "arm_swing_amplitude": 0.145,
+    "qa": {
+      "frames": [
+        {
+          "name": "Alpha7_Frame_0420.png",
+          "sha256": "94ba84a3c1b5cffd0cfee36ae6d56aa62859079bcdef56fadcc27a307bbcb71c",
+          "bytes": 425567
+        },
+        {
+          "name": "Alpha7_Frame_0480.png",
+          "sha256": "90c285cc86fd3f2152d01939c934d1402bda9912a1457bc810acefb35e5cba3f",
+          "bytes": 423528
+        },
+        {
+          "name": "Alpha7_Frame_0540.png",
+          "sha256": "3080827994c3e170b45c65ae010329ad317942c968419c5ea15e4852e0d69ebc",
+          "bytes": 427022
+        },
+        {
+          "name": "Alpha7_Frame_0600.png",
+          "sha256": "ff133869da52d1e03372df5944043cc1ff5790481c0d17e89a62ba66b1bddb9c",
+          "bytes": 418590
+        },
+        {
+          "name": "Alpha7_Frame_2700.png",
+          "sha256": "37fa382d8b1da6d18104875b06bb325254f3ad947c92597535ebfc8004790363",
+          "bytes": 431308
+        }
+      ],
+      "sheet": "Alpha7_Comparison.jpg",
+      "stance_samples": 72,
+      "stance_drift": 6.225374009627416e-07,
+      "floor": -1.7285346487483366e-09
+    }
+  },
+  "alpha8": {
+    "face_pose_samples": 1220,
+    "moods": 10,
+    "pivot_corrected_objects": 12,
+    "speech_lipsync": false,
+    "qa": {
+      "frames": [
+        {
+          "name": "Alpha8_Frame_0540.png",
+          "sha256": "28bc48020453d84426eb305c8d64822bc1fc64c50c8789e17ec9cf4dc4868372",
+          "bytes": 426850
+        },
+        {
+          "name": "Alpha8_Frame_0980.png",
+          "sha256": "ecf45f075fc98993359b9ef318b4341f82d355111319b5355d700ad53f512eff",
+          "bytes": 395869
+        },
+        {
+          "name": "Alpha8_Frame_1700.png",
+          "sha256": "54fb5d68e75489dbbe9e3e8829f5e0775b4c1535935e9e319b720fd6aa752df6",
+          "bytes": 502483
+        },
+        {
+          "name": "Alpha8_Frame_1900.png",
+          "sha256": "2906d7d1b11834259df31466eed5b8599e3eedc1ce3d405ab3b8f55c63f24c9a",
+          "bytes": 466046
+        },
+        {
+          "name": "Alpha8_Frame_2430.png",
+          "sha256": "b2bd84e9b68114febb2afb5a426025fb06e2213e08171bff025ce532271215c2",
+          "bytes": 506976
+        },
+        {
+          "name": "Alpha8_Frame_3500.png",
+          "sha256": "0c8578919b378f3c7512a5c83187d59ab69e8e0a0ec50db8c7a45b4a20942699",
+          "bytes": 409083
+        }
+      ],
+      "sheet": "Alpha8_Acting_Review.jpg"
+    }
+  },
+  "observations": [
+    "Alpha 7 reduces swing lift and corrects mirrored arm swing. Sampled foot stance drift unchanged. Some crossing and stiff poses remain.",
+    "Alpha 8 local eye and brow pivots and story-beat mouth poses. Distinct expressions visible in samples; workshop insert arm framing and motion still need refinement."
+  ],
+  "limitations": [
+    "No new full video or motion playback review. Browser preview remains Alpha 4. No speech lip sync or master export."
+  ]
+}

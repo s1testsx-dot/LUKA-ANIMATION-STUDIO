@@ -1,0 +1,35 @@
+{
+  "frames": [
+    {
+      "name": "Alpha8_Frame_0540.png",
+      "sha256": "28bc48020453d84426eb305c8d64822bc1fc64c50c8789e17ec9cf4dc4868372",
+      "bytes": 426850
+    },
+    {
+      "name": "Alpha8_Frame_0980.png",
+      "sha256": "ecf45f075fc98993359b9ef318b4341f82d355111319b5355d700ad53f512eff",
+      "bytes": 395869
+    },
+    {
+      "name": "Alpha8_Frame_1700.png",
+      "sha256": "54fb5d68e75489dbbe9e3e8829f5e0775b4c1535935e9e319b720fd6aa752df6",
+      "bytes": 502483
+    },
+    {
+      "name": "Alpha8_Frame_1900.png",
+      "sha256": "2906d7d1b11834259df31466eed5b8599e3eedc1ce3d405ab3b8f55c63f24c9a",
+      "bytes": 466046
+    },
+    {
+      "name": "Alpha8_Frame_2430.png",
+      "sha256": "b2bd84e9b68114febb2afb5a426025fb06e2213e08171bff025ce532271215c2",
+      "bytes": 506976
+    },
+    {
+      "name": "Alpha8_Frame_3500.png",
+      "sha256": "0c8578919b378f3c7512a5c83187d59ab69e8e0a0ec50db8c7a45b4a20942699",
+      "bytes": 409083
+    }
+  ],
+  "sheet": "Alpha8_Acting_Review.jpg"
+}

@@ -1,0 +1,38 @@
+{
+  "checkpoints": [
+    {
+      "name": "LUKA_V3_EP01_Alpha7_f32530.blend",
+      "bytes": 29271411,
+      "sha256": "f9b8ec9c7dd8de64fbe2bd7cb91b3a27bba9b8c06e2f88f1c28f1c258e7cc240"
+    },
+    {
+      "name": "LUKA_V3_EP01_Alpha8_7578e5.blend",
+      "bytes": 31517616,
+      "sha256": "c24cddc18cc25134f30d8a8445c9da54b421bd97081fba00d9f5913c20c131e8"
+    }
+  ],
+  "public_review_images": [
+    {
+      "path": "v3/qa/renders/Alpha7_Comparison.jpg",
+      "sha256": "73a75d249c4a5cb9fc61ce331245841911b9effb9f3e7b2166349b060653fb4c",
+      "original": {
+        "name": "Alpha7_Comparison.jpg",
+        "bytes": 69826,
+        "sha256": "963fbd9332f0d2ddc4316a44df10dc99591b403b95b3de1c618c5ad3c40cb31a"
+      },
+      "git_blob": "916b3569782a416cc7cf3c3d2c3292070715f868",
+      "metadata": "APP1–APP15 and comments removed"
+    },
+    {
+      "path": "v3/qa/renders/Alpha8_Acting_Review.jpg",
+      "sha256": "ea1ff3f2d783842a23474ed93251deb4ec1468104cd5918d743779273255f2f7",
+      "original": {
+        "name": "Alpha8_Acting_Review.jpg",
+        "bytes": 54298,
+        "sha256": "c309cdaf8e53e93b8b5b62688e3a0e21e44cc986a98da02780001f06cbe596e0"
+      },
+      "git_blob": "646bafe073be0b33a23ab7317ed5554c2ad53714",
+      "metadata": "APP1–APP15 and comments removed"
+    }
+  ]
+}

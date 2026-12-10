@@ -1,0 +1,33 @@
+{
+  "frames": [
+    {
+      "name": "Alpha7_Frame_0420.png",
+      "sha256": "94ba84a3c1b5cffd0cfee36ae6d56aa62859079bcdef56fadcc27a307bbcb71c",
+      "bytes": 425567
+    },
+    {
+      "name": "Alpha7_Frame_0480.png",
+      "sha256": "90c285cc86fd3f2152d01939c934d1402bda9912a1457bc810acefb35e5cba3f",
+      "bytes": 423528
+    },
+    {
+      "name": "Alpha7_Frame_0540.png",
+      "sha256": "3080827994c3e170b45c65ae010329ad317942c968419c5ea15e4852e0d69ebc",
+      "bytes": 427022
+    },
+    {
+      "name": "Alpha7_Frame_0600.png",
+      "sha256": "ff133869da52d1e03372df5944043cc1ff5790481c0d17e89a62ba66b1bddb9c",
+      "bytes": 418590
+    },
+    {
+      "name": "Alpha7_Frame_2700.png",
+      "sha256": "37fa382d8b1da6d18104875b06bb325254f3ad947c92597535ebfc8004790363",
+      "bytes": 431308
+    }
+  ],
+  "sheet": "Alpha7_Comparison.jpg",
+  "stance_samples": 72,
+  "stance_drift": 6.225374009627416e-07,
+  "floor": -1.7285346487483366e-09
+}

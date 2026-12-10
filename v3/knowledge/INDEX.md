@@ -17,3 +17,6 @@
 - Full native 1080x1920/60 FPS, audio, full-motion review and iPad playback remain unverified.
 
 - Alpha 6: dark limb ink blended into the background, and captions obscured walking feet. Adjusted limb ink and caption positions without modifying the pose solver. Six stills and twelve decoded video samples confirm the changes; stiffness remains.
+
+- Alpha 7: the previous wrist swing was mirrored, causing both arms to open and close together. Corrected opposite-phase world-direction swing and halved swing-foot lift. Sampled stance drift unchanged (72 contacts, 6.225374e-7 Blender units).
+- Alpha 8: local feature pivots improve facial acting; ten mood settings, not ten independently validated emotion classes. No speech sync. Six rendered samples show distinct expressions, but arm staging remains imperfect.
