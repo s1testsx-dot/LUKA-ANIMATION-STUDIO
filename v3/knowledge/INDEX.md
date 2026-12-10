@@ -1,0 +1,17 @@
+# Knowledge Base
+
+## Resume order
+1. Read versions/HISTORY.md (relative to v3/), QA reports, and ARTIFACT_MANIFEST.json.
+2. Inspect the live Blender scene and confirm the active production version. A connection is not proof of a successful render.
+3. Read runtime/contact-pose-v4.mjs and animation/baked/contact-pose-v4.json before modifying animation.
+4. Apply skills/character-motion/SKILL.md, skills/cinematic-production/SKILL.md and skills/evidence-qa/SKILL.md.
+5. Preserve prior checkpoints and branch main; work in a new scene and save a unique copy.
+
+## Evidence-backed lessons
+- Historical V1.19.9 solver and current IK solver are distinct. Preserve provenance.
+- Foot lock and fixed bone length alone do not guarantee readable silhouettes.
+- Alpha 4: 7,200 numeric pose samples; 72 sampled stance contacts; maximum sampled x drift 6.225374e-7 Blender units. Preview is 540x960, 20 FPS, 1,200 frames, 60 seconds.
+- Alpha 5: 120 sampled walking frames; projected lower-leg centerline proximity below 12 px changed from 24 to 19 after reversing depth lanes. Larger positive separation performed worse. This is not a full silhouette or motion-quality pass.
+- Browser and Blender share pose data, not identical rendered visuals.
+- Review pictures are actual renders with application metadata removed; original image hashes are retained in the manifest.
+- Full native 1080x1920/60 FPS, audio, full-motion review and iPad playback remain unverified.

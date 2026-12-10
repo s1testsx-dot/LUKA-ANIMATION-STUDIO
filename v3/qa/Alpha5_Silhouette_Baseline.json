@@ -1,0 +1,42 @@
+{
+  "scene": "LUKA_V3_Episode_V0_4",
+  "frame_step": 6,
+  "ranges": [
+    [
+      361,
+      720
+    ],
+    [
+      2521,
+      2880
+    ]
+  ],
+  "threshold_px": 12,
+  "metric": "sampled projected lower-leg centerline proximity, not full silhouette or aesthetic QA",
+  "candidates": {
+    "0.0": {
+      "samples": 120,
+      "near_overlap": 24,
+      "min_distance_px": 0.8548,
+      "out_of_frame": 0
+    },
+    "0.06": {
+      "samples": 120,
+      "near_overlap": 29,
+      "min_distance_px": 0.9528,
+      "out_of_frame": 0
+    },
+    "0.12": {
+      "samples": 120,
+      "near_overlap": 32,
+      "min_distance_px": 0.6806,
+      "out_of_frame": 0
+    },
+    "0.18": {
+      "samples": 120,
+      "near_overlap": 32,
+      "min_distance_px": 0.5703,
+      "out_of_frame": 0
+    }
+  }
+}

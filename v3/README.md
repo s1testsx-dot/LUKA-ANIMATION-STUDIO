@@ -1,3 +1,13 @@
-# LUKA V3 Hybrid Engine — Alpha 1–4 archive
+# LUKA V3 Hybrid Engine — Alpha 1–5 experimental archive
 
-GitHub historical code + shared JavaScript pose solver + Blender MCP. This is a development archive, not a released master. Original runtime sources are in `runtime/` with relative imports preserved. QA logs are in `qa/`; see `knowledge/ARTIFACT_MANIFEST.json` for exact local artifact hashes and omissions. Two QA files have machine-specific paths replaced by filenames. No credentials or machine-local launchers are included. The historical Three.js r160 dependency is not vendored here: obtain `three@0.160.0/build/three.module.js` from the official package and place it in `runtime/`. Run `python serve-preview-v4.py` inside runtime for a loopback-only preview. Do not expose the folder publicly. The generated pose data can be rebuilt using each module's `bake()` function. The Blender checkpoints and video renders remain local; the public branch contains source and evidence only. Main is not modified.
+Development archive, not a released master. Start with [Knowledge Base](knowledge/INDEX.md) and [Version history](versions/HISTORY.md).
+
+- `runtime/`: recovered historical engine and actual hybrid browser source, with relative imports preserved.
+- `animation/baked/`: three exact baked pose datasets.
+- `blender/`: new Alpha 5 diagnostic scripts.
+- `qa/`: recorded browser, solver, video and Blender evidence, including four metadata-stripped rendered review sheets.
+- `skills/`: reusable instructions derived from observed production work.
+
+The historical Three.js r160 dependency is not vendored here. Obtain `three@0.160.0/build/three.module.js` from the official package and place it in runtime. Run `python serve-preview-v4.py` inside runtime for a loopback-only preview. The browser QA pages that POST evidence need a separate local test handler, not the simple preview server. No public server is configured.
+
+Original binary Blender checkpoints, MP4s, other render images and machine-specific launchers remain on the production PC. See the manifest for original SHA-256 values, and Alpha5_Actual_QA.json for the new checkpoint. The repo is public; no credentials, tunnel IDs or local absolute paths are intentionally published. Main is untouched. No AI media generation or Codex.

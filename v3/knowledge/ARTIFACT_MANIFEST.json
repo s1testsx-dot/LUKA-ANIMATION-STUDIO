@@ -24,7 +24,9 @@
       "path": "Alpha3_Contact_Review.jpg",
       "bytes": 58382,
       "sha256": "ec43876481bd62f6ec986c26a0ea060fd31706401540db13b3974756c5a293d1",
-      "archive": "local-binary-not-uploaded"
+      "archive": "metadata-stripped-review-image",
+      "repository_path": "v3/qa/renders/Alpha3_Contact_Review.jpg",
+      "published_sha256": "eba99795fc3f5c3405445ea732233072e6f7c11caf81c0db2297bde0cfb74f71"
     },
     {
       "path": "Alpha3_Frame_0420.png",
@@ -198,13 +200,17 @@
       "path": "Alpha4_Review.jpg",
       "bytes": 59296,
       "sha256": "73543d6e682d3fd535a6b2edc8a5fed79fa10a6dd1af8bd0f6c42928ed1a9908",
-      "archive": "local-binary-not-uploaded"
+      "archive": "metadata-stripped-review-image",
+      "repository_path": "v3/qa/renders/Alpha4_Review.jpg",
+      "published_sha256": "5daa504842bcf8175a4b965cf9a2ae7b7c021bc2503d0931653f908422b01"
     },
     {
       "path": "Alpha4_Verified_14_Shots.jpg",
       "bytes": 79087,
       "sha256": "a4c4b1ac05823ea99895822c1136b8a150101e055dcf08f98f1965223df7e459",
-      "archive": "local-binary-not-uploaded"
+      "archive": "metadata-stripped-review-image",
+      "repository_path": "v3/qa/renders/Alpha4_Verified_14_Shots.jpg",
+      "published_sha256": "4de8f0ab8dda87e8ab643152ddca5baefa1936ebedf9b55bfdf82eb6abaeb8d6"
     },
     {
       "path": "approved-pose.mjs",
@@ -252,7 +258,9 @@
       "path": "blender-review.jpg",
       "bytes": 42653,
       "sha256": "c0c968c2c08c2f6387eb5f695e6af1f191db65b15cf81fb02752688e400933b9",
-      "archive": "local-binary-not-uploaded"
+      "archive": "metadata-stripped-review-image",
+      "repository_path": "v3/qa/renders/blender-review.jpg",
+      "published_sha256": "73a713606d8f9bd5da96f18dd977518802efc9d7a9a4bc44bdf508df2265ab4c"
     },
     {
       "path": "browser-frame.png",
@@ -270,7 +278,9 @@
       "path": "contact-pose-v3.json",
       "bytes": 931115,
       "sha256": "0f7042b2f41528eeadb84b9234eedcc7a48804785383b7cdc070a7f0f83ae47b",
-      "archive": "regenerable-data-not-uploaded"
+      "archive": "exact-data",
+      "repository_path": "v3/animation/baked/contact-pose-v3.json",
+      "git_blob": "936439dd3437b4a508f5f48c735b4127f434d69b"
     },
     {
       "path": "contact-pose-v3.mjs",
@@ -282,7 +292,9 @@
       "path": "contact-pose-v4.json",
       "bytes": 927556,
       "sha256": "722f1c2d5e562e4a67ca3909ce679db674850832949725f2996c0fe2b0c3522e",
-      "archive": "regenerable-data-not-uploaded"
+      "archive": "exact-data",
+      "repository_path": "v3/animation/baked/contact-pose-v4.json",
+      "git_blob": "aae052bade0384bb64e55aa4d61e4d3f0578d79e"
     },
     {
       "path": "contact-pose-v4.mjs",
@@ -390,7 +402,9 @@
       "path": "pose.json",
       "bytes": 843189,
       "sha256": "d264e38b939d08ecfa0214cf237ab3b88aca8c43a0040812b531617b38a55e90",
-      "archive": "regenerable-data-not-uploaded"
+      "archive": "exact-data",
+      "repository_path": "v3/animation/baked/pose.json",
+      "git_blob": "77d7b0744469eb21a51b54ab8db45bce7f4ec933"
     },
     {
       "path": "preview-qa-v4.json",

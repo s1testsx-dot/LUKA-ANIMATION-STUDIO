@@ -1,0 +1,11 @@
+# Version history
+
+| Version | Evidence-backed change | Status |
+|---|---|---|
+| Alpha 1 | Historical GitHub solver recovered; Chrome pose bake; 9,760 shape-key updates reported in preserved Alpha 2 notes | Local checkpoint exists |
+| Alpha 2 | Arm silhouette correction; 6-second walk preview; historical WebGL and hybrid preview checks | Local checkpoint exists |
+| Alpha 3 | Fixed-contact two-link IK, browser numeric audit and Blender integration | Local checkpoint exists |
+| Alpha 4 | Adaptive hip, revised elbow direction, road/wood materials, shared preview; 60s MP4 at 20 FPS | Preview verified, not master |
+| Alpha 5 experimental | Reversed leg/foot depth lanes for Luka in a separate Blender scene; 120 sampled walking frames; five rendered stills | Experimental checkpoint saved; full-motion review pending |
+
+Read the QA JSON directly. No quality parity with the reference clip is claimed. No new full video was rendered for Alpha 5.

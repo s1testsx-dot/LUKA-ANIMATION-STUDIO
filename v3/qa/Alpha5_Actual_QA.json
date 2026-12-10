@@ -1,0 +1,60 @@
+{
+  "scene": "LUKA_V3_Episode_V0_5",
+  "frame_step": 6,
+  "ranges": [
+    [
+      361,
+      720
+    ],
+    [
+      2521,
+      2880
+    ]
+  ],
+  "threshold_px": 12,
+  "metric": "sampled projected lower-leg centerline proximity, not full silhouette or aesthetic QA",
+  "candidates": {
+    "0.0": {
+      "samples": 120,
+      "near_overlap": 19,
+      "min_distance_px": 2.4806,
+      "out_of_frame": 0
+    }
+  },
+  "stance_samples": 72,
+  "stance_drift": 6.225374009627416e-07,
+  "floor": -1.7285346487483366e-09,
+  "rendered": [
+    {
+      "file": "Alpha5_Frame_0420.png",
+      "sha256": "3822b9cc01b33702c635781b8087abc9031237f6eb5b57666df30f6c44461cfc",
+      "bytes": 425061
+    },
+    {
+      "file": "Alpha5_Frame_0480.png",
+      "sha256": "491c14458a400c69d6ec3b06cf5b7b738df18c0a9886f78d7fa9f0d8f5f44540",
+      "bytes": 426569
+    },
+    {
+      "file": "Alpha5_Frame_0540.png",
+      "sha256": "d309791577317a4b6f0597ab21fda6da657090e03acf6ceb3f66de97e43afa07",
+      "bytes": 427318
+    },
+    {
+      "file": "Alpha5_Frame_0600.png",
+      "sha256": "2e3180a927cb4d49c712593334b9be99838cfc32b4910ea95f8af1ef26234817",
+      "bytes": 419369
+    },
+    {
+      "file": "Alpha5_Frame_2700.png",
+      "sha256": "0653adaf196432b636506c3369e92216b6195de0a49153fe8ad6c9104d02df57",
+      "bytes": 430803
+    }
+  ],
+  "checkpoint": {
+    "name": "LUKA_V3_EP01_Alpha5_060d84.blend",
+    "sha256": "0ec5f244f58b8d03e96e4ec488a03cdd5173fcaafda86f58a09a218a84d1ce5a",
+    "bytes": 25139297
+  },
+  "known_limit": "Experimental lane change; full motion and aesthetics not approved."
+}
