@@ -1,6 +1,5 @@
-# Next work after Alpha 8
-- Resolve remaining leg crossing, stiff arm gestures and workshop insert framing.
-- Inspect moving video at native cadence; still samples do not establish natural motion.
-- Synchronize browser preview with the Blender-specific refinements and verify runtime playback.
-- Add authorized audio, verify speech timing and cinematic lighting before final master export.
-- Retain all prior checkpoints. Do not modify main or expose private artifacts.
+# Next work after Alpha 11
+- Improve distant hill silhouettes and irregular terrain geometry, vegetation distribution and atmospheric perspective; current environment still looks stylized.
+- Refine character contact shadows and face/ink integration with environmental light without converting characters to 3D.
+- Compare actual moving footage and correct workshop props and poses. Update browser preview after Blender decisions are accepted.
+- Add authorized audio and verify master export at 1080x1920/60fps. Preserve all prior checkpoints and main.

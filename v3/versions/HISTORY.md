@@ -10,5 +10,8 @@
 | Alpha 6 experimental | Brighter flat limb ink, lower captions; six stills and a six-second 20 FPS walking preview, 12 decoded frames checked | Separate local checkpoint; motion remains experimental |
 | Alpha 7 experimental | Revised walking: opposite-phase wrist swing, lower swing lift, adaptive hip; 122 walking samples and five stills | Local checkpoint; crossing remains |
 | Alpha 8 experimental | Local eye/brow pivots, 10 story mood configurations and 1,220 face pose samples; six rendered stills | Local checkpoint; no lipsync or full motion approval |
+| Alpha 9 | 15 actual CC0 2K PBR maps, six materials, 202 scene objects; packed image files | Checkpoint saved |
+| Alpha 10 | 14 revised lights, EEVEE ray tracing, AgX grading; nine comparison renders across Alpha 8–10 | Checkpoint saved; sampled stills only |
+| Alpha 11 | Photographic night HDRI, 14,467 procedural grass blades, 270 roadside stones, four rendered samples | Checkpoint saved; environment still stylized |
 
 Read the QA JSON directly. No quality parity with the reference clip is claimed. No new full video was rendered for Alpha 5.

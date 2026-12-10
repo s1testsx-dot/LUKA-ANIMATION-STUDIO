@@ -20,3 +20,5 @@
 
 - Alpha 7: the previous wrist swing was mirrored, causing both arms to open and close together. Corrected opposite-phase world-direction swing and halved swing-foot lift. Sampled stance drift unchanged (72 contacts, 6.225374e-7 Blender units).
 - Alpha 8: local feature pivots improve facial acting; ten mood settings, not ten independently validated emotion classes. No speech sync. Six rendered samples show distinct expressions, but arm staging remains imperfect.
+
+- Alpha 9–11: use actual PBR diffuse (sRGB), roughness and OpenGL normals (Non-Color), meter-scaled UVs and packed assets. Source: Poly Haven CC0, Powered by Poly Haven. Texture and HDRI manifests include source URLs and SHA-256. EEVEE ray tracing is enabled, not a claim of Cycles path tracing. Three matching Alpha 8/11 frames plus one unpaired Alpha 11 frame show improved surface detail, but the landscape, light integration and foliage still require refinement. No new full video.

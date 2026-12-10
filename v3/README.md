@@ -1,4 +1,4 @@
-# LUKA V3 Hybrid Engine — Alpha 1–8 experimental archive
+# LUKA V3 Hybrid Engine — Alpha 1–11 experimental archive
 
 Development archive, not a released master. Start with [Knowledge Base](knowledge/INDEX.md) and [Version history](versions/HISTORY.md).
 
@@ -15,3 +15,5 @@ Original binary Blender checkpoints, MP4s, other render images and machine-speci
 Alpha 6 visual diagnostic and 6-second walk preview metadata are in `qa/Alpha6_Actual_QA.json`. Browser remains Alpha 4; local Blender checkpoint is Alpha 6.
 
 Alpha 7–8 evidence: `qa/Alpha7_8_Release_QA.json`. Python refinement scripts require the corresponding prior Blender checkpoint and baked pose data. Browser stays Alpha 4.
+
+Alpha 9–11 environment scripts, CC0 source manifests and render evidence are archived. The 16 texture/HDRI files are packed in local checkpoints, not uploaded here. Powered by Poly Haven. Reconstruct dependencies from the manifests. Browser preview remains Alpha 4.

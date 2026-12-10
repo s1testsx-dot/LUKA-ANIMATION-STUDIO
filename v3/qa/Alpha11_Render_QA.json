@@ -1,0 +1,30 @@
+{
+  "frames": [
+    {
+      "frame": 540,
+      "file": "Alpha11_Frame_0540.png",
+      "bytes": 660869,
+      "sha256": "926e0f2a358aeca7ede2c0d13e9d3523d01bcd185cc15b53a2fc289b98194428"
+    },
+    {
+      "frame": 1700,
+      "file": "Alpha11_Frame_1700.png",
+      "bytes": 635707,
+      "sha256": "0e9cb25c5b5e3916fd195f35c12836d95c90c560d26b5a4b5ba2f6792d2ccaab"
+    },
+    {
+      "frame": 2430,
+      "file": "Alpha11_Frame_2430.png",
+      "bytes": 634696,
+      "sha256": "0526204638e1fba3350edb963717957ac50f1910ee637d23555053795fad77cc"
+    },
+    {
+      "frame": 2700,
+      "file": "Alpha11_Frame_2700.png",
+      "bytes": 646663,
+      "sha256": "5c368dc313360e50a895f6656131b263c9d379020d9e0c75d6d92aa3912b5181"
+    }
+  ],
+  "sheet": "Alpha11_Environment_Comparison.jpg",
+  "comparison": "First three columns are matched Alpha 8 vs 11; fourth baseline may be missing."
+}

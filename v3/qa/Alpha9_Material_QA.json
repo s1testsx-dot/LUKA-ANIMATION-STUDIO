@@ -1,0 +1,20 @@
+{
+  "material_assignments": {
+    "meadow": 1,
+    "road": 1,
+    "wood": 120,
+    "terrain": 45,
+    "floor": 32,
+    "plaster": 3
+  },
+  "objects_changed": 202,
+  "packed_images": 15,
+  "material_count": 6,
+  "character_geometry_changed": false,
+  "checkpoint": "LUKA_V3_EP01_Alpha9_340532.blend",
+  "bytes": 75266504,
+  "sha256": "deede27adf9e37c7679172dc314563a5d2cb945159e4839a3619bd97881b1031",
+  "saved": [
+    "FINISHED"
+  ]
+}

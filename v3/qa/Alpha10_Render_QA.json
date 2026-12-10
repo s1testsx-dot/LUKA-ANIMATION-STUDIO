@@ -1,0 +1,59 @@
+{
+  "renders": [
+    {
+      "version": 8,
+      "frame": 540,
+      "name": "Alpha8_PBRCompare_0540.png",
+      "sha256": "95a45c4db2bd5ffff81ce5d57153e2ab9a93c55c9d7354c8d936196e186eb9d1"
+    },
+    {
+      "version": 8,
+      "frame": 1700,
+      "name": "Alpha8_PBRCompare_1700.png",
+      "sha256": "c516a30e52aa7202ec5e4fbf6f0e40c0f989985910fa2022a70da4d8075bb471"
+    },
+    {
+      "version": 8,
+      "frame": 2430,
+      "name": "Alpha8_PBRCompare_2430.png",
+      "sha256": "360dcc5564277007ca74048ee912e652e47578884162a496758179d5dde3dbea"
+    },
+    {
+      "version": 9,
+      "frame": 540,
+      "name": "Alpha9_PBRCompare_0540.png",
+      "sha256": "fbadf64f07428967424015d0050e6ab1fc06bae7a29a9c342c6dc3c3df47ee23"
+    },
+    {
+      "version": 9,
+      "frame": 1700,
+      "name": "Alpha9_PBRCompare_1700.png",
+      "sha256": "ccd863fae51692a060c650afb39a13428ad0025859438f8b510f91b93350d0fe"
+    },
+    {
+      "version": 9,
+      "frame": 2430,
+      "name": "Alpha9_PBRCompare_2430.png",
+      "sha256": "1143b64d73e391dc1c67eecb6981df51910be76314f0510aa21847d0218ab2b9"
+    },
+    {
+      "version": 10,
+      "frame": 540,
+      "name": "Alpha10_PBRCompare_0540.png",
+      "sha256": "069dffc2fd582b45395e57724b069439d78145940ef6a59e3e1bdc50d2cccef9"
+    },
+    {
+      "version": 10,
+      "frame": 1700,
+      "name": "Alpha10_PBRCompare_1700.png",
+      "sha256": "1a7353e65aa3ffbe8929ac73795d99365ed5c4a7ee0ee1967355f68d0890a0d3"
+    },
+    {
+      "version": 10,
+      "frame": 2430,
+      "name": "Alpha10_PBRCompare_2430.png",
+      "sha256": "7b9e86fc20b917bae02b75492aad43fbe7c33f0b962219d381d75bbfd0a3afeb"
+    }
+  ],
+  "sheet": "Alpha10_PBR_Lighting_Comparison.jpg"
+}

@@ -1,0 +1,19 @@
+{
+  "hdri_size": [
+    2048,
+    1024
+  ],
+  "hdri_median": 0.4791666567325592,
+  "hdri_gain": 0.1982608736755718,
+  "sky_mix": 0.72,
+  "grass_blades": 14467,
+  "grass_faces": 57868,
+  "pebbles": 270,
+  "new_mesh_objects": 2,
+  "checkpoint": "LUKA_V3_EP01_Alpha11_b9cf60.blend",
+  "bytes": 86198882,
+  "sha256": "0b968314ebb0a73eb90012fd63d3baf33bbf277a2608808190136686d931fe71",
+  "saved": [
+    "FINISHED"
+  ]
+}

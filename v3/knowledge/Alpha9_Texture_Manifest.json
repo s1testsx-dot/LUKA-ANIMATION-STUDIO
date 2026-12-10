@@ -1,0 +1,156 @@
+{
+  "credit": "Powered by Poly Haven",
+  "license_url": "https://polyhaven.com/license",
+  "files": [
+    {
+      "asset": "dirt",
+      "map": "Diffuse",
+      "file": "dirt_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt/dirt_diff_2k.jpg",
+      "bytes": 3053062,
+      "sha256": "126d3e4886cc94b494ba609ddc323a77ff0362a1b156c3750d5d2a0a0ead02b8",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/dirt"
+    },
+    {
+      "asset": "dirt",
+      "map": "Rough",
+      "file": "dirt_rough_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt/dirt_rough_2k.jpg",
+      "bytes": 964887,
+      "sha256": "a17048230e1a86fc874b381360f6a821df1f6b0174ca7f85a59596c4290080fa",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/dirt"
+    },
+    {
+      "asset": "dirt",
+      "map": "nor_gl",
+      "file": "dirt_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt/dirt_nor_gl_2k.jpg",
+      "bytes": 4914156,
+      "sha256": "ff629fce04c5d6d581cfcb604ea85df6b726798e60d982fd5484c60cddcccd88",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/dirt"
+    },
+    {
+      "asset": "dry_ground_rocks",
+      "map": "Diffuse",
+      "file": "dry_ground_rocks_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dry_ground_rocks/dry_ground_rocks_diff_2k.jpg",
+      "bytes": 3428360,
+      "sha256": "ebfb8b98b48a4fcafac354d1e206944824c549e93ea6d977f69664f0dc3dbb6a",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/dry_ground_rocks"
+    },
+    {
+      "asset": "dry_ground_rocks",
+      "map": "Rough",
+      "file": "dry_ground_rocks_rough_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dry_ground_rocks/dry_ground_rocks_rough_2k.jpg",
+      "bytes": 1890402,
+      "sha256": "261aa42d1626d7b71675d918239f4b2be10d40c00bd9f954273a5aba4a19baaf",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/dry_ground_rocks"
+    },
+    {
+      "asset": "dry_ground_rocks",
+      "map": "nor_gl",
+      "file": "dry_ground_rocks_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dry_ground_rocks/dry_ground_rocks_nor_gl_2k.jpg",
+      "bytes": 5336020,
+      "sha256": "6e4d9e19c8fb010aaebf7b95105d8b501c08590a0e03e0dbcc8cf98886edae4e",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/dry_ground_rocks"
+    },
+    {
+      "asset": "wood_planks",
+      "map": "Diffuse",
+      "file": "wood_planks_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_planks/wood_planks_diff_2k.jpg",
+      "bytes": 2387732,
+      "sha256": "caa1e71809521050fe0753ee7c17aa2faf32055fe53aff013415bc459dd23ea7",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/wood_planks"
+    },
+    {
+      "asset": "wood_planks",
+      "map": "Rough",
+      "file": "wood_planks_rough_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_planks/wood_planks_rough_2k.jpg",
+      "bytes": 1151798,
+      "sha256": "56e3bafda8dfbeb8730b10d59c7541e983cff43b5b74f58d6d2c437f2b9455a1",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/wood_planks"
+    },
+    {
+      "asset": "wood_planks",
+      "map": "nor_gl",
+      "file": "wood_planks_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_planks/wood_planks_nor_gl_2k.jpg",
+      "bytes": 2906326,
+      "sha256": "908d0fe05d5abd963f2e518776bbff0db9617d3ccbb09e5e8503290572caaf27",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/wood_planks"
+    },
+    {
+      "asset": "wood_plank_wall",
+      "map": "Diffuse",
+      "file": "wood_plank_wall_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_plank_wall/wood_plank_wall_diff_2k.jpg",
+      "bytes": 2161450,
+      "sha256": "4c880b3c5c43c8aecfbfc21115ee345e7e7e0d8893e888171bb131ef83b71cf0",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/wood_plank_wall"
+    },
+    {
+      "asset": "wood_plank_wall",
+      "map": "Rough",
+      "file": "wood_plank_wall_rough_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_plank_wall/wood_plank_wall_rough_2k.jpg",
+      "bytes": 1683686,
+      "sha256": "654911530a5686f6716432d27e1f330acef511172d84599d4e28afef4353ddca",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/wood_plank_wall"
+    },
+    {
+      "asset": "wood_plank_wall",
+      "map": "nor_gl",
+      "file": "wood_plank_wall_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_plank_wall/wood_plank_wall_nor_gl_2k.jpg",
+      "bytes": 3099721,
+      "sha256": "79bab8c0cae71ef276b62fa45e326d7604e4c527f6a2621dfeb10d5e50d611c1",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/wood_plank_wall"
+    },
+    {
+      "asset": "painted_plaster_wall",
+      "map": "Diffuse",
+      "file": "painted_plaster_wall_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_diff_2k.jpg",
+      "bytes": 3132937,
+      "sha256": "6fd812ed8dd5be1873c29aeef38ce9bf1fb30a22c6d4b3a12db725e98c26a1be",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/painted_plaster_wall"
+    },
+    {
+      "asset": "painted_plaster_wall",
+      "map": "Rough",
+      "file": "painted_plaster_wall_rough_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_rough_2k.jpg",
+      "bytes": 1595466,
+      "sha256": "35aad595469533cc3b7cc209cc6c7e065d660211f02c867f4492d3b371b1fee1",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/painted_plaster_wall"
+    },
+    {
+      "asset": "painted_plaster_wall",
+      "map": "nor_gl",
+      "file": "painted_plaster_wall_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_nor_gl_2k.jpg",
+      "bytes": 4048392,
+      "sha256": "2d601a46ed5ce2af866741c53cafa3cba472620c272e633b6484d4de16a80eb1",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/painted_plaster_wall"
+    }
+  ]
+}
